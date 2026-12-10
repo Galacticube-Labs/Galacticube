@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticube:rocket_metal"
+    },
+    {
+      "item": "galacticube:phobos_regolith"
+    }
+  ],
+  "result": {
+    "item": "galacticube:globe_phobos",
+    "count": 1
+  }
+}

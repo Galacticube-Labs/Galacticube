@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_alpha_centauri_a_b"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_alpha_centauri_a.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_alpha_centauri_a.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_alpha_centauri_a_b": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:alpha_centauri_a_b"
+      }
+    },
+    "visit_alpha_centauri_a_c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:alpha_centauri_a_c"
+      }
+    },
+    "visit_alpha_centauri_a_d": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:alpha_centauri_a_d"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_alpha_centauri_a_b"
+    ],
+    [
+      "visit_alpha_centauri_a_c"
+    ],
+    [
+      "visit_alpha_centauri_a_d"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_alpha_centauri_a_d",
+  "rewards": {
+    "experience": 120
+  }
+}

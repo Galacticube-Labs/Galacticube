@@ -1,0 +1,9 @@
+{
+  "feature": "galacticube:enceladus_ice_crystal_cluster",
+  "placement": [
+    { "type": "minecraft:count", "count": 8 },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:biome" }
+  ]
+}
+

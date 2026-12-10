@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "galacticube_galacticson",
+	"version": "${version}",
+	"name": "Galacticson",
+	"description": "Addon: Son & Alpha-Son solar systems — unique planets, belts, and resources for Galacticube.",
+	"authors": ["Galacticube / Galacticson"],
+	"license": "CC-BY-NC-ND-4.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["ru.galacticube.galacticson.GalacticsonMod"],
+		"client": ["ru.galacticube.galacticson.client.GalacticsonClient"],
+		"galacticube:addon": ["ru.galacticube.galacticson.GalacticsonAddon"]
+	},
+	"depends": {
+		"fabricloader": ">=0.15.11",
+		"minecraft": "1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"galacticube": "*"
+	}
+}

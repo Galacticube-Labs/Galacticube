@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "galacticube:k2_18b_iron_ore"
+  },
+  "result": "galacticube:lunar_iron_ingot",
+  "experience": 0.7,
+  "cookingtime": 200
+}

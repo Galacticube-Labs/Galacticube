@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "galacticube:block/charger_top",
+    "side": "galacticube:block/charger_side",
+    "bottom": "galacticube:block/charger_side"
+  }
+}

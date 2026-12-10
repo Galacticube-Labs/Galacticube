@@ -1,0 +1,66 @@
+name: Bug report
+description: Something broke in Galacticube (crash, wrong behavior, missing content).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Loader
+      description: Which mod loader jar did you install?
+      options:
+        - Fabric
+        - Forge
+        - NeoForge
+        - Not sure / multiple
+    validations:
+      required: true
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft version
+      placeholder: "1.20.1"
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Galacticube version
+      description: From the jar name or title screen (e.g. 2.1.3.1).
+      placeholder: "2.1.3.1"
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Expected vs actual. Include dimension / vehicle / structure if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / crash report
+      description: Paste latest.log excerpt or crash report (or link a gist).
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I am on a matching loader jar (Fabric ≠ Forge ≠ NeoForge).
+          required: true
+        - label: Galacticube is installed on both client and dedicated server (if multiplayer).
+          required: false
+        - label: I searched existing issues for a duplicate.
+          required: true

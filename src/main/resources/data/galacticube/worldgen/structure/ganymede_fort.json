@@ -1,0 +1,19 @@
+{
+  "type": "galacticube:ganymede_fort",
+  "biomes": "galacticube:ganymede",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "galacticube:magnetic_golem",
+          "weight": 3,
+          "minCount": 1,
+          "maxCount": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "MCM",
+    "T T"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_legs"
+    },
+    "T": {
+      "item": "galacticube:titanium_ingot"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "result": {
+    "item": "galacticube:thermal_leggings",
+    "count": 1
+  }
+}

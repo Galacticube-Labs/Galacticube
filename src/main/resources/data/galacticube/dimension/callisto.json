@@ -1,0 +1,12 @@
+{
+  "type": "galacticube:callisto",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:callisto"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}
+

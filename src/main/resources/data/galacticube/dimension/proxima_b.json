@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:proxima_b",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:proxima_b"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}

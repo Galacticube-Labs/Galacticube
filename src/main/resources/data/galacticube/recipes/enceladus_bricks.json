@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "galacticube:enceladus_stone"
+    }
+  },
+  "result": {
+    "item": "galacticube:enceladus_bricks",
+    "count": 4
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "galacticube:gj_1214b",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "galacticube:gj_1214b",
+      "features": true,
+      "lakes": false,
+      "layers": [
+        { "block": "minecraft:bedrock", "height": 1 },
+        { "block": "galacticube:gj_1214b_stone", "height": 40 },
+        { "block": "galacticube:gj_1214b_dust", "height": 3 },
+        { "block": "minecraft:water", "height": 20 }
+      ],
+      "structure_overrides": []
+    }
+  }
+}
+

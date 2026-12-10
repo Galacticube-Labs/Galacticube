@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" C ", "CBC", " C "],
+  "key": {
+    "C": { "item": "galacticube:chevron_crystal" },
+    "B": { "item": "galacticube:battery" }
+  },
+  "result": { "item": "galacticube:energy_matrix", "count": 1 }
+}

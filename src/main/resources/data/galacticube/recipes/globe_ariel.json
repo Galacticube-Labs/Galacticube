@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticube:rocket_metal"
+    },
+    {
+      "item": "galacticube:ariel_dust"
+    }
+  ],
+  "result": {
+    "item": "galacticube:globe_ariel",
+    "count": 1
+  }
+}

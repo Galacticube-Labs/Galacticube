@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:triton",
+  "features": [
+    "galacticube:triton_surface",
+    "galacticube:triton_geyser"
+  ],
+  "step": "local_modifications"
+}

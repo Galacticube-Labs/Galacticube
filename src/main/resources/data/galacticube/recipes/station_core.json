@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CEC",
+    "ERE",
+    "CEC"
+  ],
+  "key": {
+    "C": { "item": "galacticube:energy_matrix" },
+    "E": { "item": "galacticube:chevron_crystal" },
+    "R": { "item": "galacticube:rocket_metal" }
+  },
+  "result": {
+    "item": "galacticube:station_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:phobos",
+  "features": [
+    "galacticube:phobos_surface",
+    "galacticube:phobos_craters",
+    "galacticube:phobos_stickney"
+  ],
+  "step": "local_modifications"
+}

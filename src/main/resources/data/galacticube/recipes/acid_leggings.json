@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "SCS",
+    "N N"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_legs"
+    },
+    "N": {
+      "item": "galacticube:nickel_ingot"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "item": "galacticube:acid_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:abandoned_mars_outpost",
+  "biomes": "galacticube:mars",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

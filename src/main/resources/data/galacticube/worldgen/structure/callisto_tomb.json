@@ -1,0 +1,19 @@
+{
+  "type": "galacticube:callisto_tomb",
+  "biomes": "galacticube:callisto",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "galacticube:bone_guard",
+          "weight": 3,
+          "minCount": 1,
+          "maxCount": 3
+        }
+      ]
+    }
+  }
+}

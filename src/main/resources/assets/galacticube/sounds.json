@@ -1,0 +1,89 @@
+{
+  "rocket_idle": {
+    "subtitle": "subtitles.galacticube.rocket_idle",
+    "sounds": [
+      { "name": "galacticube:rocket_idle", "volume": 0.7, "stream": false }
+    ]
+  },
+  "rocket_launch": {
+    "subtitle": "subtitles.galacticube.rocket_launch",
+    "sounds": [
+      { "name": "galacticube:rocket_launch", "volume": 1.0, "stream": false }
+    ]
+  },
+  "moon_ambience": {
+    "subtitle": "subtitles.galacticube.moon_ambience",
+    "sounds": [
+      { "name": "galacticube:moon_ambience", "volume": 0.55, "stream": true }
+    ]
+  },
+  "radio_static": {
+    "subtitle": "subtitles.galacticube.radio_static",
+    "sounds": [
+      { "name": "galacticube:radio_static", "volume": 0.6, "stream": false }
+    ]
+  },
+  "rover_engine": {
+    "subtitle": "subtitles.galacticube.rover_engine",
+    "sounds": [
+      { "name": "galacticube:rover_engine", "volume": 0.55, "stream": false }
+    ]
+  },
+  "rover_place": {
+    "subtitle": "subtitles.galacticube.rover_place",
+    "sounds": [
+      { "name": "galacticube:rover_place", "volume": 0.85, "stream": false }
+    ]
+  },
+  "rover_mount": {
+    "subtitle": "subtitles.galacticube.rover_mount",
+    "sounds": [
+      { "name": "galacticube:rover_mount", "volume": 0.7, "stream": false }
+    ]
+  },
+  "rover_drive": {
+    "subtitle": "subtitles.galacticube.rover_drive",
+    "sounds": [
+      { "name": "galacticube:rover_drive", "volume": 0.4, "stream": false }
+    ]
+  },
+  "block.mars_dust.break": {
+    "subtitle": "subtitles.galacticube.block.mars_dust.break",
+    "sounds": [
+      { "name": "galacticube:block/mars_dust/break1", "volume": 1.0 },
+      { "name": "galacticube:block/mars_dust/break2", "volume": 1.0 },
+      { "name": "galacticube:block/mars_dust/break3", "volume": 1.0 }
+    ]
+  },
+  "block.mars_dust.step": {
+    "subtitle": "subtitles.galacticube.block.mars_dust.step",
+    "sounds": [
+      { "name": "galacticube:block/mars_dust/step1", "volume": 0.85 },
+      { "name": "galacticube:block/mars_dust/step2", "volume": 0.85 },
+      { "name": "galacticube:block/mars_dust/step3", "volume": 0.85 },
+      { "name": "galacticube:block/mars_dust/step4", "volume": 0.85 }
+    ]
+  },
+  "block.mars_dust.place": {
+    "subtitle": "subtitles.galacticube.block.mars_dust.place",
+    "sounds": [
+      { "name": "galacticube:block/mars_dust/place1", "volume": 1.0 },
+      { "name": "galacticube:block/mars_dust/place2", "volume": 1.0 }
+    ]
+  },
+  "block.mars_dust.hit": {
+    "subtitle": "subtitles.galacticube.block.mars_dust.hit",
+    "sounds": [
+      { "name": "galacticube:block/mars_dust/hit1", "volume": 0.7 },
+      { "name": "galacticube:block/mars_dust/hit2", "volume": 0.7 },
+      { "name": "galacticube:block/mars_dust/hit3", "volume": 0.7 }
+    ]
+  },
+  "block.mars_dust.fall": {
+    "subtitle": "subtitles.galacticube.block.mars_dust.fall",
+    "sounds": [
+      { "name": "galacticube:block/mars_dust/fall1", "volume": 1.0 },
+      { "name": "galacticube:block/mars_dust/fall1", "volume": 0.95, "pitch": 0.9 }
+    ]
+  }
+}

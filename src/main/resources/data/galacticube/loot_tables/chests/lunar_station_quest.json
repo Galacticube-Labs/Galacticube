@@ -1,0 +1,41 @@
+{
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 10,
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Задание станции\",author:\"Командир станции\",pages:[\"{\\\"text\\\":\\\"Задание 1: Соберите 10 лунных камней\\\"}\",\"{\\\"text\\\":\\\"Задание 2: Исследуйте лунный данж\\\"}\",\"{\\\"text\\\":\\\"Награда: Редкие ресурсы\\\"}\"]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 8,
+          "name": "minecraft:emerald"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 6,
+          "name": "minecraft:diamond"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "galacticube:titanium_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "galacticube:lunar_iron_ingot"
+        }
+      ]
+    }
+  ]
+}
+

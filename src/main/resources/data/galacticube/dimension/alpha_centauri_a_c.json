@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:alpha_centauri_a_c",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:alpha_centauri_a_c"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}

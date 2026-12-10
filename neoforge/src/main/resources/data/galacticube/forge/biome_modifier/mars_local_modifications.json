@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:mars",
+  "features": "galacticube:mars_surface",
+  "step": "local_modifications"
+}

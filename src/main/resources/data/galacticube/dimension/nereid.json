@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:nereid",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:nereid"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}

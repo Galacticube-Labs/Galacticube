@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:ganymede",
+  "features": [
+    "galacticube:ganymede_surface",
+    "galacticube:ganymede_relief"
+  ],
+  "step": "local_modifications"
+}

@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:titanium_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.galacticube.tools.titanium.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.tools.titanium.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:titanium_sword",
+              "galacticube:titanium_pickaxe",
+              "galacticube:titanium_axe",
+              "galacticube:titanium_shovel",
+              "galacticube:titanium_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:tools/any_tool",
+  "rewards": {
+    "experience": 20
+  }
+}

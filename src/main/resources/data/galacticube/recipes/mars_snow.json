@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "galacticube:mars_stone"
+    }
+  },
+  "result": {
+    "item": "galacticube:mars_snow",
+    "count": 4
+  }
+}
+

@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "galacticube:moon",
+    "galacticube:mars",
+    "galacticube:mars_ice_spikes",
+    "galacticube:venus",
+    "galacticube:venus_basalt",
+    "galacticube:mercury",
+    "galacticube:io",
+    "galacticube:europa",
+    "galacticube:ganymede",
+    "galacticube:callisto",
+    "galacticube:titan",
+    "galacticube:enceladus",
+    "galacticube:rhea",
+    "galacticube:iapetus",
+    "galacticube:miranda",
+    "galacticube:ariel",
+    "galacticube:oberon",
+    "galacticube:titania",
+    "galacticube:triton",
+    "galacticube:nereid",
+    "galacticube:pluto",
+    "galacticube:ceres",
+    "galacticube:asteroid_belt",
+    "galacticube:deedee",
+    "galacticube:umbriel",
+    "galacticube:earth_orbit"
+  ]
+}

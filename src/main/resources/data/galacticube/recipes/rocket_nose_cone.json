@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "PIP",
+    "P P"
+  ],
+  "key": {
+    "P": { "item": "galacticube:rocket_panel" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "galacticube:rocket_nose_cone",
+    "count": 1
+  }
+}

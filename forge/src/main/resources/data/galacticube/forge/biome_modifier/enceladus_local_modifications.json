@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:enceladus",
+  "features": "galacticube:enceladus_surface",
+  "step": "local_modifications"
+}

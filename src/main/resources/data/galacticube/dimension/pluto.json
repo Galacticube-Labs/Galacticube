@@ -1,0 +1,12 @@
+{
+  "type": "galacticube:pluto",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:pluto"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}
+

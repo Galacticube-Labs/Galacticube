@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_mars"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_inner_sol.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_inner_sol.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_mercury": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:mercury"
+      }
+    },
+    "visit_venus": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:venus"
+      }
+    },
+    "visit_moon": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:moon"
+      }
+    },
+    "visit_mars": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:mars"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_mercury"
+    ],
+    [
+      "visit_venus"
+    ],
+    [
+      "visit_moon"
+    ],
+    [
+      "visit_mars"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_mars",
+  "rewards": {
+    "experience": 100
+  }
+}

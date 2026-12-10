@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "galacticube:item/titanium_ingot"
+  }
+}
+

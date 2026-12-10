@@ -1,0 +1,268 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_earth"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_sol_complete.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_sol_complete.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_moon": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:moon"
+      }
+    },
+    "visit_earth_orbit": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:earth_orbit"
+      }
+    },
+    "visit_mercury": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:mercury"
+      }
+    },
+    "visit_venus": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:venus"
+      }
+    },
+    "visit_mars": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:mars"
+      }
+    },
+    "visit_phobos": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:phobos"
+      }
+    },
+    "visit_deimos": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:deimos"
+      }
+    },
+    "visit_asteroid_belt": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:asteroid_belt"
+      }
+    },
+    "visit_ceres": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:ceres"
+      }
+    },
+    "visit_io": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:io"
+      }
+    },
+    "visit_europa": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:europa"
+      }
+    },
+    "visit_ganymede": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:ganymede"
+      }
+    },
+    "visit_callisto": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:callisto"
+      }
+    },
+    "visit_saturn_rings": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:saturn_rings"
+      }
+    },
+    "visit_titan": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:titan"
+      }
+    },
+    "visit_enceladus": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:enceladus"
+      }
+    },
+    "visit_rhea": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:rhea"
+      }
+    },
+    "visit_iapetus": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:iapetus"
+      }
+    },
+    "visit_miranda": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:miranda"
+      }
+    },
+    "visit_ariel": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:ariel"
+      }
+    },
+    "visit_umbriel": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:umbriel"
+      }
+    },
+    "visit_titania": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:titania"
+      }
+    },
+    "visit_oberon": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:oberon"
+      }
+    },
+    "visit_triton": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:triton"
+      }
+    },
+    "visit_nereid": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:nereid"
+      }
+    },
+    "visit_pluto": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:pluto"
+      }
+    },
+    "visit_deedee": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:deedee"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_moon"
+    ],
+    [
+      "visit_earth_orbit"
+    ],
+    [
+      "visit_mercury"
+    ],
+    [
+      "visit_venus"
+    ],
+    [
+      "visit_mars"
+    ],
+    [
+      "visit_phobos"
+    ],
+    [
+      "visit_deimos"
+    ],
+    [
+      "visit_asteroid_belt"
+    ],
+    [
+      "visit_ceres"
+    ],
+    [
+      "visit_io"
+    ],
+    [
+      "visit_europa"
+    ],
+    [
+      "visit_ganymede"
+    ],
+    [
+      "visit_callisto"
+    ],
+    [
+      "visit_saturn_rings"
+    ],
+    [
+      "visit_titan"
+    ],
+    [
+      "visit_enceladus"
+    ],
+    [
+      "visit_rhea"
+    ],
+    [
+      "visit_iapetus"
+    ],
+    [
+      "visit_miranda"
+    ],
+    [
+      "visit_ariel"
+    ],
+    [
+      "visit_umbriel"
+    ],
+    [
+      "visit_titania"
+    ],
+    [
+      "visit_oberon"
+    ],
+    [
+      "visit_triton"
+    ],
+    [
+      "visit_nereid"
+    ],
+    [
+      "visit_pluto"
+    ],
+    [
+      "visit_deedee"
+    ]
+  ],
+  "parent": "galacticube:exploration/system_kuiper",
+  "rewards": {
+    "experience": 250
+  }
+}

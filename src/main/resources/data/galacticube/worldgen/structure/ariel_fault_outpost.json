@@ -1,0 +1,7 @@
+﻿{
+  "type": "galacticube:ariel_fault_outpost",
+  "biomes": "galacticube:ariel",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

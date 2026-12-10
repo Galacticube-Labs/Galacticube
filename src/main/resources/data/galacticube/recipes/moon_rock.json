@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "galacticube:lunar_stone" },
+    { "item": "minecraft:redstone" }
+  ],
+  "result": {
+    "item": "galacticube:moon_rock",
+    "count": 1
+  }
+}
+
+
+

@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "galacticube:triton_probe_log",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "galacticube:triton_frost_sample",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "galacticube:triton_ice_shard",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "galacticube:battery",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "galacticube:oxygen_tank",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

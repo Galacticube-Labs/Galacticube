@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_pluto"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_kuiper.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_kuiper.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_ceres": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:ceres"
+      }
+    },
+    "visit_pluto": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:pluto"
+      }
+    },
+    "visit_deedee": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:deedee"
+      }
+    },
+    "visit_asteroid_belt": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:asteroid_belt"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_ceres"
+    ],
+    [
+      "visit_pluto"
+    ],
+    [
+      "visit_deedee"
+    ],
+    [
+      "visit_asteroid_belt"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_deedee",
+  "rewards": {
+    "experience": 100
+  }
+}

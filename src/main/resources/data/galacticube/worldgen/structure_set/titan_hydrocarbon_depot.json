@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:titan_hydrocarbon_depot",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 50,
+    "separation": 22,
+    "salt": 883001
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:oberon",
+  "features": "galacticube:oberon_surface",
+  "step": "local_modifications"
+}

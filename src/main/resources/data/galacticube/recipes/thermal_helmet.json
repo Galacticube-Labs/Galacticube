@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TMT",
+    "TCT",
+    "TBT"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_helmet"
+    },
+    "T": {
+      "item": "galacticube:titanium_ingot"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    },
+    "B": {
+      "item": "galacticube:battery"
+    }
+  },
+  "result": {
+    "item": "galacticube:thermal_helmet",
+    "count": 1
+  }
+}

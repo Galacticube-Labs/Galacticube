@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "galacticube",
+	"version": "${version}",
+	"name": "Galacticube 2",
+	"description": "v2.1.3.1 — Rover climb fix; Planetary Rover, multi-loader (Fabric/Forge/NeoForge). Required on BOTH client and dedicated server.",
+	"authors": [
+		"Glukhov Mikhail"
+	],
+	"contact": {
+		"sources": "https://github.com/Galacticube-Labs/Galacticube"
+	},
+	"license": "CC-BY-NC-ND-4.0",
+	"icon": "assets/modid/icon.png",
+	"environment": "*",
+	"custom": {
+		"modmenu": {
+			"links": {}
+		}
+	},
+	"entrypoints": {
+		"main": [
+			"ru.galacticube.GalacticubeMod"
+		],
+		"client": [
+			"ru.galacticube.client.GalacticubeModClient"
+		],
+		"galacticube:addon": [
+		]
+	},
+	"mixins": [
+		"galacticube.common.mixins.json",
+		"galacticube.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.15.11",
+		"minecraft": "1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "galacticube:rhea",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:rhea"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}
+

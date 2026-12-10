@@ -1,0 +1,8 @@
+{
+  "type": "galacticube:site",
+  "site": "proxima_ice_outpost",
+  "biomes": "galacticube:proxima_c",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

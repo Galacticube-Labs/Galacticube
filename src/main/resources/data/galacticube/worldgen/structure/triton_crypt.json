@@ -1,0 +1,18 @@
+{
+  "type": "galacticube:triton_crypt",
+  "biomes": "galacticube:triton",
+  "step": "underground_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "galacticube:nitrogen_phantom",
+          "weight": 3,
+          "minCount": 1,
+          "maxCount": 3
+        }
+      ]
+    }
+  }
+}

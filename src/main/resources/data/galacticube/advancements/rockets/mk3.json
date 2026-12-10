@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:lunar_rocket_level_3"
+    },
+    "title": {
+      "translate": "advancements.galacticube.rockets.mk3.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.rockets.mk3.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:lunar_rocket_level_3"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:rockets/mk2",
+  "rewards": {
+    "experience": 40
+  }
+}

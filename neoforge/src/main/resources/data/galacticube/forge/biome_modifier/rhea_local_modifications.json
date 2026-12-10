@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:rhea",
+  "features": "galacticube:rhea_surface",
+  "step": "local_modifications"
+}

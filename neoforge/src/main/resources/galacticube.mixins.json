@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "ru.galacticube.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "galacticube-neoforge-refmap.json",
+  "mixins": [],
+  "client": [
+    "CameraMixin",
+    "PlayerEntityRendererMixin",
+    "ScreenBackgroundMixin",
+    "EntryListWidgetMixin",
+    "CreateWorldScreenMixin",
+    "TabNavigationWidgetMixin",
+    "TabButtonWidgetMixin",
+    "WorldRendererMixin",
+    "BackgroundRendererMixin",
+    "ClientWorldMixin",
+    "GameOptionsMixin",
+    "ClientPlayerEntityMixin",
+    "ScreenPauseMixin",
+    "DimensionEffectsMixin",
+    "IntegratedServerLoaderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

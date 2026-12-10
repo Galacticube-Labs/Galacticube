@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:abandoned_mercury_outpost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 68,
+    "separation": 30,
+    "salt": 771002
+  }
+}

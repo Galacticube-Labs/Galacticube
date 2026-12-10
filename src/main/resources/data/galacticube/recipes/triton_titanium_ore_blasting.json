@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "galacticube:triton_titanium_ore"
+  },
+  "result": "galacticube:titanium_ingot",
+  "experience": 0.8,
+  "cookingtime": 100
+}

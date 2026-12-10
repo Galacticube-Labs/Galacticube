@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:titanium_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.galacticube.tools.any_tool.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.tools.any_tool.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:lunar_iron_sword",
+              "galacticube:lunar_iron_pickaxe",
+              "galacticube:lunar_iron_axe",
+              "galacticube:lunar_iron_shovel",
+              "galacticube:lunar_iron_hoe",
+              "galacticube:mars_iron_sword",
+              "galacticube:mars_iron_pickaxe",
+              "galacticube:mars_iron_axe",
+              "galacticube:mars_iron_shovel",
+              "galacticube:mars_iron_hoe",
+              "galacticube:titanium_sword",
+              "galacticube:titanium_pickaxe",
+              "galacticube:titanium_axe",
+              "galacticube:titanium_shovel",
+              "galacticube:titanium_hoe",
+              "galacticube:nickel_sword",
+              "galacticube:nickel_pickaxe",
+              "galacticube:nickel_axe",
+              "galacticube:nickel_shovel",
+              "galacticube:nickel_hoe",
+              "galacticube:uranium_sword",
+              "galacticube:uranium_pickaxe",
+              "galacticube:uranium_axe",
+              "galacticube:uranium_shovel",
+              "galacticube:uranium_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:tools/root",
+  "rewards": {
+    "experience": 30
+  }
+}

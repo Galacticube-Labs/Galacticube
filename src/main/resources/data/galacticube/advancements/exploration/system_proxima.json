@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_proxima_b"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_proxima.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_proxima.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_proxima_b": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:proxima_b"
+      }
+    },
+    "visit_proxima_c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:proxima_c"
+      }
+    },
+    "visit_proxima_d": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:proxima_d"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_proxima_b"
+    ],
+    [
+      "visit_proxima_c"
+    ],
+    [
+      "visit_proxima_d"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_proxima_d",
+  "rewards": {
+    "experience": 120
+  }
+}

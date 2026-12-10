@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:miranda",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:miranda"
+    },
+    "settings": "galacticube:rocky_planet_amplified"
+  }
+}

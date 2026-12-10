@@ -1,0 +1,18 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'galacticube'
+
+include 'valpha'
+project(':valpha').projectDir = file('addons/galacticube-valpha')
+
+include 'galacticson'
+project(':galacticson').projectDir = file('addons/galacticube-galacticson')

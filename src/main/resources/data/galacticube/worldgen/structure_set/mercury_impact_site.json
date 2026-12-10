@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:mercury_impact_site",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 20,
+    "salt": 771004
+  }
+}

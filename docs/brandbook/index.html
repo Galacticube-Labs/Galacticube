@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galacticube — Brand Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --surface: #ffffff;
+      --surface-2: #eef3ff;
+      --border: #d0dff5;
+      --text: #152535;
+      --muted: #5a6d85;
+      --accent: #2c75ff;
+      --accent-light: #5a94ff;
+      --accent-soft: #e9f0ff;
+      --accent-hover: #1f5fd9;
+      --accent-deep: #1a4db8;
+      --danger: #b53a3a;
+      --danger-soft: #f8ecec;
+      --discord: #4f5bd5;
+      --success: #2d6a4f;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --btn-radius: 0; /* как в Minecraft — без скругления */
+      --font: "Inter", system-ui, sans-serif;
+      --heading: "Unbounded", system-ui, sans-serif;
+      --pixel: "Press Start 2P", monospace;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --nav-w: 252px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    nav {
+      width: var(--nav-w);
+      flex-shrink: 0;
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* Товарный знак: Galactic + ube (акцент на -cube) */
+    .trademark {
+      font-family: var(--heading);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .trademark-cube {
+      color: var(--accent);
+    }
+
+    .trademark--nav {
+      font-size: 1.15rem;
+      margin-bottom: 2px;
+    }
+
+    .trademark--hero {
+      font-size: 2.35rem;
+      margin-bottom: 18px;
+    }
+
+    .trademark-box {
+      display: inline-block;
+      padding: 32px 40px;
+      margin: 8px 0 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .trademark-box--lg .trademark {
+      font-size: 2.75rem;
+    }
+
+    .trademark-box--dark {
+      background: #05060a;
+      border-color: #1a2433;
+    }
+
+    .trademark-box--dark .trademark {
+      color: #f4f8ff;
+    }
+
+    .trademark-box--dark .trademark-cube {
+      color: var(--accent);
+    }
+
+    .trademark-variant {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trademark-pixel {
+      font-family: var(--pixel);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      letter-spacing: 0;
+      color: var(--text);
+    }
+
+    .trademark-pixel .trademark-cube {
+      color: var(--accent);
+    }
+
+    .logo-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 32px;
+    }
+
+    nav a {
+      display: block;
+      padding: 7px 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: background 0.12s, color 0.12s;
+    }
+
+    nav a:hover { color: var(--text); background: var(--surface-2); }
+    nav a.active { color: var(--accent); background: var(--accent-soft); }
+
+    main {
+      flex: 1;
+      max-width: 720px;
+      padding: 56px 64px 96px;
+    }
+
+    section { margin-bottom: 72px; scroll-margin-top: 24px; }
+
+    .hero-meta {
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    h2 {
+      font-family: var(--heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-family: var(--heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    p { margin-bottom: 14px; }
+    p.muted, .muted { color: var(--muted); }
+
+    ul {
+      margin: 0 0 16px 1.25rem;
+      color: var(--muted);
+    }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text); font-weight: 600; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .layout { flex-direction: column; }
+      nav {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 16px;
+      }
+      .logo-sub { width: 100%; margin-bottom: 12px; }
+      main { padding: 28px 20px 56px; }
+      .grid-2, .do-dont { grid-template-columns: 1fr; }
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface);
+      transition: border-color 0.12s;
+    }
+
+    .swatch:hover { border-color: var(--accent); }
+
+    .swatch-color { height: 56px; border-bottom: 1px solid var(--border); }
+    .swatch-info { padding: 10px 12px; font-size: 0.8rem; }
+    .swatch-name { font-weight: 600; color: var(--text); }
+    .swatch-hex {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin: 0 6px 6px 0;
+    }
+
+    .tag.neutral {
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .type-sample {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .type-sample:last-child { border-bottom: none; }
+
+    .type-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .t-display {
+      font-family: var(--pixel);
+      font-size: 1.1rem;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: 0;
+    }
+
+    .t-h1 {
+      font-family: var(--heading);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .t-body {
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .t-caption {
+      font-family: var(--font);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .t-pixel {
+      font-family: var(--pixel);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .mono-block {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      color: var(--accent);
+      margin: 12px 0;
+    }
+
+    .ui-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+
+    .btn-preview {
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--btn-radius);
+      border: 1px solid var(--border);
+      cursor: default;
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-discord {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-deep);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #e0b4b4;
+      color: var(--danger);
+    }
+
+    .rule-line {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+      max-width: 120px;
+    }
+
+  .rule-line.accent {
+      background: var(--accent);
+      max-width: 48px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td code {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .do { border-left: 3px solid var(--success); }
+    .dont { border-left: 3px solid var(--danger); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-family: var(--mono);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.18s, transform 0.18s;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <div class="trademark trademark--nav" aria-label="Galacticube">
+        <span>Galactic</span><span class="trademark-cube">ube</span>
+      </div>
+      <div class="logo-sub">Brand book · 2.1</div>
+      <a href="#essence">Суть бренда</a>
+      <a href="#voice">Голос</a>
+      <a href="#logo">Товарный знак</a>
+      <a href="#color">Цвет</a>
+      <a href="#type">Типографика</a>
+      <a href="#ui">Интерфейс</a>
+      <a href="#game">В игре</a>
+      <a href="#texture">Текстуры</a>
+      <a href="#rules">Правила</a>
+    </nav>
+
+    <main>
+      <section id="hero">
+        <div class="trademark trademark--hero" aria-label="Galacticube">
+          <span>Galactic</span><span class="trademark-cube">ube</span>
+        </div>
+        <p class="hero-meta">Версия 2.1 · Fabric</p>
+        <p class="lead">
+          Космический выживание в голубой палитре: светлый фон, чистые оттенки неба и льда,
+          без градиентов. В игре — тёмный космос; акценты и UI — голубые, как Земля в лунном небе.
+        </p>
+        <span class="tag">Fabric 1.20.1</span>
+        <span class="tag neutral">Космос · Выживание</span>
+      </section>
+
+      <section id="essence">
+        <h2>01 — Суть бренда</h2>
+        <div class="card">
+          <h3>Миссия</h3>
+          <p>Дать ощущение <strong>настоящего полёта</strong>: кислород, энергия, ракета, планеты с разной атмосферой.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Архетип</h3>
+            <p class="muted">Исследователь и инженер. Сдержанно, по делу.</p>
+          </div>
+          <div class="card">
+            <h3>Ключевые слова</h3>
+            <p>
+              <span class="tag">Вакуум</span><span class="tag">Масштаб</span>
+              <span class="tag">Система</span><span class="tag">Тишина</span>
+            </p>
+          </div>
+        </div>
+        <h3>Избегаем</h3>
+        <ul>
+          <li>Кислотный неон и радужные градиенты</li>
+          <li>Серые «офисные» акценты без связи с космосом</li>
+          <li>Перегруженный HUD</li>
+        </ul>
+      </section>
+
+      <section id="voice">
+        <h2>02 — Голос и тон</h2>
+        <table>
+          <thead><tr><th>Контекст</th><th>Тон</th><th>Пример</th></tr></thead>
+          <tbody>
+            <tr><td>UI</td><td>Коротко</td><td>«Запуск» · «Кислород 42%»</td></tr>
+            <tr><td>Квесты</td><td>Факт + лёгкий юмор</td><td>«Станция молчит. Проверьте антенну.»</td></tr>
+            <tr><td>Опасность</td><td>Без паники</td><td>«Вакуум. Нужен скафандр.»</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="logo">
+        <h2>03 — Товарный знак</h2>
+        <p class="muted">Слово <strong>Galacticube</strong> пишется слитно: <span class="trademark"><span>Galactic</span><span class="trademark-cube">ube</span></span>, акцент <code>#2C75FF</code> на <code>ube</code>.</p>
+
+        <h3>На светлом фоне</h3>
+        <div class="trademark-box trademark-box--lg">
+          <div class="trademark"><span>Galactic</span><span class="trademark-cube">ube</span></div>
+        </div>
+
+        <h3>На тёмном фоне</h3>
+        <div class="trademark-box trademark-box--lg trademark-box--dark">
+          <div class="trademark"><span>Galactic</span><span class="trademark-cube">ube</span></div>
+        </div>
+
+        <div class="card trademark-variant">
+          <h3>Игровое меню (дополнительно)</h3>
+          <p class="trademark-pixel"><span>Galactic</span><span class="trademark-cube">ube</span></p>
+          <p class="muted"><strong>Press Start 2P</strong> — только короткие надписи UI, не основной знак.</p>
+        </div>
+
+        <p><strong>Unbounded</strong> 700 · охранное поле <strong>0,5×</strong> высоты «G» · не переносить слово на две строки.</p>
+      </section>
+
+      <section id="color">
+        <h2>04 — Цвет</h2>
+        <p class="muted">Плоские заливки, без градиентов. Клик по плитке — копировать HEX.</p>
+        <div class="swatches" id="swatches"></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Роль</th><th>HEX</th><th>Где</th></tr></thead>
+            <tbody>
+              <tr><td>Фон (документы)</td><td><code>#F4F8FF</code></td><td>Сайт, брендбук, wiki</td></tr>
+              <tr><td>Поверхность</td><td><code>#FFFFFF</code></td><td>Карточки, кнопки</td></tr>
+              <tr><td>Текст</td><td><code>#152535</code></td><td>Заголовки и body</td></tr>
+              <tr><td>Акцент primary</td><td><code>#2C75FF</code></td><td>Кнопки, ссылки</td></tr>
+              <tr><td>Акцент light</td><td><code>#5A94FF</code></td><td>Hover, иконки</td></tr>
+              <tr><td>Акцент soft</td><td><code>#E9F0FF</code></td><td>Теги, nav, подложки</td></tr>
+              <tr><td>Акцент deep</td><td><code>#1A4DB8</code></td><td>Контраст на светлом</td></tr>
+              <tr><td>Приглушённый</td><td><code>#5A7A94</code></td><td>Подписи</td></tr>
+              <tr><td>Космос (игра)</td><td><code>#05060A</code></td><td>Небо, звёзды</td></tr>
+              <tr><td>UI в игре</td><td><code>#2C75FF</code></td><td>Меню, рамки кнопок</td></tr>
+              <tr><td>Опасность</td><td><code>#B53A3A</code></td><td>Выход, алерты</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Акцент бренда и UI в игре: <code>#2C75FF</code>.</p>
+      </section>
+
+      <section id="type">
+        <h2>05 — Типографика</h2>
+        <div class="card">
+          <div class="type-sample">
+            <div class="type-label">Товарный знак — Unbounded</div>
+            <div class="trademark" style="font-size:1.75rem"><span>Galactic</span><span class="trademark-cube">ube</span></div>
+          </div>
+          <div class="type-sample">
+            <div class="type-label">Heading — Unbounded 600</div>
+            <div class="t-h1">Лунная станция</div>
+          </div>
+          <div class="type-sample">
+            <div class="type-label">Body — Inter 400</div>
+            <div class="t-body">Кислородный баллон пуст. Вернитесь в шлюз.</div>
+          </div>
+          <div class="type-sample">
+            <div class="type-label">Caption — Inter 600 uppercase</div>
+            <div class="t-caption">O₂ · Energy · Trajectory</div>
+          </div>
+          <div class="type-sample">
+            <div class="type-label">Pixel UI — Press Start 2P</div>
+            <div class="t-pixel">START · OPTIONS · QUIT</div>
+          </div>
+          <div class="type-sample">
+            <div class="type-label">Code — IBM Plex Mono</div>
+            <div class="mono-block">galacticube:moon · #2C75FF</div>
+          </div>
+        </div>
+        <p class="muted">Текст — <strong>Inter</strong>. Заголовки разделов — <strong>Unbounded</strong>. Логотип и короткие UI-надписи — <strong>Press Start 2P</strong>. В Minecraft-GUI — ванильный bitmap.</p>
+      </section>
+
+      <section id="ui">
+        <h2>06 — UI</h2>
+        <div class="rule-line accent"></div>
+        <div class="ui-row">
+          <button class="btn-preview btn-primary" type="button">Одиночная игра</button>
+          <button class="btn-preview btn-secondary" type="button">Настройки</button>
+          <button class="btn-preview btn-discord" type="button">Discord</button>
+          <button class="btn-preview btn-danger" type="button">Выход</button>
+        </div>
+        <ul>
+          <li><strong>Кнопки:</strong> прямоугольные, <code>border-radius: 0</code> (как в Minecraft), заливка + рамка 1px, без glow</li>
+          <li><strong>Размер:</strong> ориентир меню мода — 220×22 px</li>
+          <li><strong>Разделители:</strong> линия 1px <code>#D0DFF5</code>, акцентная полоска — голубая <code>#2C75FF</code></li>
+          <li><strong>Меню в игре:</strong> звёздное небо допустимо; кнопки — плоские, без скругления</li>
+        </ul>
+        <div class="mono-block">
+          border-radius: 0;<br />
+          border: 1px solid #d0dff5;<br />
+          background: #2c75ff;<br />
+          color: #ffffff;
+        </div>
+      </section>
+
+      <section id="game">
+        <h2>07 — В игре</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Небо</h3>
+            <p class="muted">Почти чёрное. Земля, звёзды, слабый Млечный Путь.</p>
+          </div>
+          <div class="card">
+            <h3>HUD</h3>
+            <p class="muted">Иконки + цифры, минимум рамок.</p>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Мир</th><th>Тон блоков</th></tr></thead>
+          <tbody>
+            <tr><td>Луна</td><td><code>#6B6E73</code></td></tr>
+            <tr><td>Марс</td><td><code>#8A5A2B</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="texture">
+        <h2>08 — Текстуры</h2>
+        <ul>
+          <li>16×16, разная зернистость у stone / dust / rock</li>
+          <li>Кирпичи станций — ровная сетка, холодный серый</li>
+          <li>Руда — металлические вкрапления</li>
+        </ul>
+      </section>
+
+      <section id="rules">
+        <h2>09 — Do / Don't</h2>
+        <div class="do-dont">
+          <div class="card do">
+            <h3>Делать</h3>
+            <ul>
+              <li>Светлые материалы и много воздуха</li>
+              <li>Голубая палитра: <code>#2C75FF</code> + <code>#E9F0FF</code></li>
+              <li>Inter + Unbounded + Press Start 2P по ролям</li>
+              <li>Плоские цвета</li>
+            </ul>
+          </div>
+          <div class="card dont">
+            <h3>Не делать</h3>
+            <ul>
+              <li>Градиенты и кислотный неон</li>
+              <li>Серые «офисные» акценты вместо голубых</li>
+              <li>Слишком тёмная тема в документах</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Galacticube 2 · Glukhov Mikhail · <code>docs/brandbook/index.html</code>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+
+  <script>
+    const COLORS = [
+      { name: "Sky bg", hex: "#F4F8FF", role: "Фон документов" },
+      { name: "Surface", hex: "#FFFFFF", role: "Карточки" },
+      { name: "Blue primary", hex: "#2C75FF", role: "Акцент main" },
+      { name: "Blue light", hex: "#5A94FF", role: "Hover" },
+      { name: "Blue soft", hex: "#E9F0FF", role: "Подложки" },
+      { name: "Blue deep", hex: "#1A4DB8", role: "Заголовки" },
+      { name: "Text", hex: "#152535", role: "Текст" },
+      { name: "Muted", hex: "#5A7A94", role: "Подписи" },
+      { name: "Border", hex: "#D0DFF5", role: "Линии" },
+      { name: "Game UI", hex: "#2C75FF", role: "Меню в игре" },
+      { name: "Space", hex: "#05060A", role: "Небо" },
+      { name: "Danger", hex: "#B53A3A", role: "Алерты" },
+    ];
+
+    const swatchRoot = document.getElementById("swatches");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    COLORS.forEach((c) => {
+      const el = document.createElement("div");
+      el.className = "swatch";
+      el.innerHTML = `
+        <div class="swatch-color" style="background:${c.hex}"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">${c.name}</div>
+          <div class="swatch-hex">${c.hex}</div>
+          <div class="swatch-hex">${c.role}</div>
+        </div>`;
+      el.addEventListener("click", () => {
+        navigator.clipboard.writeText(c.hex).then(() => showToast(c.hex + " скопирован"));
+      });
+      swatchRoot.appendChild(el);
+    });
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    const sections = document.querySelectorAll("section[id]");
+    const links = document.querySelectorAll("nav a");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            links.forEach((a) =>
+              a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)
+            );
+          }
+        });
+      },
+      { rootMargin: "-30% 0px -60% 0px" }
+    );
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>

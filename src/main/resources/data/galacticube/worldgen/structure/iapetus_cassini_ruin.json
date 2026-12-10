@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:iapetus_cassini_ruin",
+  "biomes": "galacticube:iapetus",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,19 @@
+{
+  "type": "galacticube:kepler_138d",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "galacticube:kepler_138d",
+      "features": true,
+      "lakes": false,
+      "layers": [
+        { "block": "minecraft:bedrock", "height": 1 },
+        { "block": "galacticube:kepler_138d_stone", "height": 40 },
+        { "block": "galacticube:kepler_138d_dust", "height": 3 },
+        { "block": "minecraft:water", "height": 20 }
+      ],
+      "structure_overrides": []
+    }
+  }
+}
+

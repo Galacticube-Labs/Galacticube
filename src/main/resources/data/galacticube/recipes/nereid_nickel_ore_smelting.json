@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "galacticube:nereid_nickel_ore"
+  },
+  "result": "galacticube:nickel_ingot",
+  "experience": 0.7,
+  "cookingtime": 200
+}

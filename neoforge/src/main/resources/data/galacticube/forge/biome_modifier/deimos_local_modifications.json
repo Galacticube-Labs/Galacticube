@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:deimos",
+  "features": [
+    "galacticube:deimos_surface",
+    "galacticube:deimos_craters"
+  ],
+  "step": "local_modifications"
+}

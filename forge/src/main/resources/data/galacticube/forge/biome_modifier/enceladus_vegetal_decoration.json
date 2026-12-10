@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:enceladus",
+  "features": [
+    "galacticube:enceladus_cryovolcano",
+    "galacticube:enceladus_ice_crystal_cluster"
+  ],
+  "step": "vegetal_decoration"
+}

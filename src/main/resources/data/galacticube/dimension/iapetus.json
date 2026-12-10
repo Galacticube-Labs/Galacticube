@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:iapetus",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:iapetus"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}

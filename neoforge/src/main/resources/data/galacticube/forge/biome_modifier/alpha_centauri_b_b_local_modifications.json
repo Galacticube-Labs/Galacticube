@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:alpha_centauri_b_b",
+  "features": "galacticube:alpha_centauri_b_b_surface",
+  "step": "local_modifications"
+}

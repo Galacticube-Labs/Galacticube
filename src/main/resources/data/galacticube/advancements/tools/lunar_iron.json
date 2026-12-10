@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:lunar_iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.galacticube.tools.lunar_iron.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.tools.lunar_iron.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:lunar_iron_sword",
+              "galacticube:lunar_iron_pickaxe",
+              "galacticube:lunar_iron_axe",
+              "galacticube:lunar_iron_shovel",
+              "galacticube:lunar_iron_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:tools/any_tool",
+  "rewards": {
+    "experience": 20
+  }
+}

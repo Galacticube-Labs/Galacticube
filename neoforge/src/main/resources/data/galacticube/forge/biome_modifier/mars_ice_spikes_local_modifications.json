@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:mars_ice_spikes",
+  "features": "galacticube:mars_surface",
+  "step": "local_modifications"
+}

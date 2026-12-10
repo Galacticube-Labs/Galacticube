@@ -1,0 +1,19 @@
+{
+  "type": "galacticube:mars_manned_weather_station",
+  "biomes": "galacticube:mars",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "galacticube:space_worker",
+          "weight": 8,
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ]
+    }
+  }
+}

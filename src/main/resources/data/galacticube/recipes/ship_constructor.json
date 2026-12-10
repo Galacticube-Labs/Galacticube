@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MPM",
+    "MCM",
+    "MRM"
+  ],
+  "key": {
+    "M": { "item": "galacticube:rocket_metal" },
+    "P": { "item": "galacticube:rocket_panel" },
+    "C": { "item": "galacticube:worker_console" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "item": "galacticube:ship_constructor",
+    "count": 1
+  }
+}

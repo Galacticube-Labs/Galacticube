@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:callisto",
+  "features": [
+    "galacticube:callisto_surface",
+    "galacticube:callisto_relief"
+  ],
+  "step": "local_modifications"
+}

@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:lunar_rocket"
+    },
+    "title": {
+      "translate": "advancements.galacticube.rockets.mk1.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.rockets.mk1.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:lunar_rocket",
+              "galacticube:classic_lunar_rocket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:rockets/root",
+  "rewards": {
+    "experience": 15
+  }
+}

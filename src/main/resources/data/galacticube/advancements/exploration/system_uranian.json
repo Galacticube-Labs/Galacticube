@@ -1,0 +1,70 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_miranda"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_uranian.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_uranian.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_miranda": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:miranda"
+      }
+    },
+    "visit_ariel": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:ariel"
+      }
+    },
+    "visit_umbriel": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:umbriel"
+      }
+    },
+    "visit_titania": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:titania"
+      }
+    },
+    "visit_oberon": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:oberon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_miranda"
+    ],
+    [
+      "visit_ariel"
+    ],
+    [
+      "visit_umbriel"
+    ],
+    [
+      "visit_titania"
+    ],
+    [
+      "visit_oberon"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_oberon",
+  "rewards": {
+    "experience": 100
+  }
+}

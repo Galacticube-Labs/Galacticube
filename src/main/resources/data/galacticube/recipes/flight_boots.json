@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "LCL",
+    "B B"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_boots"
+    },
+    "L": {
+      "item": "galacticube:lunar_iron_ingot"
+    },
+    "F": {
+      "item": "galacticube:rocket_fin"
+    },
+    "B": {
+      "item": "galacticube:battery"
+    }
+  },
+  "result": {
+    "item": "galacticube:flight_boots",
+    "count": 1
+  }
+}

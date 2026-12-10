@@ -1,0 +1,12 @@
+{
+  "type": "galacticube:ganymede",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:ganymede"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}
+

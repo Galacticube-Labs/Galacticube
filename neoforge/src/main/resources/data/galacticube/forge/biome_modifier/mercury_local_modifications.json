@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:mercury",
+  "features": [
+    "galacticube:mercury_surface",
+    "galacticube:mercury_craters"
+  ],
+  "step": "local_modifications"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:ganymede_furrow_complex",
+  "biomes": "galacticube:ganymede",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

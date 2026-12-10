@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:umbriel",
+  "features": "galacticube:umbriel_surface",
+  "step": "local_modifications"
+}

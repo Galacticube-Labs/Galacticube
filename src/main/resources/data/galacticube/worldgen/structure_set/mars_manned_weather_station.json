@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:mars_manned_weather_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 32,
+    "salt": 552019378
+  }
+}

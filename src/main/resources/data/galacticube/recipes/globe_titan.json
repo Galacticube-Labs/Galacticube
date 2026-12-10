@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticube:rocket_metal"
+    },
+    {
+      "item": "galacticube:titan_dust"
+    }
+  ],
+  "result": {
+    "item": "galacticube:globe_titan",
+    "count": 1
+  }
+}

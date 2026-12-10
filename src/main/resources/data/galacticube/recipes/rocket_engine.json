@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DRD",
+    "DRD",
+    "D D"
+  ],
+  "key": {
+    "D": { "item": "galacticube:rocket_dark" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "item": "galacticube:rocket_engine",
+    "count": 1
+  }
+}

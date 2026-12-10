@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:ariel",
+  "features": "galacticube:ariel_surface",
+  "step": "local_modifications"
+}

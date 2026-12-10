@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:titan_citadel",
+  "biomes": "galacticube:titan",
+  "step": "underground_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

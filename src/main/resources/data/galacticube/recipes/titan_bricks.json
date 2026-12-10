@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "galacticube:titan_stone"
+    }
+  },
+  "result": {
+    "item": "galacticube:titan_bricks",
+    "count": 4
+  }
+}

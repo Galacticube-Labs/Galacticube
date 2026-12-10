@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": { "item": "galacticube:lunar_dust" },
+  "result": "galacticube:lunar_stone",
+  "experience": 0.1,
+  "cookingtime": 200
+}
+
+
+

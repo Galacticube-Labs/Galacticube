@@ -1,0 +1,29 @@
+Galacticube texture atlas — 25 sheets
+
+Source PNGs under textures/: 753
+
+_sheet_blocks_01_inner_rocky_p1.png
+_sheet_blocks_01_inner_rocky_p2.png
+_sheet_blocks_02_jupiter_saturn_moons_p1.png
+_sheet_blocks_02_jupiter_saturn_moons_p2.png
+_sheet_blocks_03_outer_moons_p1.png
+_sheet_blocks_03_outer_moons_p2.png
+_sheet_blocks_04_dwarfs_minor_p1.png
+_sheet_blocks_04_dwarfs_minor_p2.png
+_sheet_blocks_05_exoplanets_p1.png
+_sheet_blocks_05_exoplanets_p2.png
+_sheet_blocks_05_exoplanets_p3.png
+_sheet_blocks_06_shared_special.png
+_sheet_blocks_07_tech_overworld.png
+_sheet_blocks_08_other.png
+_sheet_items_p1.png
+_sheet_items_p2.png
+_sheet_items_p3.png
+_sheet_gui_icons_p1.png
+_sheet_gui_icons_p2.png
+_sheet_gui_large_p1.png
+_sheet_gui_large_p2.png
+_sheet_entity_p1.png
+_sheet_entity_p2.png
+_sheet_entity_p3.png
+_sheet_models_environment.png

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:callisto_ring_basin_outpost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 60,
+    "separation": 26,
+    "salt": 940102
+  }
+}

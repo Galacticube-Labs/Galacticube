@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "minecraft:black_dye" }
+  },
+  "result": {
+    "item": "galacticube:rocket_dark",
+    "count": 8
+  }
+}
+

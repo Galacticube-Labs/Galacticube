@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:ceres_occator_outpost",
+  "biomes": "galacticube:ceres",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

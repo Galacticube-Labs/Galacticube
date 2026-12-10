@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:centauri_ruin_b_c",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 8,
+    "salt": 2100505
+  }
+}

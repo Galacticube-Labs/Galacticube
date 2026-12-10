@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_callisto"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.visit_callisto.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.visit_callisto.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:callisto"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_io",
+  "rewards": {
+    "experience": 20
+  }
+}

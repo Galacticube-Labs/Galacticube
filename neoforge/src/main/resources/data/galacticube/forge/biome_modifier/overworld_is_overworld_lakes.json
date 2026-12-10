@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "galacticube:surface_oil_seep",
+  "step": "lakes"
+}

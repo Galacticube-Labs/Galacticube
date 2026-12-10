@@ -1,0 +1,18 @@
+{
+  "type": "galacticube:mars_pyramid",
+  "biomes": "galacticube:mars",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "galacticube:mummy",
+          "weight": 5,
+          "minCount": 2,
+          "maxCount": 4
+        }
+      ]
+    }
+  }
+}

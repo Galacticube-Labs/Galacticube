@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:barnard_d",
+  "features": "galacticube:barnard_d_surface",
+  "step": "local_modifications"
+}

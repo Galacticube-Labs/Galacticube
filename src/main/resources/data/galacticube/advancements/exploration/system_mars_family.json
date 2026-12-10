@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_phobos"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_mars_family.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_mars_family.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_mars": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:mars"
+      }
+    },
+    "visit_phobos": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:phobos"
+      }
+    },
+    "visit_deimos": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:deimos"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_mars"
+    ],
+    [
+      "visit_phobos"
+    ],
+    [
+      "visit_deimos"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_deimos",
+  "rewards": {
+    "experience": 60
+  }
+}

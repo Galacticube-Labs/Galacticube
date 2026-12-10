@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "active=false": { "model": "galacticube:block/oxygen_dome" },
+    "active=true": { "model": "galacticube:block/oxygen_dome" }
+  }
+}

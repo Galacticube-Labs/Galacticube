@@ -1,0 +1,8 @@
+{
+  "type": "galacticube:site",
+  "site": "proxima_scout_probe",
+  "biomes": "galacticube:proxima_d",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

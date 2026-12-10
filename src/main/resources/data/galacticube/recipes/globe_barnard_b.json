@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticube:rocket_metal"
+    },
+    {
+      "item": "galacticube:barnard_b_dust"
+    }
+  ],
+  "result": {
+    "item": "galacticube:globe_barnard_b",
+    "count": 1
+  }
+}

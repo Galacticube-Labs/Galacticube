@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "side",
+  "textures": {
+    "particle": "galacticube:block/globe/alpha_centauri_a_c"
+  }
+}

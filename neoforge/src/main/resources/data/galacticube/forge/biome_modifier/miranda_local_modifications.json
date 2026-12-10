@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:miranda",
+  "features": "galacticube:miranda_surface",
+  "step": "local_modifications"
+}

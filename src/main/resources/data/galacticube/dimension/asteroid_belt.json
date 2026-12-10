@@ -1,0 +1,11 @@
+{
+	"type": "galacticube:asteroid_belt",
+	"generator": {
+		"type": "minecraft:noise",
+		"settings": "galacticube:asteroid_belt",
+		"biome_source": {
+			"type": "minecraft:fixed",
+			"biome": "galacticube:asteroid_belt"
+		}
+	}
+}

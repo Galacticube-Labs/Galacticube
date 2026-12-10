@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:k2v_d_e",
+  "features": [
+    "galacticube:planet_iron_ore",
+    "galacticube:planet_nickel_ore",
+    "galacticube:planet_titanium_ore",
+    "galacticube:planet_uranium_ore"
+  ],
+  "step": "underground_ores"
+}

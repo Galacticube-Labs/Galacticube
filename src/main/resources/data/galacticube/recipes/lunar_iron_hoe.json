@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II",
+    " S",
+    " S"
+  ],
+  "key": {
+    "I": { "item": "galacticube:lunar_iron_ingot" },
+    "S": { "item": "galacticube:lunar_stick" }
+  },
+  "result": {
+    "item": "galacticube:lunar_iron_hoe",
+    "count": 1
+  }
+}
+

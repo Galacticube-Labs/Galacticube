@@ -1,0 +1,223 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "metal": "galacticube:block/rocket_metal",
+    "dark": "galacticube:block/rocket_dark",
+    "panel": "galacticube:block/rocket_panel",
+    "red": "galacticube:block/rocket_red",
+    "glass": "minecraft:block/glass"
+  },
+  "elements": [
+    {
+      "from": [3, 0, 3],
+      "to": [13, 2, 13],
+      "faces": {
+        "down": {"texture": "#dark", "cullface": "down"},
+        "up": {"texture": "#dark", "cullface": "up"},
+        "north": {"texture": "#dark"},
+        "south": {"texture": "#dark"},
+        "east": {"texture": "#dark"},
+        "west": {"texture": "#dark"}
+      }
+    },
+    {
+      "comment": "Нижняя стенка корпуса",
+      "from": [4, 2, 4],
+      "to": [12, 2.5, 12],
+      "faces": {
+        "down": {"texture": "#metal", "cullface": "down"},
+        "up": {"texture": "#metal", "cullface": "up"},
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "comment": "Северная стенка корпуса (пусто внутри)",
+      "from": [4, 2.5, 4],
+      "to": [12, 12, 4.5],
+      "faces": {
+        "north": {"texture": "#metal", "cullface": "north"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "comment": "Южная стенка корпуса (пусто внутри)",
+      "from": [4, 2.5, 11.5],
+      "to": [12, 12, 12],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal", "cullface": "south"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "comment": "Западная стенка корпуса (пусто внутри)",
+      "from": [4, 2.5, 4.5],
+      "to": [4.5, 12, 11.5],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal", "cullface": "west"}
+      }
+    },
+    {
+      "comment": "Восточная стенка корпуса (пусто внутри)",
+      "from": [11.5, 2.5, 4.5],
+      "to": [12, 12, 11.5],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal", "cullface": "east"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "comment": "Небольшое окно из стекла на северной стороне",
+      "from": [6.5, 6, 3.5],
+      "to": [9.5, 8, 4],
+      "faces": {
+        "north": {"texture": "#glass", "cullface": "north"},
+        "south": {"texture": "#glass"},
+        "east": {"texture": "#glass"},
+        "west": {"texture": "#glass"},
+        "up": {"texture": "#glass"},
+        "down": {"texture": "#glass"}
+      }
+    },
+    {
+      "comment": "Потолок корпуса ракеты (только верхняя грань, пусто внутри)",
+      "from": [4.5, 12, 4.5],
+      "to": [11.5, 12.3, 11.5],
+      "faces": {
+        "down": {"texture": "#metal"},
+        "up": {"texture": "#metal", "cullface": "up"},
+        "north": {"texture": "#metal", "cullface": "north"},
+        "south": {"texture": "#metal", "cullface": "south"},
+        "east": {"texture": "#metal", "cullface": "east"},
+        "west": {"texture": "#metal", "cullface": "west"}
+      }
+    },
+    {
+      "comment": "Нижняя стенка верхней части (переходной этаж)",
+      "from": [5, 12.2, 5],
+      "to": [11, 12.5, 11],
+      "faces": {
+        "down": {"texture": "#metal", "cullface": "down"},
+        "north": {"texture": "#metal", "cullface": "north"},
+        "south": {"texture": "#metal", "cullface": "south"},
+        "east": {"texture": "#metal", "cullface": "east"},
+        "west": {"texture": "#metal", "cullface": "west"}
+      }
+    },
+    {
+      "comment": "Северная стенка верхней части",
+      "from": [5, 12.5, 5],
+      "to": [11, 14, 5.5],
+      "faces": {
+        "north": {"texture": "#metal", "cullface": "north"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "comment": "Южная стенка верхней части",
+      "from": [5, 12.5, 10.5],
+      "to": [11, 14, 11],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal", "cullface": "south"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "comment": "Западная стенка верхней части",
+      "from": [5, 12.5, 5.5],
+      "to": [5.5, 14, 10.5],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal", "cullface": "west"}
+      }
+    },
+    {
+      "comment": "Восточная стенка верхней части",
+      "from": [10.5, 12.5, 5.5],
+      "to": [11, 14, 10.5],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal", "cullface": "east"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "from": [6, 14, 6],
+      "to": [10, 16, 10],
+      "faces": {
+        "down": {"texture": "#metal", "cullface": "down"},
+        "up": {"texture": "#metal", "cullface": "up"},
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"}
+      }
+    },
+    {
+      "from": [7, 5, 3],
+      "to": [9, 7, 4],
+      "faces": {
+        "north": {"texture": "#panel"},
+        "south": {"texture": "#panel"},
+        "east": {"texture": "#panel"},
+        "west": {"texture": "#panel"},
+        "up": {"texture": "#panel"},
+        "down": {"texture": "#panel"}
+      }
+    },
+    {
+      "from": [6.5, 4, 12],
+      "to": [9.5, 5, 13],
+      "faces": {
+        "north": {"texture": "#red"},
+        "south": {"texture": "#red"},
+        "east": {"texture": "#red"},
+        "west": {"texture": "#red"},
+        "up": {"texture": "#red"},
+        "down": {"texture": "#red"}
+      }
+    },
+    {
+      "from": [2, 3, 6],
+      "to": [4, 9, 10],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"},
+        "up": {"texture": "#metal"},
+        "down": {"texture": "#metal"}
+      }
+    },
+    {
+      "from": [12, 3, 6],
+      "to": [14, 9, 10],
+      "faces": {
+        "north": {"texture": "#metal"},
+        "south": {"texture": "#metal"},
+        "east": {"texture": "#metal"},
+        "west": {"texture": "#metal"},
+        "up": {"texture": "#metal"},
+        "down": {"texture": "#metal"}
+      }
+    }
+  ]
+}

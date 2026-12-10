@@ -1,0 +1,16 @@
+{
+  "name": "galacticube:moon_base/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "projection": "rigid",
+        "feature": "galacticube:moon_ruin"
+      }
+    }
+  ]
+}
+
+

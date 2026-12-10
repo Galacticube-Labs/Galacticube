@@ -1,0 +1,11 @@
+{
+	"type": "galacticube_galacticson:fifth_belt",
+	"generator": {
+		"type": "minecraft:noise",
+		"settings": "galacticube_galacticson:void_belt",
+		"biome_source": {
+			"type": "minecraft:fixed",
+			"biome": "galacticube_galacticson:fifth_belt"
+		}
+	}
+}

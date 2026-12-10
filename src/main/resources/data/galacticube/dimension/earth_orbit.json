@@ -1,0 +1,13 @@
+{
+	"type": "galacticube:earth_orbit",
+	"generator": {
+		"type": "minecraft:flat",
+		"settings": {
+			"biome": "galacticube:earth_orbit",
+			"lakes": false,
+			"features": false,
+			"layers": [],
+			"structure_overrides": []
+		}
+	}
+}

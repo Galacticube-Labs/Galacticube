@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:proxima_scout_probe",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 11,
+    "salt": 2100202
+  }
+}

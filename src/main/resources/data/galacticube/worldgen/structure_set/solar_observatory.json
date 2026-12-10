@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:solar_observatory",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 32,
+    "salt": 771003
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 8,
+          "name": "minecraft:iron_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 6,
+          "name": "minecraft:gold_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "galacticube:rocket_metal"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "galacticube:rocket_panel"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "galacticube:rocket_dark"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "galacticube:titanium_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "galacticube:nickel_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 6,
+          "name": "minecraft:bread"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "minecraft:cooked_beef"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "minecraft:redstone"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "minecraft:lapis_lazuli"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 2,
+          "name": "minecraft:emerald"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 2,
+          "name": "minecraft:diamond"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
+          "name": "galacticube:worker_console"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "galacticube:worker_crate"
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticube:rocket_metal"
+    },
+    {
+      "item": "galacticube:rhea_ice"
+    }
+  ],
+  "result": {
+    "item": "galacticube:globe_rhea",
+    "count": 1
+  }
+}

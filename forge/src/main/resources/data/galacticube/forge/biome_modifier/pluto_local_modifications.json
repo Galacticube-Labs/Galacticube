@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:pluto",
+  "features": "galacticube:pluto_surface",
+  "step": "local_modifications"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "RCR",
+    "LBL"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_helmet"
+    },
+    "L": {
+      "item": "galacticube:lunar_iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "B": {
+      "item": "galacticube:battery"
+    },
+    "R": {
+      "item": "galacticube:rocket_fin"
+    }
+  },
+  "result": {
+    "item": "galacticube:flight_helmet",
+    "count": 1
+  }
+}

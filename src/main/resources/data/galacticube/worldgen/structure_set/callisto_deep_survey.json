@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:callisto_deep_survey",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 52,
+    "separation": 22,
+    "salt": 940101
+  }
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cube_all",
+	"textures": {
+		"all": "galacticube_galacticson:block/kartos_dust"
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:europa",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:europa"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}

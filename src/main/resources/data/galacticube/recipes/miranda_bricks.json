@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "galacticube:miranda_stone"
+    }
+  },
+  "result": {
+    "item": "galacticube:miranda_bricks",
+    "count": 4
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_rhea"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.visit_rhea.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.visit_rhea.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:rhea"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_saturn_rings",
+  "rewards": {
+    "experience": 20
+  }
+}

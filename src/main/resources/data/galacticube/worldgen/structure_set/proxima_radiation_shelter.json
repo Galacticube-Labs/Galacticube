@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:proxima_radiation_shelter",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 13,
+    "salt": 2100201
+  }
+}

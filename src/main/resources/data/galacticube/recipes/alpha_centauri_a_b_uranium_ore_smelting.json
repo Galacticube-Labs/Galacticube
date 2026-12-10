@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "galacticube:alpha_centauri_a_b_uranium_ore"
+  },
+  "result": "galacticube:uranium_ingot",
+  "experience": 1.0,
+  "cookingtime": 200
+}

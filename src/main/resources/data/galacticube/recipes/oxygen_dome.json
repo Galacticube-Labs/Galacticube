@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GTG",
+    "IRI"
+  ],
+  "key": {
+    "G": { "item": "minecraft:glass" },
+    "T": { "item": "galacticube:oxygen_tank" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": { "item": "galacticube:oxygen_dome", "count": 1 }
+}

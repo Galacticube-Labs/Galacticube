@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_k2_18b"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_k2_18.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_k2_18.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_k2_18b": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:k2_18b"
+      }
+    },
+    "visit_k2_18c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:k2_18c"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_k2_18b"
+    ],
+    [
+      "visit_k2_18c"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_k2_18c",
+  "rewards": {
+    "experience": 80
+  }
+}

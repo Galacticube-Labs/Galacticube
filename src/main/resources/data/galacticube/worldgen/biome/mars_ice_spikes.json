@@ -1,0 +1,44 @@
+{
+  "precipitation": "none",
+  "temperature": -0.7,
+  "downfall": 0.0,
+  "effects": {
+    "sky_color": 3947574,
+    "fog_color": 4530970,
+    "water_color": 4530970,
+    "water_fog_color": 3215380
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": []
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ice_spike",
+      "minecraft:ice_patch"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": false
+}

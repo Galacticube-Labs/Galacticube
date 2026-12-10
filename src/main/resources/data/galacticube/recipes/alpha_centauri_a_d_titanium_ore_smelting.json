@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "galacticube:alpha_centauri_a_d_titanium_ore"
+  },
+  "result": "galacticube:titanium_ingot",
+  "experience": 0.8,
+  "cookingtime": 200
+}

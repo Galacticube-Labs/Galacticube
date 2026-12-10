@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": { "item": "galacticube:miranda_dense_titanium_ore" },
+  "result": "galacticube:titanium_ingot",
+  "experience": 1.2,
+  "cookingtime": 100
+}

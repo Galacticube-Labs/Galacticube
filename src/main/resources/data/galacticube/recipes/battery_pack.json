@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["BBB", "BMB", "BBB"],
+  "key": {
+    "B": { "item": "galacticube:battery" },
+    "M": { "item": "galacticube:energy_matrix" }
+  },
+  "result": { "item": "galacticube:battery_pack", "count": 1 }
+}

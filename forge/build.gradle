@@ -1,0 +1,230 @@
+plugins {
+    id 'dev.architectury.loom' version "${architectury_loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    silentMojangMappingsLicense()
+    forge {
+        mixinConfig "galacticube.mixins.json"
+        mixinConfig "galacticube.common.mixins.json"
+        mixinConfig "galacticube.forge.mixins.json"
+    }
+}
+
+def generatedForgeSrcDir = layout.buildDirectory.dir("generated/sources/forgeShared/java")
+def generatedForgeResDir = layout.buildDirectory.dir("generated/resources/forgeShared")
+
+// Files hand-ported directly under forge/src/main/java/
+def handPortedFiles = [
+    "ru/galacticube/GalacticubeMod.java",
+    "ru/galacticube/api/event/GalaxyInitCallback.java",
+    "ru/galacticube/api/event/PlanetArriveCallback.java",
+    "ru/galacticube/api/event/PlanetRegisterCallback.java",
+    "ru/galacticube/api/event/PlanetTickCallback.java",
+    "ru/galacticube/api/event/SystemRegisterCallback.java",
+    "ru/galacticube/impl/api/GalacticubeAddonLoader.java",
+    "ru/galacticube/content/GCBlockEntities.java",
+    "ru/galacticube/content/GCEntities.java",
+    "ru/galacticube/content/GCGameRules.java",
+    "ru/galacticube/content/GCScreenHandlers.java",
+    "ru/galacticube/content/rocket/LunarRocketLaunchNetworking.java",
+    "ru/galacticube/content/rocket/RocketPlayerStateEvents.java",
+    "ru/galacticube/content/station/StationNetworking.java",
+    "ru/galacticube/gameplay/CrudeOilEffects.java",
+    "ru/galacticube/command/GCCommands.java",
+    "ru/galacticube/worldgen/GCWorldgen.java",
+    "ru/galacticube/client/GalacticubeModClient.java",
+    "ru/galacticube/client/VehicleCameraHandler.java",
+    "ru/galacticube/client/compat/IrisCompat.java",
+    "ru/galacticube/content/rocket/client/LunarRocketKeyHandler.java",
+]
+
+// Files auto-adapted from ../src/ with targeted mechanical replacements
+def adaptedCommonFiles = [
+    "ru/galacticube/content/GCBlocks.java",
+    "ru/galacticube/content/GCItems.java",
+    "ru/galacticube/content/ProximaContent.java",
+    "ru/galacticube/content/GCSounds.java",
+    "ru/galacticube/content/GCFluids.java",
+    "ru/galacticube/content/GCItemGroup.java",
+    "ru/galacticube/worldgen/structure/GCStructures.java",
+    "ru/galacticube/worldgen/structure/GCStructurePieces.java",
+    "ru/galacticube/worldgen/structure/dungeon/GCStructurePieces.java",
+    "ru/galacticube/content/energy/SolarPanelBlockEntity.java",
+    "ru/galacticube/content/energy/CoalGeneratorBlockEntity.java",
+    "ru/galacticube/content/energy/ChargerBlockEntity.java",
+    "ru/galacticube/content/oil/OilRefineryBlockEntity.java",
+    "ru/galacticube/content/oxygen/OxygenDistributorBlockEntity.java",
+    "ru/galacticube/content/oxygen/OxygenDomeBlockEntity.java",
+    "ru/galacticube/content/ship/ShipConstructorBlockEntity.java",
+    "ru/galacticube/content/rocket/LunarRocketBlockEntity.java",
+    "ru/galacticube/content/rocket/LunarRocketBlock.java",
+    "ru/galacticube/content/rocket/entity/RocketHitboxEntity.java",
+    "ru/galacticube/content/rocket/RocketHitboxBlock.java",
+    "ru/galacticube/gameplay/weather/MarsDustStormManager.java",
+    "ru/galacticube/gameplay/weather/VenusAcidRainManager.java",
+    "ru/galacticube/gameplay/weather/MercurySolarStormManager.java",
+    "ru/galacticube/gameplay/weather/ProximaFlareManager.java",
+]
+
+def adaptedClientFiles = [
+    "ru/galacticube/content/rocket/client/DestinationScreen.java",
+    "ru/galacticube/content/rocket/client/EarthScreen.java",
+    "ru/galacticube/content/rocket/client/GasGiantScreen.java",
+    "ru/galacticube/content/rocket/client/LunarRocketScreen.java",
+    "ru/galacticube/client/render/GCMoonRendering.java",
+    "ru/galacticube/client/render/sky/GalacticSkyRenderer.java",
+    "ru/galacticube/client/render/sky/MarsVacuumSkyRenderer.java",
+    "ru/galacticube/client/render/sky/MarsMoonSkyRenderer.java",
+    "ru/galacticube/client/render/weather/MarsDustStormRenderer.java",
+    "ru/galacticube/client/render/weather/VenusAcidRainRenderer.java",
+    "ru/galacticube/client/render/weather/MercurySolarStormRenderer.java",
+]
+
+def adaptedSet = (adaptedCommonFiles + adaptedClientFiles) as Set
+def handPortedSet = handPortedFiles as Set
+
+tasks.register("generateForgeAdaptedSources") {
+    def outDir = generatedForgeSrcDir.get().asFile
+    def rootMain = file("../src/main/java")
+    def rootClient = file("../src/client/java")
+    inputs.dir(rootMain)
+    inputs.dir(rootClient)
+    outputs.dir(outDir)
+
+    doLast {
+        outDir.deleteDir()
+        outDir.mkdirs()
+
+        def processTree = { File rootDir ->
+            rootDir.eachFileRecurse { File f ->
+                if (!f.isFile() || !f.name.endsWith(".java")) return
+                String relPath = rootDir.toPath().relativize(f.toPath()).toString().replace("\\", "/")
+                if (handPortedSet.contains(relPath)) return
+
+                def dstFile = new File(outDir, relPath)
+                dstFile.parentFile.mkdirs()
+                String text = f.getText("UTF-8")
+
+                if (adaptedSet.contains(relPath)) {
+                    // 1. Registry.register -> ForgeRegistryCollector.register (word-boundary safe)
+                    text = text.replaceAll(/(?<![A-Za-z0-9_])Registry\.register\(/, "ru.galacticube.forge.ForgeRegistryCollector.register(")
+                    // 2. FabricItemGroup -> vanilla ItemGroup
+                    text = text.replace("import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;", "")
+                    text = text.replace("FabricItemGroup.builder()", "ItemGroup.builder()")
+                    // 3. ExtendedScreenHandlerFactory -> ForgeExtendedScreenHandlerFactory
+                    text = text.replace(
+                        "net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory",
+                        "ru.galacticube.forge.ExtendedScreenHandlerFactory"
+                    )
+                    text = text.replace("ExtendedScreenHandlerFactory", "ForgeExtendedScreenHandlerFactory")
+                    // 4. Networking
+                    text = text.replace("import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;", "")
+                    text = text.replace("import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;", "")
+                    text = text.replace("import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;", "")
+                    text = text.replace("PacketByteBufs.create()", "ru.galacticube.forge.ForgeNetwork.createBuf()")
+                    text = text.replace("ServerPlayNetworking.send(", "ru.galacticube.forge.ForgeNetwork.sendToPlayer(")
+                    text = text.replace("ClientPlayNetworking.send(", "ru.galacticube.forge.ForgeNetwork.sendToServer(")
+                    // 5. DimensionRenderingRegistry & WorldRenderContext
+                    text = text.replace(
+                        "net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry",
+                        "ru.galacticube.forge.client.DimensionRenderingRegistry"
+                    )
+                    text = text.replace(
+                        "net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext",
+                        "ru.galacticube.forge.client.WorldRenderContext"
+                    )
+                    text = text.replace("DimensionRenderingRegistry", "ForgeDimensionRendering")
+                    text = text.replace("WorldRenderContext", "ForgeWorldRenderContext")
+                    // 6. Forge LiquidBlock/BucketItem need Supplier to avoid "No delegate exists"
+                    text = text.replace("new FluidBlock(GCFluids.STILL_METHANE,", "new FluidBlock(() -> GCFluids.STILL_METHANE,")
+                    text = text.replace("new FluidBlock(GCFluids.STILL_CRUDE_OIL,", "new FluidBlock(() -> GCFluids.STILL_CRUDE_OIL,")
+                    text = text.replace("new BucketItem(GCFluids.STILL_METHANE,", "new BucketItem(() -> GCFluids.STILL_METHANE,")
+                    text = text.replace("new BucketItem(GCFluids.STILL_CRUDE_OIL,", "new BucketItem(() -> GCFluids.STILL_CRUDE_OIL,")
+                }
+
+                dstFile.setText(text, "UTF-8")
+            }
+        }
+
+        processTree(rootMain)
+        processTree(rootClient)
+    }
+}
+
+tasks.register("syncSharedResources", Sync) {
+    from("../src/main/resources") {
+        exclude "fabric.mod.json"
+        exclude "galacticube.mixins.json"
+        exclude "galacticube.common.mixins.json"
+    }
+    into generatedForgeResDir
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir generatedForgeSrcDir
+        }
+        resources {
+            srcDir generatedForgeResDir
+        }
+    }
+}
+
+tasks.named("compileJava") {
+    dependsOn("generateForgeAdaptedSources")
+}
+
+tasks.named("processResources") {
+    dependsOn("syncSharedResources")
+}
+
+tasks.matching { it.name == "sourcesJar" }.configureEach {
+    dependsOn("generateForgeAdaptedSources", "syncSharedResources")
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    forge "net.minecraftforge:forge:${project.forge_version}"
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    inputs.property "version", project.version
+    filesMatching("META-INF/mods.toml") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = "UTF-8"
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+    manifest {
+        attributes([
+            "MixinConfigs": "galacticube.mixins.json,galacticube.common.mixins.json,galacticube.forge.mixins.json"
+        ])
+    }
+}

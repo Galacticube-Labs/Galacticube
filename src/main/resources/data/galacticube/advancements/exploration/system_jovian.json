@@ -1,0 +1,61 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_io"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_jovian.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_jovian.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_io": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:io"
+      }
+    },
+    "visit_europa": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:europa"
+      }
+    },
+    "visit_ganymede": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:ganymede"
+      }
+    },
+    "visit_callisto": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:callisto"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_io"
+    ],
+    [
+      "visit_europa"
+    ],
+    [
+      "visit_ganymede"
+    ],
+    [
+      "visit_callisto"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_callisto",
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticube:rocket_metal"
+    },
+    {
+      "item": "galacticube:proxima_b_dust"
+    }
+  ],
+  "result": {
+    "item": "galacticube:globe_proxima_b",
+    "count": 1
+  }
+}

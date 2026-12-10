@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:callisto_deep_survey",
+  "biomes": "galacticube:callisto",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

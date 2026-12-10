@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "UIU",
+    "UCU",
+    "U U"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_legs"
+    },
+    "U": {
+      "item": "galacticube:uranium_ingot"
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    }
+  },
+  "result": {
+    "item": "galacticube:cryo_leggings",
+    "count": 1
+  }
+}

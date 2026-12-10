@@ -1,0 +1,13 @@
+{
+  "type": "galacticube:moon",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:moon"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}
+
+

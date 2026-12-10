@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:abandoned_lunar_base",
+  "biomes": "#galacticube:moon",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

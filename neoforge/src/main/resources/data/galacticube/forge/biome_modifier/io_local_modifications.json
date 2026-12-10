@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:io",
+  "features": [
+    "galacticube:io_surface",
+    "galacticube:io_volcanic_relief"
+  ],
+  "step": "local_modifications"
+}

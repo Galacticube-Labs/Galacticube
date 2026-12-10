@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_kepler_22b"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.visit_kepler_22b.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.visit_kepler_22b.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:kepler_22b"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "galacticube:exploration/system_sol_complete",
+  "rewards": {
+    "experience": 20
+  }
+}

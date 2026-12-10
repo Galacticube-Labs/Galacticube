@@ -1,0 +1,8 @@
+{
+  "type": "galacticube:site",
+  "site": "proxima_anomaly_ruin",
+  "biomes": "galacticube:proxima_b",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

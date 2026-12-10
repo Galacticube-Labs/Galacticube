@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "galacticube:block/ship_constructor" },
+    "facing=south": { "model": "galacticube:block/ship_constructor", "y": 180 },
+    "facing=west":  { "model": "galacticube:block/ship_constructor", "y": 270 },
+    "facing=east":  { "model": "galacticube:block/ship_constructor", "y": 90 }
+  }
+}

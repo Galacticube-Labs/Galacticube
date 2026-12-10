@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:nereid",
+  "features": "galacticube:nereid_surface",
+  "step": "local_modifications"
+}

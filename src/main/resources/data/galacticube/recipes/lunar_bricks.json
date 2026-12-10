@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": { "item": "galacticube:lunar_stone" }
+  },
+  "result": {
+    "item": "galacticube:lunar_bricks",
+    "count": 4
+  }
+}
+
+
+
+
+
+

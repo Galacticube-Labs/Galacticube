@@ -1,0 +1,14 @@
+{
+  "type": "galacticube:space_station",
+  "biomes": "#galacticube:space_biomes",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "full",
+      "spawns": [
+        { "type": "galacticube:space_worker", "weight": 5, "minCount": 2, "maxCount": 5 }
+      ]
+    }
+  }
+}
+

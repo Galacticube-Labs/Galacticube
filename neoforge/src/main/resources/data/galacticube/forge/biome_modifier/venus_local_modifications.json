@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:venus",
+  "features": [
+    "galacticube:venus_surface",
+    "galacticube:venus_calderas",
+    "galacticube:venus_ridges"
+  ],
+  "step": "local_modifications"
+}

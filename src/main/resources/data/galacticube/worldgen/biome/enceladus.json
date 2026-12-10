@@ -1,0 +1,38 @@
+{
+  "precipitation": "none",
+  "temperature": 0.0,
+  "downfall": 0.0,
+  "effects": {
+    "sky_color": 10526880,
+    "fog_color": 12632256,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "galacticube:plume_crawler",
+        "weight": 80,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "galacticube:ice_parasite",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": { "air": [] },
+  "features": [],
+  "has_precipitation": false
+}

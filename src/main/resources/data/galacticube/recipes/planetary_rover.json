@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " T ",
+    "EBE",
+    "MMM"
+  ],
+  "key": {
+    "T": { "item": "galacticube:titanium_ingot" },
+    "E": { "item": "galacticube:rocket_engine" },
+    "B": { "item": "galacticube:battery" },
+    "M": { "item": "galacticube:rocket_metal" }
+  },
+  "result": {
+    "item": "galacticube:planetary_rover",
+    "count": 1
+  }
+}

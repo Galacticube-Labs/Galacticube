@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:iapetus",
+  "features": [
+    "galacticube:iapetus_surface",
+    "galacticube:iapetus_ridge"
+  ],
+  "step": "local_modifications"
+}

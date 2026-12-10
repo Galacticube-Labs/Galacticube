@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:alpha_centauri_b_b",
+  "features": [
+    "galacticube:planet_iron_ore",
+    "galacticube:planet_nickel_ore",
+    "galacticube:planet_titanium_ore",
+    "galacticube:planet_uranium_ore",
+    "galacticube:alpha_centauri_b_b_oxide_vein"
+  ],
+  "step": "underground_ores"
+}

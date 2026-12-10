@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:nereid_geological_archive",
+  "biomes": "galacticube:nereid",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

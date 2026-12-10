@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "NCN",
+    "O O"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_boots"
+    },
+    "N": {
+      "item": "galacticube:nickel_ingot"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "galacticube:acid_boots",
+    "count": 1
+  }
+}

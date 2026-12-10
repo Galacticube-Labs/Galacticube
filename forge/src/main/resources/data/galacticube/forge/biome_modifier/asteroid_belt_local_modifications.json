@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:asteroid_belt",
+  "features": "galacticube:asteroid_field",
+  "step": "local_modifications"
+}

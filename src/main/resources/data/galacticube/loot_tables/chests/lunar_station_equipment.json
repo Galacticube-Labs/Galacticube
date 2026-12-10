@@ -1,0 +1,55 @@
+{
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 6,
+          "name": "galacticube:lunar_iron_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 6,
+          "name": "galacticube:lunar_iron_pickaxe"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "galacticube:lunar_iron_axe"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "galacticube:flight_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "galacticube:flight_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "galacticube:space_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "galacticube:space_plate"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "minecraft:iron_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 3,
+          "name": "minecraft:iron_pickaxe"
+        }
+      ]
+    }
+  ]
+}
+

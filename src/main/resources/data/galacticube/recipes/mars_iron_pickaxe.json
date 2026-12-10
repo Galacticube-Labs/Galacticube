@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "I": {
+      "item": "galacticube:mars_iron_ingot"
+    },
+    "S": {
+      "item": "galacticube:lunar_stick"
+    }
+  },
+  "result": {
+    "item": "galacticube:mars_iron_pickaxe",
+    "count": 1
+  }
+}
+

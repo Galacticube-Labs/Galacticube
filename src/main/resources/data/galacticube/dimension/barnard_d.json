@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:barnard_d",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:barnard_d"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:mercury_research_station",
+  "biomes": "galacticube:mercury",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "galacticube:titania",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:titania"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}
+

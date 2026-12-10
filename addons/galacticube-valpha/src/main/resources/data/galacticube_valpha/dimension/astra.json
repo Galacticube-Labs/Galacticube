@@ -1,0 +1,11 @@
+{
+	"type": "galacticube_valpha:astra",
+	"generator": {
+		"type": "minecraft:noise",
+		"settings": "galacticube:rocky_planet",
+		"biome_source": {
+			"type": "minecraft:fixed",
+			"biome": "galacticube_valpha:astra"
+		}
+	}
+}

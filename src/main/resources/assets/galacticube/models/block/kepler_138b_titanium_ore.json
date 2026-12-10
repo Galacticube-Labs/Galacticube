@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "galacticube:block/kepler_138b_titanium_ore"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:europa_crash_site",
+  "biomes": "galacticube:europa",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

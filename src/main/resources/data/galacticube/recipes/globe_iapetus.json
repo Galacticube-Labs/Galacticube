@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticube:rocket_metal"
+    },
+    {
+      "item": "galacticube:iapetus_stone"
+    }
+  ],
+  "result": {
+    "item": "galacticube:globe_iapetus",
+    "count": 1
+  }
+}

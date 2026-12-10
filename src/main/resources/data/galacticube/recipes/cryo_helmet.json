@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "UIU",
+    "BCB",
+    "UIU"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_helmet"
+    },
+    "U": {
+      "item": "galacticube:uranium_ingot"
+    },
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "B": {
+      "item": "galacticube:battery"
+    }
+  },
+  "result": {
+    "item": "galacticube:cryo_helmet",
+    "count": 1
+  }
+}

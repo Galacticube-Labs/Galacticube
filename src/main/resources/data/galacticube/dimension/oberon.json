@@ -1,0 +1,12 @@
+{
+  "type": "galacticube:oberon",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:oberon"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}
+

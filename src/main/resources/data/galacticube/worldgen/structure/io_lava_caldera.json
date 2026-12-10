@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:io_lava_caldera",
+  "biomes": "galacticube:io",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

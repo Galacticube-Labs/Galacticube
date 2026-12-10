@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:uranium_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.galacticube.tools.uranium.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.tools.uranium.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:uranium_sword",
+              "galacticube:uranium_pickaxe",
+              "galacticube:uranium_axe",
+              "galacticube:uranium_shovel",
+              "galacticube:uranium_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:tools/any_tool",
+  "rewards": {
+    "experience": 20
+  }
+}

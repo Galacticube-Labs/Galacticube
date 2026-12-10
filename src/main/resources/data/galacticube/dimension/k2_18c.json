@@ -1,0 +1,18 @@
+{
+  "type": "galacticube:k2_18c",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "galacticube:k2_18c",
+      "features": true,
+      "lakes": false,
+      "layers": [
+        { "block": "minecraft:bedrock", "height": 1 },
+        { "block": "galacticube:k2_18c_stone", "height": 40 },
+        { "block": "galacticube:k2_18c_dust", "height": 3 },
+        { "block": "minecraft:water", "height": 20 }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

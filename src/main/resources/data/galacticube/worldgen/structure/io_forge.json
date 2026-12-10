@@ -1,0 +1,19 @@
+{
+  "type": "galacticube:io_forge",
+  "biomes": "galacticube:io",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "galacticube:sulfur_slime",
+          "weight": 3,
+          "minCount": 1,
+          "maxCount": 3
+        }
+      ]
+    }
+  }
+}

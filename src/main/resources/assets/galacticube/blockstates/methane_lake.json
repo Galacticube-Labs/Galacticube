@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "level=0": { "model": "galacticube:block/methane_lake" },
+    "level=1": { "model": "galacticube:block/methane_lake" },
+    "level=2": { "model": "galacticube:block/methane_lake" },
+    "level=3": { "model": "galacticube:block/methane_lake" },
+    "level=4": { "model": "galacticube:block/methane_lake" },
+    "level=5": { "model": "galacticube:block/methane_lake" },
+    "level=6": { "model": "galacticube:block/methane_lake" },
+    "level=7": { "model": "galacticube:block/methane_lake" },
+    "level=8": { "model": "galacticube:block/methane_lake" },
+    "level=9": { "model": "galacticube:block/methane_lake" },
+    "level=10": { "model": "galacticube:block/methane_lake" },
+    "level=11": { "model": "galacticube:block/methane_lake" },
+    "level=12": { "model": "galacticube:block/methane_lake" },
+    "level=13": { "model": "galacticube:block/methane_lake" },
+    "level=14": { "model": "galacticube:block/methane_lake" },
+    "level=15": { "model": "galacticube:block/methane_lake" }
+  }
+}

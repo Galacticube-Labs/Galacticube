@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:io_sulfur_fields",
+  "biomes": "galacticube:io",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

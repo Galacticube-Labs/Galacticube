@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:nickel_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.galacticube.tools.nickel.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.tools.nickel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:nickel_sword",
+              "galacticube:nickel_pickaxe",
+              "galacticube:nickel_axe",
+              "galacticube:nickel_shovel",
+              "galacticube:nickel_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:tools/any_tool",
+  "rewards": {
+    "experience": 20
+  }
+}

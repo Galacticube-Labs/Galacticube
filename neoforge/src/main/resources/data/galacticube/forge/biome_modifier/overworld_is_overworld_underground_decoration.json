@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "galacticube:cave_oil",
+  "step": "underground_decoration"
+}

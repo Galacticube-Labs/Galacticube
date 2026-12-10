@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:deedee",
+  "features": "galacticube:deedee_surface",
+  "step": "local_modifications"
+}

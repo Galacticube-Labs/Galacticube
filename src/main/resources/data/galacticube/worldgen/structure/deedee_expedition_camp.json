@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:deedee_expedition_camp",
+  "biomes": "galacticube:deedee",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

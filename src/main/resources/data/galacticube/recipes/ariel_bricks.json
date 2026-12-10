@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "galacticube:ariel_stone"
+    }
+  },
+  "result": {
+    "item": "galacticube:ariel_bricks",
+    "count": 4
+  }
+}

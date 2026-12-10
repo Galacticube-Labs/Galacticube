@@ -1,0 +1,432 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 9,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:lunar_stone"
+        },
+        "state": {
+          "Name": "galacticube:lunar_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:moon_rock"
+        },
+        "state": {
+          "Name": "galacticube:lunar_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:mars_stone"
+        },
+        "state": {
+          "Name": "galacticube:mars_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:venus_stone"
+        },
+        "state": {
+          "Name": "galacticube:venus_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:mercury_stone"
+        },
+        "state": {
+          "Name": "galacticube:mercury_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:io_stone"
+        },
+        "state": {
+          "Name": "galacticube:io_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:europa_stone"
+        },
+        "state": {
+          "Name": "galacticube:europa_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:ganymede_stone"
+        },
+        "state": {
+          "Name": "galacticube:ganymede_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:callisto_stone"
+        },
+        "state": {
+          "Name": "galacticube:callisto_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:titan_stone"
+        },
+        "state": {
+          "Name": "galacticube:titan_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:enceladus_stone"
+        },
+        "state": {
+          "Name": "galacticube:enceladus_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:rhea_stone"
+        },
+        "state": {
+          "Name": "galacticube:rhea_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:iapetus_stone"
+        },
+        "state": {
+          "Name": "galacticube:iapetus_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:iapetus_ridge_rock"
+        },
+        "state": {
+          "Name": "galacticube:iapetus_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:phobos_stone"
+        },
+        "state": {
+          "Name": "galacticube:phobos_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:deimos_stone"
+        },
+        "state": {
+          "Name": "galacticube:deimos_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:miranda_stone"
+        },
+        "state": {
+          "Name": "galacticube:miranda_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:ariel_stone"
+        },
+        "state": {
+          "Name": "galacticube:ariel_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:oberon_stone"
+        },
+        "state": {
+          "Name": "galacticube:oberon_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:titania_stone"
+        },
+        "state": {
+          "Name": "galacticube:titania_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:triton_stone"
+        },
+        "state": {
+          "Name": "galacticube:triton_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:nereid_stone"
+        },
+        "state": {
+          "Name": "galacticube:nereid_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:pluto_stone"
+        },
+        "state": {
+          "Name": "galacticube:pluto_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:ceres_stone"
+        },
+        "state": {
+          "Name": "galacticube:ceres_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:asteroid_stone"
+        },
+        "state": {
+          "Name": "galacticube:asteroid_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:asteroid_dust"
+        },
+        "state": {
+          "Name": "galacticube:asteroid_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:deedee_stone"
+        },
+        "state": {
+          "Name": "galacticube:deedee_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:alpha_centauri_a_b_stone"
+        },
+        "state": {
+          "Name": "galacticube:alpha_centauri_a_b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:alpha_centauri_a_c_stone"
+        },
+        "state": {
+          "Name": "galacticube:alpha_centauri_a_c_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:alpha_centauri_a_d_stone"
+        },
+        "state": {
+          "Name": "galacticube:alpha_centauri_a_d_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:alpha_centauri_b_b_stone"
+        },
+        "state": {
+          "Name": "galacticube:alpha_centauri_b_b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:alpha_centauri_b_c_stone"
+        },
+        "state": {
+          "Name": "galacticube:alpha_centauri_b_c_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:proxima_b_stone"
+        },
+        "state": {
+          "Name": "galacticube:proxima_b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:proxima_d_stone"
+        },
+        "state": {
+          "Name": "galacticube:proxima_d_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:proxima_c_stone"
+        },
+        "state": {
+          "Name": "galacticube:proxima_c_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:kepler_22b_stone"
+        },
+        "state": {
+          "Name": "galacticube:kepler_22b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:kepler_138b_stone"
+        },
+        "state": {
+          "Name": "galacticube:kepler_138b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:kepler_138c_stone"
+        },
+        "state": {
+          "Name": "galacticube:kepler_138c_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:kepler_138d_stone"
+        },
+        "state": {
+          "Name": "galacticube:kepler_138d_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:k2_18b_stone"
+        },
+        "state": {
+          "Name": "galacticube:k2_18b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:k2_18c_stone"
+        },
+        "state": {
+          "Name": "galacticube:k2_18c_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:gj_1214b_stone"
+        },
+        "state": {
+          "Name": "galacticube:gj_1214b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:toi_1452b_stone"
+        },
+        "state": {
+          "Name": "galacticube:toi_1452b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:k2v_b_stone"
+        },
+        "state": {
+          "Name": "galacticube:k2v_b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:barnard_b_stone"
+        },
+        "state": {
+          "Name": "galacticube:barnard_b_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:barnard_c_stone"
+        },
+        "state": {
+          "Name": "galacticube:barnard_c_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "galacticube:barnard_d_stone"
+        },
+        "state": {
+          "Name": "galacticube:barnard_d_iron_ore"
+        }
+      }
+    ]
+  }
+}

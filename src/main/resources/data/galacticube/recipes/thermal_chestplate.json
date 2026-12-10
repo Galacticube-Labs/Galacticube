@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TMT",
+    "TCT",
+    "THT"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_plate"
+    },
+    "T": {
+      "item": "galacticube:titanium_ingot"
+    },
+    "M": {
+      "item": "minecraft:magma_block"
+    },
+    "H": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "galacticube:thermal_chestplate",
+    "count": 1
+  }
+}

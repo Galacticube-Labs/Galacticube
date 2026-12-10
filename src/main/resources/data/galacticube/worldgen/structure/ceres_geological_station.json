@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:ceres_geological_station",
+  "biomes": "galacticube:ceres",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

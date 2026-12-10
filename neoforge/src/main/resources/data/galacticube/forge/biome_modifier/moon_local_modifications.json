@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:moon",
+  "features": [
+    "galacticube:moon_craters",
+    "galacticube:moon_plateaus",
+    "galacticube:moon_cracks",
+    "galacticube:moon_surface"
+  ],
+  "step": "local_modifications"
+}

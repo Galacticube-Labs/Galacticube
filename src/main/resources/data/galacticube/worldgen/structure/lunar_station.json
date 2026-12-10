@@ -1,0 +1,14 @@
+{
+  "type": "galacticube:lunar_station",
+  "biomes": "galacticube:moon",
+  "step": "surface_structures",
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "full",
+      "spawns": [
+        { "type": "galacticube:space_worker", "weight": 10, "minCount": 5, "maxCount": 15 }
+      ]
+    }
+  }
+}
+

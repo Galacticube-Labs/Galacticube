@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "ru.galacticube.forge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "galacticube-neoforge-refmap.json",
+  "mixins": [
+    "ForgeServerPlayerScreenMixin",
+    "ForgeFluidTypeMixin"
+  ],
+  "client": [
+    "client.ForgeWorldRendererMixin",
+    "client.ForgeBuiltinItemRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

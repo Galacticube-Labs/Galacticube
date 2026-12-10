@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "galacticube:lunar_dust" },
+    { "item": "galacticube:lunar_dust" },
+    { "item": "galacticube:lunar_dust" }
+  ],
+  "result": {
+    "item": "galacticube:lunar_stone",
+    "count": 1
+  }
+}
+
+
+

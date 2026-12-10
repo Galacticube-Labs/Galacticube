@@ -1,0 +1,4 @@
+﻿{
+  "structures": [{ "structure": "galacticube:ariel_survey_beacon", "weight": 1 }],
+  "placement": { "type": "minecraft:random_spread", "spacing": 40, "separation": 16, "salt": 441904 }
+}

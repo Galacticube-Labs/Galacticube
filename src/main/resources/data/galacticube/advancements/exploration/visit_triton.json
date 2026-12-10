@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_triton"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.visit_triton.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.visit_triton.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:triton"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "galacticube:exploration/system_uranian",
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:europa",
+  "features": [
+    "galacticube:europa_surface",
+    "galacticube:europa_double_ridges"
+  ],
+  "step": "local_modifications"
+}

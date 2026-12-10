@@ -1,0 +1,627 @@
+/* ═══════════════════════════════════════════════════════════
+   GALACTICUBE — Space-themed website
+   ═══════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-deep: #030510;
+    --bg-card: rgba(8, 12, 28, 0.85);
+    --accent: #00aaff;
+    --accent-dim: #005588;
+    --accent-glow: rgba(0, 170, 255, 0.3);
+    --text-primary: #e8ecf4;
+    --text-secondary: #8892a8;
+    --text-dim: #556078;
+    --border: rgba(0, 170, 255, 0.2);
+    --discord: #5865F2;
+    --modrinth: #1bd96a;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ─── Stars Canvas ─── */
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ─── Navigation ─── */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(3, 5, 16, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+}
+
+.brand-icon {
+    font-size: 1.4rem;
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.3s, text-shadow 0.3s;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ─── Hero Section ─── */
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    margin-bottom: 1.5rem;
+}
+
+.title-accent {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    text-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(0, 170, 255, 0.15);
+    display: block;
+}
+
+.hero-subtitle {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+}
+
+.hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.hero-meta {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.meta-tag {
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+}
+
+/* ─── Buttons ─── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent), #0066cc);
+    color: #fff;
+    box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 170, 255, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 170, 255, 0.1);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+}
+
+.btn-icon {
+    font-size: 1.1em;
+}
+
+/* ─── Section Titles ─── */
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 30px var(--accent-glow);
+}
+
+/* ─── Features Section ─── */
+.features {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(0, 170, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* ─── Gallery / Destinations Section ─── */
+.gallery {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+}
+
+.gallery-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin: -1.5rem auto 3rem;
+    font-size: 1rem;
+}
+
+.destinations-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dest-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+}
+
+.dest-group:hover {
+    border-color: rgba(0, 170, 255, 0.4);
+    box-shadow: 0 0 25px rgba(0, 170, 255, 0.08);
+}
+
+.dest-group-title {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.dest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dest-tag {
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    border: 1px solid;
+}
+
+.dest-tag.planet {
+    color: #ffaa44;
+    border-color: rgba(255, 170, 68, 0.3);
+    background: rgba(255, 170, 68, 0.08);
+}
+
+.dest-tag.home {
+    color: #44cc88;
+    border-color: rgba(68, 204, 136, 0.3);
+    background: rgba(68, 204, 136, 0.08);
+}
+
+.dest-tag.moon {
+    color: #aabbcc;
+    border-color: rgba(170, 187, 204, 0.25);
+    background: rgba(170, 187, 204, 0.06);
+}
+
+.dest-tag.dwarf {
+    color: #cc88dd;
+    border-color: rgba(204, 136, 221, 0.3);
+    background: rgba(204, 136, 221, 0.08);
+}
+
+.dest-tag.exo {
+    color: var(--accent);
+    border-color: rgba(0, 170, 255, 0.25);
+    background: rgba(0, 170, 255, 0.06);
+}
+
+.dest-tag.special {
+    color: #ffcc44;
+    border-color: rgba(255, 204, 68, 0.3);
+    background: rgba(255, 204, 68, 0.08);
+}
+
+/* ─── Download Section ─── */
+.download {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+.download-card {
+    background: var(--bg-card);
+    border: 1px solid var(--accent-dim);
+    border-radius: 16px;
+    padding: 3.5rem;
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(0, 170, 255, 0.08);
+}
+
+.download-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+}
+
+.download-card > p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+}
+
+.download-info {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.info-value {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* ─── Community Section ─── */
+.community {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+    text-align: center;
+}
+
+.community-desc {
+    color: var(--text-secondary);
+    max-width: 550px;
+    margin: -1.5rem auto 3rem;
+    line-height: 1.7;
+}
+
+.community-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.community-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s;
+    width: 280px;
+    text-align: center;
+}
+
+.community-card:hover {
+    transform: translateY(-4px);
+}
+
+.community-card.discord:hover {
+    border-color: var(--discord);
+    box-shadow: 0 0 30px rgba(88, 101, 242, 0.2);
+}
+
+.community-card.modrinth:hover {
+    border-color: var(--modrinth);
+    box-shadow: 0 0 30px rgba(27, 217, 106, 0.2);
+}
+
+.community-icon {
+    margin-bottom: 1rem;
+}
+
+.community-card.discord .community-icon { color: var(--discord); }
+.community-card.modrinth .community-icon { color: var(--modrinth); }
+
+.community-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.community-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* ─── Footer ─── */
+.footer {
+    position: relative;
+    z-index: 1;
+    padding: 3rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+}
+
+.footer-note {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+}
+
+.footer-copy {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+/* ─── Animations ─── */
+@keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 10px var(--accent-glow); }
+    50% { text-shadow: 0 0 25px var(--accent-glow), 0 0 50px rgba(0, 170, 255, 0.15); }
+}
+
+/* ─── Hero Visual (decorative planet) ─── */
+.hero-visual {
+    display: none; /* hidden on mobile, shown on large screens via JS or can be added later */
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 1.5rem;
+    }
+    
+    .nav-links {
+        display: none; /* mobile menu could be added later */
+    }
+    
+    .hero {
+        padding: 7rem 1.5rem 3rem;
+    }
+    
+    .title-accent {
+        letter-spacing: 0.15em;
+    }
+    
+    .features, .gallery, .download, .community {
+        padding: 4rem 1.5rem;
+    }
+    
+    .download-card {
+        padding: 2.5rem 1.5rem;
+    }
+    
+    .community-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-dim);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ─── Selection ─── */
+::selection {
+    background: rgba(0, 170, 255, 0.3);
+    color: #fff;
+}

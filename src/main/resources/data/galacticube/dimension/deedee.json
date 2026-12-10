@@ -1,0 +1,11 @@
+{
+  "type": "galacticube:deedee",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticube:deedee"
+    },
+    "settings": "galacticube:rocky_planet"
+  }
+}

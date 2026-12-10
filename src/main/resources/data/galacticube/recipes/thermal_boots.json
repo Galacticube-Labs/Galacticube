@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "TCT",
+    "TBT"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_boots"
+    },
+    "T": {
+      "item": "galacticube:titanium_ingot"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "result": {
+    "item": "galacticube:thermal_boots",
+    "count": 1
+  }
+}

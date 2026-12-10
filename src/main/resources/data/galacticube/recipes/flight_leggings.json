@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LTL",
+    "LCL",
+    "L L"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_legs"
+    },
+    "L": {
+      "item": "galacticube:lunar_iron_ingot"
+    },
+    "T": {
+      "item": "galacticube:rocket_tank"
+    }
+  },
+  "result": {
+    "item": "galacticube:flight_leggings",
+    "count": 1
+  }
+}

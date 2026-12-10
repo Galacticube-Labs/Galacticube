@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "galacticube:europa_stone"
+    }
+  },
+  "result": {
+    "item": "galacticube:europa_bricks",
+    "count": 4
+  }
+}

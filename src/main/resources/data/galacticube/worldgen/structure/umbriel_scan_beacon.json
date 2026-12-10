@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:umbriel_scan_beacon",
+  "biomes": "galacticube:umbriel",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

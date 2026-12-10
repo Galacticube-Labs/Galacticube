@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "galacticube:venus_stone"
+    }
+  },
+  "result": {
+    "item": "galacticube:venus_bricks",
+    "count": 4
+  }
+}

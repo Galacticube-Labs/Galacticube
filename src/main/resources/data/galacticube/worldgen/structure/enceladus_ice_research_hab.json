@@ -1,0 +1,7 @@
+{
+  "type": "galacticube:enceladus_ice_research_hab",
+  "biomes": "galacticube:enceladus",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

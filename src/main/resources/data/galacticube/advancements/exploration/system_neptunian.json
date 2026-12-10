@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_triton"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_neptunian.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_neptunian.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_triton": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:triton"
+      }
+    },
+    "visit_nereid": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:nereid"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_triton"
+    ],
+    [
+      "visit_nereid"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_nereid",
+  "rewards": {
+    "experience": 60
+  }
+}

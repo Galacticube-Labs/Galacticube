@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_moon"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.root.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "parent": "galacticube:root"
+}

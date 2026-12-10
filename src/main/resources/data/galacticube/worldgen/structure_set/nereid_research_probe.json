@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:nereid_research_probe",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 88,
+    "separation": 40,
+    "salt": 720003
+  }
+}

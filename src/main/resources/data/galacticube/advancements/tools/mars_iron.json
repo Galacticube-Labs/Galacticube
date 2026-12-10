@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:mars_iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.galacticube.tools.mars_iron.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.tools.mars_iron.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "galacticube:mars_iron_sword",
+              "galacticube:mars_iron_pickaxe",
+              "galacticube:mars_iron_axe",
+              "galacticube:mars_iron_shovel",
+              "galacticube:mars_iron_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "parent": "galacticube:tools/any_tool",
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "U U",
+    "ICI",
+    "UBU"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_plate"
+    },
+    "U": {
+      "item": "galacticube:uranium_ingot"
+    },
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "B": {
+      "item": "galacticube:battery"
+    }
+  },
+  "result": {
+    "item": "galacticube:cryo_chestplate",
+    "count": 1
+  }
+}

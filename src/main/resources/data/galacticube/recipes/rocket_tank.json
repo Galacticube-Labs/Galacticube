@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MIM",
+    "M M",
+    "MIM"
+  ],
+  "key": {
+    "M": { "item": "galacticube:rocket_metal" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "galacticube:rocket_tank",
+    "count": 1
+  }
+}

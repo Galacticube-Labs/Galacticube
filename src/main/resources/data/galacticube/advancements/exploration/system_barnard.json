@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_barnard_b"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_barnard.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_barnard.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_barnard_b": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:barnard_b"
+      }
+    },
+    "visit_barnard_c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:barnard_c"
+      }
+    },
+    "visit_barnard_d": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:barnard_d"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_barnard_b"
+    ],
+    [
+      "visit_barnard_c"
+    ],
+    [
+      "visit_barnard_d"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_barnard_d",
+  "rewards": {
+    "experience": 100
+  }
+}

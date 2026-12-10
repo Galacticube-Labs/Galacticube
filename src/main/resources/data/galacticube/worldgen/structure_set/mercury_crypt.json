@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:mercury_crypt",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 60,
+    "separation": 28,
+    "salt": 771005
+  }
+}

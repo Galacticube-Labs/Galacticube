@@ -1,0 +1,25 @@
+package ru.galacticube.content.entities.dungeon;
+
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.boss.BossBar;
+import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.world.World;
+
+/** Asteroid Belt boss — Meteorite Leviathan: giant of meteorites. */
+public class MeteoriteLeviathanEntity extends DungeonBossEntity {
+	public MeteoriteLeviathanEntity(EntityType<? extends HostileEntity> t, World w) { super(t, w, BossBar.Color.RED); }
+	public static DefaultAttributeContainer.Builder createAttributes() {
+		return HostileEntity.createHostileAttributes()
+				.add(EntityAttributes.GENERIC_MAX_HEALTH, 550).add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 22)
+				.add(EntityAttributes.GENERIC_ARMOR, 20).add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.15)
+				.add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 1.0).add(EntityAttributes.GENERIC_FOLLOW_RANGE, 48)
+				.add(EntityAttributes.GENERIC_ATTACK_KNOCKBACK, 4.0);
+	}
+	@Override protected SoundEvent getAmbientSound() { return SoundEvents.ENTITY_RAVAGER_AMBIENT; }
+	@Override protected SoundEvent getHurtSound(DamageSource s) { return SoundEvents.BLOCK_DEEPSLATE_HIT; }
+}

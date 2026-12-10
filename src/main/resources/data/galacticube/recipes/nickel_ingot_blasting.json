@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": { "item": "galacticube:nickel_ore" },
+  "result": "galacticube:nickel_ingot",
+  "experience": 0.7,
+  "cookingtime": 100
+}
+

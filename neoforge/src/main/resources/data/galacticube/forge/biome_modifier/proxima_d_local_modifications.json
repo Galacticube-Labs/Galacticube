@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:proxima_d",
+  "features": "galacticube:proxima_d_surface",
+  "step": "local_modifications"
+}

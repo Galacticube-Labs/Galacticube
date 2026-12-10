@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a new planet, vehicle, mechanic, or quality-of-life improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Exploration / planets
+        - Vehicles (rover, etc.)
+        - Rockets / stations
+        - Blocks / items / crafting
+        - UI / galactic map
+        - Audio
+        - Multi-loader / packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What do you want and why?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / ideas
+      description: Sketches, references, optional acceptance criteria.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope note
+      options:
+        - label: I understand features may ship on Fabric, Forge, and NeoForge together.
+          required: false

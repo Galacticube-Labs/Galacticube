@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Modrinth downloads
+    url: https://modrinth.com/mod/galacticube
+    about: Get the latest Fabric / Forge / NeoForge jars.
+  - name: CurseForge downloads
+    url: https://www.curseforge.com/minecraft/mc-mods/galacticube
+    about: Mirror downloads and files history.

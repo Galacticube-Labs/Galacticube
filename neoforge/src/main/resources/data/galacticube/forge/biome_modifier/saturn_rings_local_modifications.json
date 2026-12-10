@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "galacticube:saturn_rings",
+  "features": "galacticube:saturn_rings_field",
+  "step": "local_modifications"
+}

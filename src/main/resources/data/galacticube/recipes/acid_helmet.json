@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NON",
+    "GCG",
+    "NSN"
+  ],
+  "key": {
+    "C": {
+      "item": "galacticube:space_helmet"
+    },
+    "N": {
+      "item": "galacticube:nickel_ingot"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "item": "galacticube:acid_helmet",
+    "count": 1
+  }
+}

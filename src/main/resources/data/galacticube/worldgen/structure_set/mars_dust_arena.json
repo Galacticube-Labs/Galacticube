@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "galacticube:mars_dust_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 88,
+    "separation": 40,
+    "salt": 552019379
+  }
+}

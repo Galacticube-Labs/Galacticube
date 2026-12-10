@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_miranda"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.visit_miranda.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.visit_miranda.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:miranda"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "galacticube:exploration/system_saturnian",
+  "rewards": {
+    "experience": 20
+  }
+}

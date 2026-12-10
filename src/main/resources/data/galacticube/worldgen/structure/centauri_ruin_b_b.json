@@ -1,0 +1,8 @@
+{
+  "type": "galacticube:site",
+  "site": "centauri_ruin_b_b",
+  "biomes": "galacticube:alpha_centauri_b_b",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

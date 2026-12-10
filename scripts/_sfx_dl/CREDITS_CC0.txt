@@ -1,0 +1,11 @@
+CC0 sound sources used in Galacticube (processed/pitched):
+- rock_break.ogg — themightyglider / OpenGameArt (CC0), from SoundCollectah freesound
+- shovel.ogg — themightyglider / OpenGameArt (CC0), from RavenWolfProds freesound
+- boulder_drop.ogg, move_boulder.ogg — themightyglider / OpenGameArt (CC0)
+- stonecutter.ogg — themightyglider / OpenGameArt (CC0), from spookymodem freesound
+
+Original URLs:
+https://opengameart.org/content/breaking-rock
+https://opengameart.org/content/shovel-sound
+https://opengameart.org/content/moving-boulder
+https://opengameart.org/content/stonecutter-sfx

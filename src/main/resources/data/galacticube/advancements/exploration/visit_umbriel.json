@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_umbriel"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.visit_umbriel.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.visit_umbriel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:umbriel"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_miranda",
+  "rewards": {
+    "experience": 20
+  }
+}

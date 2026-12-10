@@ -1,0 +1,70 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:globe_titan"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.system_saturnian.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.system_saturnian.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_titan": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:titan"
+      }
+    },
+    "visit_enceladus": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:enceladus"
+      }
+    },
+    "visit_rhea": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:rhea"
+      }
+    },
+    "visit_iapetus": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:iapetus"
+      }
+    },
+    "visit_saturn_rings": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "galacticube:saturn_rings"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_titan"
+    ],
+    [
+      "visit_enceladus"
+    ],
+    [
+      "visit_rhea"
+    ],
+    [
+      "visit_iapetus"
+    ],
+    [
+      "visit_saturn_rings"
+    ]
+  ],
+  "parent": "galacticube:exploration/visit_iapetus",
+  "rewards": {
+    "experience": 100
+  }
+}

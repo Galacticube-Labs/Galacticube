@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "galacticube:block/nickel_ore",
+        "weight": 1
+      },
+      {
+        "model": "galacticube:block/nickel_ore",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "galacticube:block/nickel_ore",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "galacticube:block/nickel_ore",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "galacticube:block/nickel_ore_1",
+        "weight": 1
+      },
+      {
+        "model": "galacticube:block/nickel_ore_1",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "galacticube:block/nickel_ore_1",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "galacticube:block/nickel_ore_1",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "galacticube:block/nickel_ore_2",
+        "weight": 1
+      },
+      {
+        "model": "galacticube:block/nickel_ore_2",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "galacticube:block/nickel_ore_2",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "galacticube:block/nickel_ore_2",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "galacticube:block/nickel_ore_3",
+        "weight": 1
+      },
+      {
+        "model": "galacticube:block/nickel_ore_3",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "galacticube:block/nickel_ore_3",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "galacticube:block/nickel_ore_3",
+        "weight": 1,
+        "y": 270
+      }
+    ]
+  }
+}

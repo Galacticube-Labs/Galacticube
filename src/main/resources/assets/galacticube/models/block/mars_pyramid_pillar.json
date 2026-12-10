@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "galacticube:block/mars_pyramid_pillar",
+    "side": "galacticube:block/mars_pyramid_pillar"
+  }
+}

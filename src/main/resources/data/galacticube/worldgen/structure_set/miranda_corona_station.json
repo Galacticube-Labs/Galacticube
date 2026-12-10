@@ -1,0 +1,11 @@
+{
+  "structures": [
+    { "structure": "galacticube:miranda_corona_station", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 20,
+    "salt": 918273
+  }
+}
