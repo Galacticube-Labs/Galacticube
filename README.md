@@ -51,6 +51,8 @@ One codebase. Three loaders. Same adventure.
   <a href="https://modrinth.com/mod/galacticube"><img src="https://img.shields.io/badge/Download-Modrinth-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white" alt="Download on Modrinth"></a>
   &nbsp;
   <a href="https://www.curseforge.com/minecraft/mc-mods/galacticube"><img src="https://img.shields.io/badge/Download-CurseForge-F16436?style=for-the-badge&logo=curseforge&logoColor=white" alt="Download on CurseForge"></a>
+  &nbsp;
+  <a href="https://discord.gg/tHMnpWE8QU"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord"></a>
 </p>
 
 | Loader | Jar | Notes |
@@ -74,6 +76,7 @@ One codebase. Three loaders. Same adventure.
 
 ## Links
 
+- [Discord](https://discord.gg/tHMnpWE8QU) — community & release announcements
 - [Changelog](CHANGELOG.md)
 - [Issues & bug reports](https://github.com/Galacticube-Labs/Galacticube/issues/new/choose)
 - [Modrinth](https://modrinth.com/mod/galacticube) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/galacticube)

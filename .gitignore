@@ -49,9 +49,7 @@ addons/**/.gradle/
 .tmp_*/
 __pycache__/
 *.pyc
-.cursor/*
-!.cursor/rules/
-!.cursor/rules/**
+.cursor/
 
 # secrets
 .env
