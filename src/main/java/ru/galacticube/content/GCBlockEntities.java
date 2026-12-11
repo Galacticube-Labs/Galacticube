@@ -49,7 +49,8 @@ public final class GCBlockEntities {
 		OIL_REFINERY = Registry.register(
 				Registries.BLOCK_ENTITY_TYPE,
 				GalacticubeMod.id("oil_refinery"),
-				FabricBlockEntityTypeBuilder.create(OilRefineryBlockEntity::new, GCBlocks.OIL_REFINERY).build()
+				FabricBlockEntityTypeBuilder.create(OilRefineryBlockEntity::new,
+						GCBlocks.OIL_REFINERY, GCBlocks.TITAN_METHANE_REFINERY).build()
 		);
 
 		COAL_GENERATOR = Registry.register(

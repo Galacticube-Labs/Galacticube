@@ -176,7 +176,7 @@ public class GalacticubeSplashScreen extends Screen {
 		//  FOOTER
 		// ══════════════════════════════════════════
 		// Version bottom-left
-		ctx.drawText(this.textRenderer, "v2.1.3.1", 8, h - 16, 0x44FFFFFF, false);
+		ctx.drawText(this.textRenderer, "v2.1.4", 8, h - 16, 0x44FFFFFF, false);
 
 		// Credits bottom-right
 		String footer = "Powered By Glukhov Mikhail";

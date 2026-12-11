@@ -22,4 +22,12 @@ public interface EnergyHolder {
 	default boolean canExtract() {
 		return false;
 	}
+
+	/**
+	 * Return energy that was extracted for a push but could not be delivered.
+	 * Generators may reject normal {@link #insertEnergy}; refund must still work.
+	 */
+	default int refundEnergy(int amount) {
+		return insertEnergy(amount);
+	}
 }

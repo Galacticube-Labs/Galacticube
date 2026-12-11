@@ -1,16 +1,15 @@
-﻿# Announce a Galacticube release in Discord (#releases / configured channel).
-# Usage:
-#   . .\scripts\.secrets.ps1   # sets DISCORD_BOT_TOKEN, DISCORD_RELEASE_CHANNEL_ID
-#   .\scripts\announce_discord_release.ps1 -Version 2.1.3.1
+﻿# Announce a Galacticube release in Discord.
+# Default channel: #📢︱mod-announcements (DISCORD_RELEASE_CHANNEL_ID).
+# Override: -ChannelId <snowflake> to post anywhere the bot can access.
 #
-# Or with env vars already set:
-#   $env:DISCORD_BOT_TOKEN = "..."
-#   $env:DISCORD_RELEASE_CHANNEL_ID = "..."
+#   .\scripts\announce_discord_release.ps1 -Version 2.1.3.1
+#   .\scripts\announce_discord_release.ps1 -Version 2.1.3.1 -ChannelId 1563801079089467433
 
 param(
 	[Parameter(Mandatory = $true)]
 	[string]$Version,
 	[string]$ChangelogPath = "",
+	[string]$ChannelId = "",
 	[switch]$DryRun
 )
 
@@ -20,11 +19,16 @@ if (Test-Path $secrets) {
 	. $secrets
 }
 
-if (-not $env:DISCORD_BOT_TOKEN -and -not $DryRun) {
-	Write-Error "DISCORD_BOT_TOKEN missing. Copy scripts/.secrets.ps1.example → scripts/.secrets.ps1 and fill values."
+if (-not $ChannelId) {
+	$ChannelId = $env:DISCORD_RELEASE_CHANNEL_ID
 }
-if (-not $env:DISCORD_RELEASE_CHANNEL_ID) {
-	Write-Error "DISCORD_RELEASE_CHANNEL_ID missing."
+
+$hasBot = (-not [string]::IsNullOrWhiteSpace($env:DISCORD_BOT_TOKEN)) -and `
+	(-not [string]::IsNullOrWhiteSpace($ChannelId))
+$hasWebhook = -not [string]::IsNullOrWhiteSpace($env:DISCORD_WEBHOOK_URL)
+
+if (-not $DryRun -and -not $hasBot -and -not $hasWebhook) {
+	Write-Error "Set DISCORD_BOT_TOKEN + channel id (recommended) or DISCORD_WEBHOOK_URL in scripts/.secrets.ps1"
 }
 
 if (-not $ChangelogPath) {
@@ -33,7 +37,11 @@ if (-not $ChangelogPath) {
 }
 
 $py = Join-Path $PSScriptRoot "discord_announce_release.py"
-$argsList = @($py, "--version", $Version, "--channel", $env:DISCORD_RELEASE_CHANNEL_ID)
+$argsList = @($py, "--version", $Version)
+if ($ChannelId) { $argsList += @("--channel", $ChannelId) }
+if ($env:DISCORD_WEBHOOK_URL -and -not $hasBot) {
+	$argsList += @("--webhook", $env:DISCORD_WEBHOOK_URL)
+}
 if ($ChangelogPath) { $argsList += @("--changelog", $ChangelogPath) }
 if ($DryRun) { $argsList += "--dry-run" }
 

@@ -470,6 +470,9 @@ public final class GCBlocks {
 			.sounds(BlockSoundGroup.HONEY).luminance(s -> 0));
 	public static final Block OIL_REFINERY = new ru.galacticube.content.oil.OilRefineryBlock(AbstractBlock.Settings.create()
 			.mapColor(MapColor.IRON_GRAY).requiresTool().strength(3.5f, 6.0f).sounds(BlockSoundGroup.METAL));
+	/** Titan on-site methane → rocket fuel (same BE/UI family as oil refinery). */
+	public static final Block TITAN_METHANE_REFINERY = new ru.galacticube.content.oil.OilRefineryBlock(AbstractBlock.Settings.create()
+			.mapColor(MapColor.TERRACOTTA_ORANGE).requiresTool().strength(3.5f, 6.0f).sounds(BlockSoundGroup.METAL));
 
 	// ===== Energy network (phase: machines & power) =====
 	public static final Block COAL_GENERATOR = new ru.galacticube.content.energy.CoalGeneratorBlock(AbstractBlock.Settings.create()
@@ -1383,6 +1386,7 @@ public final class GCBlocks {
 		registerBlock("titan_tholins", TITAN_THOLINS);
 		registerBlockNoItem("crude_oil", CRUDE_OIL);
 		registerBlock("oil_refinery", OIL_REFINERY);
+		registerBlock("titan_methane_refinery", TITAN_METHANE_REFINERY);
 		registerBlock("coal_generator", COAL_GENERATOR);
 		registerBlock("solar_panel", SOLAR_PANEL);
 		registerBlock("energy_cable", ENERGY_CABLE);

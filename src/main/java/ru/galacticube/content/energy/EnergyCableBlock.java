@@ -74,6 +74,12 @@ public class EnergyCableBlock extends Block {
 		BlockPos np = pos.offset(dir);
 		BlockState ns = world.getBlockState(np);
 		if (ns.isOf(GCBlocks.ENERGY_CABLE)) return true;
+		// Known GE machines — connect even if the BE is not synced yet on the client.
+		if (ns.isOf(GCBlocks.SOLAR_PANEL)
+				|| ns.isOf(GCBlocks.COAL_GENERATOR)
+				|| ns.isOf(GCBlocks.CHARGER)) {
+			return true;
+		}
 		BlockEntity be = world.getBlockEntity(np);
 		return be instanceof EnergyHolder;
 	}

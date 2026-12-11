@@ -297,6 +297,17 @@ public final class GCEntities {
 					.build()
 	);
 
+	/** Towable storage trailer for the Planetary Rover. */
+	public static final EntityType<ru.galacticube.content.vehicle.RoverCargoTrailerEntity> ROVER_CARGO_TRAILER = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("rover_cargo_trailer"),
+			FabricEntityTypeBuilder.create(SpawnGroup.MISC, ru.galacticube.content.vehicle.RoverCargoTrailerEntity::new)
+					.dimensions(EntityDimensions.fixed(1.6f, 1.1f))
+					.trackRangeChunks(10)
+					.trackedUpdateRate(3)
+					.build()
+	);
+
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(LUNAR_GUARDIAN, LunarGuardianEntity.createLunarGuardianAttributes());
 		FabricDefaultAttributeRegistry.register(LUNAR_BOSS, LunarBossEntity.createLunarBossAttributes());

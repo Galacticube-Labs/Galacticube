@@ -48,28 +48,26 @@ public final class MoonGameplay {
 		// Kill vanilla rain/snow on Moon & vacuum worlds (Iris uses rainStrength otherwise)
 		PlanetWeatherGuard.tick(server);
 
-		var marsWorld = server.getWorld(GCDimensions.MARS_WORLD);
-		if (marsWorld != null) {
-			MarsDustStormManager.tick(marsWorld, tickCounter);
-		}
-		var mercuryWorld = server.getWorld(GCDimensions.MERCURY_WORLD);
-		if (mercuryWorld != null) {
-			MercurySolarStormManager.tick(mercuryWorld, tickCounter);
-		}
-		var proximaB = server.getWorld(GCDimensions.PROXIMA_B_WORLD);
-		if (proximaB != null) {
-			ProximaFlareManager.tick(proximaB, tickCounter);
-		}
-		var proximaD = server.getWorld(GCDimensions.PROXIMA_D_WORLD);
-		if (proximaD != null) {
-			ProximaFlareManager.tick(proximaD, tickCounter);
-		}
-		var venusWorld = server.getWorld(GCDimensions.VENUS_WORLD);
-		if (venusWorld != null) {
-			VenusAcidRainManager.tick(venusWorld, tickCounter);
+		// Only tick weather for worlds that are already loaded — never call
+		// server.getWorld(...) here (that forces permanent load of every planet).
+		for (var loaded : server.getWorlds()) {
+			var key = loaded.getRegistryKey();
+			if (key.equals(GCDimensions.MARS_WORLD)) {
+				MarsDustStormManager.tick(loaded, tickCounter);
+			} else if (key.equals(GCDimensions.MERCURY_WORLD)) {
+				MercurySolarStormManager.tick(loaded, tickCounter);
+			} else if (key.equals(GCDimensions.PROXIMA_B_WORLD) || key.equals(GCDimensions.PROXIMA_D_WORLD)) {
+				ProximaFlareManager.tick(loaded, tickCounter);
+			} else if (key.equals(GCDimensions.VENUS_WORLD)) {
+				VenusAcidRainManager.tick(loaded, tickCounter);
+			}
 		}
 
 		for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+			IapetusRidgeSurvey.tickPlayer(player);
+			// Jetpack must run in every dimension (overworld included).
+			SpaceSuitComponent.tickFlightSuit(player, tickCounter);
+
 			var worldKey = player.getWorld().getRegistryKey();
 			Optional<Destination> destOpt = destinationFor(worldKey);
 			Double gravityFactor = PlanetGravity.factorFor(worldKey);

@@ -19,11 +19,13 @@ import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import ru.galacticube.content.GCBlockEntities;
+import ru.galacticube.content.GCBlocks;
 import ru.galacticube.content.GCItems;
 
 /**
- * Crude oil bucket → rocket fuel (+ empty bucket).
- * Slots: 0 = oil bucket input, 1 = rocket fuel output, 2 = empty bucket output.
+ * Crude oil / Titan methane bucket → rocket fuel (+ empty bucket).
+ * Slots: 0 = fluid bucket input, 1 = rocket fuel output, 2 = empty bucket output.
+ * {@link GCBlocks#TITAN_METHANE_REFINERY} accepts methane; {@link GCBlocks#OIL_REFINERY} accepts crude oil.
  */
 public class OilRefineryBlockEntity extends BlockEntity implements Inventory, ExtendedScreenHandlerFactory {
 	public static final int PROCESS_TIME = 200; // 10s
@@ -67,10 +69,18 @@ public class OilRefineryBlockEntity extends BlockEntity implements Inventory, Ex
 		return properties;
 	}
 
+	public boolean isMethaneMachine() {
+		return getCachedState().isOf(GCBlocks.TITAN_METHANE_REFINERY);
+	}
+
+	public boolean isValidInput(ItemStack stack) {
+		return isMethaneMachine() ? stack.isOf(GCItems.METHANE_BUCKET) : stack.isOf(GCItems.CRUDE_OIL_BUCKET);
+	}
+
 	public static void tick(World world, BlockPos pos, BlockState state, OilRefineryBlockEntity be) {
 		if (world.isClient) return;
 		ItemStack input = be.items.get(SLOT_INPUT);
-		boolean canProcess = input.isOf(GCItems.CRUDE_OIL_BUCKET)
+		boolean canProcess = be.isValidInput(input)
 				&& canInsert(be.items.get(SLOT_FUEL_OUT), new ItemStack(GCItems.ROCKET_FUEL))
 				&& canInsert(be.items.get(SLOT_BUCKET_OUT), new ItemStack(Items.BUCKET));
 
@@ -106,7 +116,9 @@ public class OilRefineryBlockEntity extends BlockEntity implements Inventory, Ex
 
 	@Override
 	public Text getDisplayName() {
-		return Text.translatable("block.galacticube.oil_refinery");
+		return Text.translatable(isMethaneMachine()
+				? "block.galacticube.titan_methane_refinery"
+				: "block.galacticube.oil_refinery");
 	}
 
 	@Override
@@ -166,7 +178,7 @@ public class OilRefineryBlockEntity extends BlockEntity implements Inventory, Ex
 
 	@Override
 	public boolean isValid(int slot, ItemStack stack) {
-		if (slot == SLOT_INPUT) return stack.isOf(GCItems.CRUDE_OIL_BUCKET);
+		if (slot == SLOT_INPUT) return isValidInput(stack);
 		return false;
 	}
 

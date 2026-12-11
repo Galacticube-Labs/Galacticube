@@ -8,7 +8,7 @@ version="${version}"
 displayName="Galacticube 2"
 authors="Glukhov Mikhail"
 description='''
-Galacticube 2.1.3.1 for NeoForge 1.20.1 — Planetary rover climb fix; exploration, rockets, orbital stations, exoplanets.
+Galacticube 2.1.4 for NeoForge 1.20.1 — Flight suit & energy fixes; rover trailer, Titan methane; exploration and rockets.
 '''
 
 # NeoForge 1.20.1 still exposes itself as modId "forge" (display name NeoForge).

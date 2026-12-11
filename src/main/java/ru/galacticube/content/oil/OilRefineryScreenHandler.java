@@ -33,7 +33,10 @@ public class OilRefineryScreenHandler extends ScreenHandler {
 		this.addSlot(new Slot(inventory, OilRefineryBlockEntity.SLOT_INPUT, 44, 35) {
 			@Override
 			public boolean canInsert(ItemStack stack) {
-				return stack.isOf(GCItems.CRUDE_OIL_BUCKET);
+				if (inventory instanceof OilRefineryBlockEntity be) {
+					return be.isValidInput(stack);
+				}
+				return stack.isOf(GCItems.CRUDE_OIL_BUCKET) || stack.isOf(GCItems.METHANE_BUCKET);
 			}
 		});
 		this.addSlot(new Slot(inventory, OilRefineryBlockEntity.SLOT_FUEL_OUT, 116, 21) {
@@ -89,7 +92,7 @@ public class OilRefineryScreenHandler extends ScreenHandler {
 			result = stack.copy();
 			if (index < 3) {
 				if (!this.insertItem(stack, 3, 39, true)) return ItemStack.EMPTY;
-			} else if (stack.isOf(GCItems.CRUDE_OIL_BUCKET)) {
+			} else if (stack.isOf(GCItems.CRUDE_OIL_BUCKET) || stack.isOf(GCItems.METHANE_BUCKET)) {
 				if (!this.insertItem(stack, 0, 1, false)) return ItemStack.EMPTY;
 			} else {
 				if (!this.insertItem(stack, 3, 39, false)) return ItemStack.EMPTY;

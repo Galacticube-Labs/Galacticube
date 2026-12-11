@@ -185,6 +185,8 @@ public class GalacticubeModClient implements ClientModInitializer {
 				ru.galacticube.content.vehicle.client.PlanetaryRoverModel::getTexturedModelData);
 		EntityRendererRegistry.register(GCEntities.PLANETARY_ROVER,
 				ru.galacticube.content.vehicle.client.PlanetaryRoverRenderer::new);
+		EntityRendererRegistry.register(GCEntities.ROVER_CARGO_TRAILER,
+				ru.galacticube.content.vehicle.client.RoverCargoTrailerRenderer::new);
 		GCMoonRendering.register();
 		
 		// Register key handler for rocket launch

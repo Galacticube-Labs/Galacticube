@@ -78,7 +78,7 @@ public class GalacticubeMod implements ModInitializer {
 			validateDestinations(server, destinationRegistry);
 		});
 
-		LOGGER.info("Galacticube 2 initialized (v2.1.3, API {}).", ru.galacticube.api.GalacticubeApi.API_VERSION);
+		LOGGER.info("Galacticube 2 initialized (v2.1.4, API {}).", ru.galacticube.api.GalacticubeApi.API_VERSION);
 	}
 
 	/** Warn if an addon registered a Destination whose dimension datapack is missing. */

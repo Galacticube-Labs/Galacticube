@@ -117,6 +117,11 @@ public final class GCEntities {
 							1.5f * PlanetaryRoverEntity.MODEL_SCALE)
 					.maxTrackingRange(10).trackingTickInterval(1));
 
+	public static final EntityType<ru.galacticube.content.vehicle.RoverCargoTrailerEntity> ROVER_CARGO_TRAILER = reg("rover_cargo_trailer",
+			EntityType.Builder.create(ru.galacticube.content.vehicle.RoverCargoTrailerEntity::new, SpawnGroup.MISC)
+					.setDimensions(1.6f, 1.1f)
+					.maxTrackingRange(10).trackingTickInterval(3));
+
 	public static void register() {
 		// Class load collects all EntityTypes into ForgeRegistryCollector.
 	}

@@ -315,5 +315,7 @@ public class GalacticubeModClient {
 		event.registerEntityRenderer(GCEntities.PARACHUTE, ParachuteRenderer::new);
 		event.registerEntityRenderer(GCEntities.PARACHUTE_CARGO, ParachuteCargoRenderer::new);
 		event.registerEntityRenderer(GCEntities.PLANETARY_ROVER, PlanetaryRoverRenderer::new);
+		event.registerEntityRenderer(GCEntities.ROVER_CARGO_TRAILER,
+				ru.galacticube.content.vehicle.client.RoverCargoTrailerRenderer::new);
 	}
 }

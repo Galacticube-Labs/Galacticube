@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "galacticube:iapetus_ridge_survey_log"
+    },
+    "title": {
+      "translate": "advancements.galacticube.exploration.iapetus_ridge_survey.title"
+    },
+    "description": {
+      "translate": "advancements.galacticube.exploration.iapetus_ridge_survey.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "galacticube:exploration/visit_iapetus",
+  "criteria": {
+    "crossed_terminus": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    ["crossed_terminus"]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

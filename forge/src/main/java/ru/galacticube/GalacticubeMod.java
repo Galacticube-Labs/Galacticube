@@ -91,7 +91,7 @@ public class GalacticubeMod {
 
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> GalacticubeModClient.initForge(modBus));
 
-		LOGGER.info("Galacticube 2 Forge initialized (v2.1.3, API {}).", ru.galacticube.api.GalacticubeApi.API_VERSION);
+		LOGGER.info("Galacticube 2 Forge initialized (v2.1.4, API {}).", ru.galacticube.api.GalacticubeApi.API_VERSION);
 	}
 
 	private void onCommonSetup(FMLCommonSetupEvent event) {

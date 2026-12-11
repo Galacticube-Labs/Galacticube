@@ -13,8 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Galacticube registers custom dimensions, so vanilla treats every world as
  * {@link Lifecycle#experimental()} and shows the experimental-features confirm
- * (create) / backup prompt (load). After the player clicks Continue, that same
- * warning can still sit under the loading UI — skip both prompts and proceed.
+ * (create) / backup prompt (load). Skip both prompts and proceed.
+ * <p>
+ * Load is deferred one client tick: running {@code SessionLock.create} in the same
+ * click frame as {@code SelectWorldScreen} races with {@code SessionLock.isLocked}
+ * (both open session.lock for WRITE) and Windows returns "file locked".
  */
 @Mixin(IntegratedServerLoader.class)
 public class IntegratedServerLoaderMixin {
@@ -27,7 +30,8 @@ public class IntegratedServerLoaderMixin {
 			Runnable loader,
 			boolean bypassWarnings,
 			CallbackInfo ci) {
-		loader.run();
+		// Next tick — leave CreateWorldScreen click handling first.
+		client.execute(() -> client.execute(loader));
 		ci.cancel();
 	}
 
@@ -42,7 +46,9 @@ public class IntegratedServerLoaderMixin {
 		if (customized) {
 			return;
 		}
-		callback.run();
+		MinecraftClient client = MinecraftClient.getInstance();
+		// Double-execute → after SelectWorldScreen finishes this frame's isLocked polls.
+		client.execute(() -> client.execute(callback));
 		ci.cancel();
 	}
 }

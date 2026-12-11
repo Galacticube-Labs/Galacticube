@@ -49,6 +49,17 @@ public abstract class EnergyMachineBlockEntity extends BlockEntity implements En
 		return taken;
 	}
 
+	@Override
+	public int refundEnergy(int amount) {
+		if (amount <= 0) return 0;
+		int room = capacity - energy;
+		if (room <= 0) return 0;
+		int accepted = Math.min(amount, room);
+		energy += accepted;
+		markDirty();
+		return accepted;
+	}
+
 	protected void setEnergy(int value) {
 		energy = MathHelper.clamp(value, 0, capacity);
 	}

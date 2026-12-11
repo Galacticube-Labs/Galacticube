@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Fabric-supported-DB6D28?style=flat-square" alt="Fabric">
   <img src="https://img.shields.io/badge/Forge-supported-5319E7?style=flat-square" alt="Forge">
   <img src="https://img.shields.io/badge/NeoForge-supported-0E8A16?style=flat-square" alt="NeoForge">
-  <img src="https://img.shields.io/badge/Latest-2.1.3.1-1D76DB?style=flat-square" alt="Latest 2.1.3.1">
+  <img src="https://img.shields.io/badge/Latest-2.1.4-1D76DB?style=flat-square" alt="Latest 2.1.4">
 </p>
 
 ---
@@ -38,7 +38,8 @@ One codebase. Three loaders. Same adventure.
 | | |
 |:---|:---|
 | **Rockets & galactic map** | Choose a destination and leave the overworld behind. |
-| **Planetary Rover** | Driveable LRV-style buggy for surface runs and climbs. |
+| **Planetary Rover** | Driveable LRV-style buggy; optional **cargo trailer** for surface hauls. |
+| **Fuel on-site** | Oil refinery or **Titan methane refinery** → rocket fuel. |
 | **Solar system & beyond** | Moons, gas giants’ satellites, dwarf worlds, exoplanets. |
 | **Survival gear** | Oxygen, space suits, machines, and tools built for vacuum. |
 | **Triple loader** | Fabric, Forge, and NeoForge jars — pick the one you use. |

@@ -14,6 +14,7 @@ import ru.galacticube.GalacticubeMod;
 
 import java.util.HashSet;
 import java.util.Set;
+// GCGlobes used for main tab icon (Earth desk globe)
 
 public final class GCItemGroup {
 	private GCItemGroup() {}
@@ -34,7 +35,7 @@ public final class GCItemGroup {
 				GalacticubeMod.id("main"),
 				FabricItemGroup.builder()
 						.displayName(Text.translatable("itemGroup.galacticube.main"))
-						.icon(() -> new ItemStack(GCBlocks.LUNAR_ROCKET))
+						.icon(() -> new ItemStack(GCGlobes.EARTH))
 						.entries((context, entries) -> {
 							Set<Item> added = new HashSet<>();
 							addUnique(entries, added, GCBlocks.LUNAR_STONE);
@@ -342,9 +343,7 @@ public final class GCItemGroup {
 							addUnique(entries, added, GCBlocks.CHARGER);
 							addUnique(entries, added, GCBlocks.OXYGEN_DISTRIBUTOR);
 							addUnique(entries, added, GCBlocks.OXYGEN_DOME);
-							for (var globe : GCBlocks.ALL_GLOBES) {
-								addUnique(entries, added, globe);
-							}
+							// Desk globes stay in the main Galacticube tab only
 							addUnique(entries, added, GCItems.CRUDE_OIL_BUCKET);
 							addUnique(entries, added, GCItems.ROCKET_FUEL);
 							addUnique(entries, added, GCItems.ROCKET_NOSE_CONE);
@@ -352,6 +351,8 @@ public final class GCItemGroup {
 							addUnique(entries, added, GCItems.ROCKET_TANK);
 							addUnique(entries, added, GCItems.ROCKET_ENGINE);
 							addUnique(entries, added, GCItems.PLANETARY_ROVER);
+							addUnique(entries, added, GCItems.ROVER_CARGO_TRAILER);
+							addUnique(entries, added, GCBlocks.TITAN_METHANE_REFINERY);
 							// Rocket Construction Blocks
 							addUnique(entries, added, GCBlocks.ROCKET_DARK);
 							addUnique(entries, added, GCBlocks.ROCKET_METAL);

@@ -57,6 +57,8 @@ public class OilRefineryBlock extends BlockWithEntity {
 				ItemScatterer.spawn(world, pos, refinery);
 				world.updateComparators(pos, this);
 			}
+			// Titan methane refinery shares the same BE type
+
 			super.onStateReplaced(state, world, pos, newState, moved);
 		}
 	}

@@ -3,7 +3,8 @@
 	"package": "ru.galacticube.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"LivingEntityMixin"
+		"LivingEntityMixin",
+		"SessionLockMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

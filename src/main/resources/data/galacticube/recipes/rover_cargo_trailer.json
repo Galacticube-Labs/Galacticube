@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CIC",
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "C": { "item": "minecraft:chest" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "galacticube:rover_cargo_trailer",
+    "count": 1
+  }
+}

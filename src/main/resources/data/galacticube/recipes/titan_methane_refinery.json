@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IMI",
+    "IFI"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "M": { "item": "galacticube:methane_ice" },
+    "F": { "item": "galacticube:oil_refinery" }
+  },
+  "result": {
+    "item": "galacticube:titan_methane_refinery",
+    "count": 1
+  }
+}

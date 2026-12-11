@@ -30,7 +30,7 @@ public class CustomTitleScreen extends Screen {
 	private static final Identifier EDITION_TEXTURE = new Identifier("textures/gui/title/edition.png");
 	private static final Identifier SPLASHES_ID = GalacticubeMod.id("texts/splashes.txt");
 
-	private static final String VERSION_LABEL = "Galacticube v2.1.3.1";
+	private static final String VERSION_LABEL = "Galacticube v2.1.4";
 	private static final int BTN_W = 200;
 	private static final int BTN_H = 20;
 	private static final int BTN_GAP = 24;

@@ -1,49 +1,53 @@
-# Galacticube Discord release bot
+# Galacticube Discord bot — post anywhere
 
-Posts markdown release notes to your Discord server after every Modrinth/CurseForge publish.
+The **Galacticube** bot can announce releases and send markdown to **any channel** on the server once it has access.
 
-## 1. Create the application
+## 1. Invite with Administrator (one-time)
 
-1. Open [Discord Developer Portal](https://discord.com/developers/applications) → **New Application** → name `Galacticube Releases`.
-2. **Bot** → **Add Bot** → **Reset Token** → copy token into `scripts/.secrets.ps1` as `DISCORD_BOT_TOKEN`.
-3. Disable **Public Bot** if you only need your own server (optional).
-4. Under **Privileged Gateway Intents** leave everything off (this bot only posts; no gateway needed).
-
-## 2. Invite the bot
-
-Replace `CLIENT_ID` with the Application ID (General Information):
+Open this while logged in as server owner/admin:
 
 ```
-https://discord.com/api/oauth2/authorize?client_id=CLIENT_ID&permissions=117760&scope=bot
+https://discord.com/api/oauth2/authorize?client_id=1580644543961894934&permissions=8&scope=bot
 ```
 
-Permissions: View Channel, Send Messages, Embed Links, Attach Files, Read Message History.
+`permissions=8` = **Administrator**. That lets the bot write in `#📢︱mod-announcements` and every other channel (overrides @everyone deny on announcement channels).
 
-Open the link while logged in as a server admin and add the bot to **Galacticube**.
+If you already invited the bot with weak perms: open the link again → pick the same server → authorize (updates permissions).
 
-Invite for players: https://discord.gg/tHMnpWE8QU
-
-## 3. Channel ID
-
-1. Discord → User Settings → Advanced → enable **Developer Mode**.
-2. Right-click `#releases` (or `#announcements`) → **Copy Channel ID**.
-3. Put it in `scripts/.secrets.ps1` as `DISCORD_RELEASE_CHANNEL_ID`.
-
-## 4. Test
+## 2. Secrets (`scripts/.secrets.ps1`, gitignored)
 
 ```powershell
-Copy-Item scripts\.secrets.ps1.example scripts\.secrets.ps1
-# edit secrets…
-.\scripts\announce_discord_release.ps1 -Version 2.1.3.1 -DryRun
+$env:DISCORD_BOT_TOKEN = "..."   # Developer Portal → Bot → Token
+$env:DISCORD_RELEASE_CHANNEL_ID = "1463422892132925516"  # #mod-announcements
+```
+
+## 3. Post anywhere
+
+```powershell
+# Release notes → default announcements channel
 .\scripts\announce_discord_release.ps1 -Version 2.1.3.1
+
+# Release notes → another channel
+.\scripts\announce_discord_release.ps1 -Version 2.1.3.1 -ChannelId 1563801079089467433
+
+# Arbitrary markdown / text → any channel
+.\scripts\discord_post.ps1 -ChannelId 1563801079089467433 -Content "**Hello** from Galacticube"
+.\scripts\discord_post.ps1 -ChannelId 1563801079089467433 -File .\notes.md
 ```
 
-## 5. Release ritual
+Copy a channel ID: Discord Settings → Advanced → Developer Mode → right-click channel → Copy Channel ID.
 
-After Modrinth + CurseForge upload, the agent runs:
+## 4. Known channel IDs (Galacticube 2)
 
-```powershell
-.\scripts\announce_discord_release.ps1 -Version <mod_version>
-```
+| Channel | ID |
+|---------|-----|
+| `#📢︱mod-announcements` | `1463422892132925516` |
+| `#📜︱space-rules` | `1463421140033605663` |
+| `#🚀︱download-links` | `1563800854857908364` |
+| `#🌌︱general-chat` | `1563801079089467433` |
+| `#📸︱media-and-screenshots` | `1563801134400012388` |
+| `#🤖︱bot-commands` | `1563801201668259892` |
 
-Changelog is taken from `scripts/modrinth_changelog_<version>.md` (English markdown).
+Player invite: https://discord.gg/tHMnpWE8QU
+
+Do **not** put GitHub repo links in player-facing posts.

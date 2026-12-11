@@ -22,13 +22,18 @@ import org.jetbrains.annotations.Nullable;
 import ru.galacticube.content.GCBlockEntities;
 
 /**
- * Oversized Ad Astra–style PV array (panel overhangs the block) on a center pole.
+ * Oversized PV array (panel overhangs the block) on a center pole.
+ * Collision stays in-block so energy cables can sit against the pole.
  */
 public class SolarPanelBlock extends BlockWithEntity {
-	/** Base + pole stay in-block; outline covers the oversized tilted array. */
-	private static final VoxelShape SHAPE = VoxelShapes.union(
-			Block.createCuboidShape(5, 0, 5, 11, 2, 11),
-			Block.createCuboidShape(7, 2, 7, 9, 13, 9),
+	/** Matches model pole (6–10) so side/up cables visually dock. */
+	private static final VoxelShape COLLISION = VoxelShapes.union(
+			Block.createCuboidShape(3, 0, 3, 13, 3, 13),
+			Block.createCuboidShape(6, 3, 6, 10, 13, 10)
+	);
+	/** Outline includes the oversized array for easier clicking. */
+	private static final VoxelShape OUTLINE = VoxelShapes.union(
+			COLLISION,
 			Block.createCuboidShape(-8, 8, -8, 24, 18, 24)
 	);
 
@@ -43,12 +48,12 @@ public class SolarPanelBlock extends BlockWithEntity {
 
 	@Override
 	public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-		return SHAPE;
+		return OUTLINE;
 	}
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-		return SHAPE;
+		return COLLISION;
 	}
 
 	@Nullable

@@ -17,6 +17,9 @@ public final class GCItems {
 	public static final Item RETURN_CAPSULE = new ReturnCapsuleItem(new Item.Settings().maxCount(16));
 	public static final Item PARACHUTE = new ru.galacticube.content.rocket.ParachuteItem(new Item.Settings().maxCount(8));
 	public static final Item PLANETARY_ROVER = new ru.galacticube.content.vehicle.PlanetaryRoverItem(new Item.Settings().maxCount(1));
+	public static final Item ROVER_CARGO_TRAILER = new ru.galacticube.content.vehicle.RoverCargoTrailerItem(new Item.Settings().maxCount(1));
+	/** Research journal for crossing Iapetus' bright/dark terminus. */
+	public static final Item IAPETUS_RIDGE_SURVEY_LOG = new Item(new Item.Settings().maxCount(16));
 	public static final Item STATION_MODULE = new ru.galacticube.content.station.StationModuleItem(new Item.Settings().maxCount(16));
 	public static final Item LUNAR_BOSS_HEAD = new Item(new Item.Settings());
 	
@@ -170,6 +173,8 @@ public final class GCItems {
 		registerItem("return_capsule", RETURN_CAPSULE);
 		registerItem("parachute", PARACHUTE);
 		registerItem("planetary_rover", PLANETARY_ROVER);
+		registerItem("rover_cargo_trailer", ROVER_CARGO_TRAILER);
+		registerItem("iapetus_ridge_survey_log", IAPETUS_RIDGE_SURVEY_LOG);
 		registerItem("station_module", STATION_MODULE);
 		registerItem("lunar_boss_head", LUNAR_BOSS_HEAD);
 		

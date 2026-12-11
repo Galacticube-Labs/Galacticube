@@ -1,5 +1,21 @@
 # Changelog - Galacticube 2
 
+## Unreleased (post-2.1.4)
+
+_(empty)_
+
+## Version 2.1.4 — Flight suit, energy net, world load
+
+- **Rover Cargo Trailer**: towable 27-slot cart — hitch with empty hand near a Planetary Rover; sneak-open inventory
+- **Titan Methane Refinery**: Methane Bucket → Rocket Fuel
+- **Iapetus Ridge Survey**: bright ice ↔ dark regolith → advancement *Crossing the Terminus* + survey log
+- **Flight suit**: jetpack works in all dimensions; sneak/look-up thrust from the ground; client velocity sync; charged battery required
+- **Solar panel / cables**: in-block collision so cables dock; connect to solar/generator/charger; generator energy refund when network is full
+- **World rejoin**: Windows `session.lock` / “No access to the world” after leaving multi-dimension saves
+- Creative tabs: Earth globe icon; globes only in Galacticube tab; thicker solar pole model
+
+English notes: `scripts/modrinth_changelog_2.1.4.md`.
+
 ## Version 2.1.3.1 — Rover climb micro-patch
 
 - **Fix**: Planetary Rover could not climb full blocks / slabs — successful auto-step was incorrectly reverted

@@ -51,9 +51,9 @@ public final class EnergyNet {
 			if (moved >= budget) break;
 			moved += r.insertEnergy(budget - moved);
 		}
-		// Return whatever couldn't be placed
+		// Return whatever couldn't be placed (generators reject insertEnergy)
 		if (moved < budget) {
-			source.insertEnergy(budget - moved);
+			source.refundEnergy(budget - moved);
 		}
 	}
 

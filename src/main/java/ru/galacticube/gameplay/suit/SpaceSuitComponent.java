@@ -67,11 +67,15 @@ public final class SpaceSuitComponent {
 			}
 		}
 
-		tickFlight(player, tickCounter, suit);
 	}
 
 	public static void tickPlanet(ServerPlayerEntity player, int tickCounter) {
 		tickPlanet(player, tickCounter, false, 0f);
+	}
+
+	/** Jetpack — call every server tick for every player (any dimension). */
+	public static void tickFlightSuit(ServerPlayerEntity player, int tickCounter) {
+		tickFlight(player, tickCounter, SuitType.wornFullSet(player));
 	}
 
 	public static void tickMars(ServerPlayerEntity player, int tickCounter) {
@@ -160,33 +164,42 @@ public final class SpaceSuitComponent {
 	}
 
 	/**
-	 * Flight suit jetpack: in air, look up (pitch &lt; −20°) or hold sneak to thrust.
-	 * No LivingEntity.jumping accessor (breaks intermediary / Modrinth).
+	 * Flight suit jetpack: sneak or look up (pitch &lt; −15°) to thrust.
+	 * Works on the ground (takeoff) and in any dimension. Must set
+	 * {@code velocityModified} or the client movement packet cancels thrust.
 	 */
 	private static void tickFlight(ServerPlayerEntity player, int tickCounter, SuitType suit) {
 		if (suit == null || !suit.canFly()) return;
-		if (player.getAbilities().flying) return;
-		if (player.isOnGround() || player.isTouchingWater() || player.isClimbing()) return;
-		boolean thrusting = player.getPitch() < -20.0f || player.isSneaking();
-		if (!thrusting) return;
+		if (player.getAbilities().flying || player.hasVehicle()) return;
+		if (player.isTouchingWater() || player.isClimbing() || player.isFallFlying()) return;
 
-		var battery = findBattery(player);
-		if (battery.isEmpty() || BatteryItem.getEnergy(battery) <= 0) {
-			if (tickCounter % 40 == 0) {
-				player.sendMessage(Text.translatable("message.galacticube.suit.flight_no_power"), true);
+		boolean lookUp = player.getPitch() < -15.0f;
+		boolean sneakThrust = player.isSneaking();
+		if (!lookUp && !sneakThrust) return;
+
+		boolean creative = player.isCreative() || player.isSpectator();
+		if (!creative) {
+			var battery = findBattery(player);
+			if (battery.isEmpty() || BatteryItem.getEnergy(battery) <= 0) {
+				if (tickCounter % 40 == 0) {
+					player.sendMessage(Text.translatable("message.galacticube.suit.flight_no_power"), true);
+				}
+				return;
 			}
-			return;
+			if (!BatteryItem.tryConsumeEnergy(battery, FLIGHT_ENERGY_PER_TICK)) return;
 		}
-		if (!BatteryItem.tryConsumeEnergy(battery, FLIGHT_ENERGY_PER_TICK)) return;
 
 		Vec3d look = player.getRotationVector();
 		Vec3d v = player.getVelocity();
-		double up = player.isSneaking() && player.getPitch() >= -20.0f ? 0.07 : 0.10;
-		double forward = 0.045;
+		// Stronger takeoff impulse from the ground; sustain hover / climb in air.
+		double up = player.isOnGround() ? 0.42 : (sneakThrust && !lookUp ? 0.09 : 0.12);
+		double forward = player.isOnGround() ? 0.02 : 0.055;
+		double newY = player.isOnGround() ? Math.max(v.y, up) : Math.min(0.72, v.y * 0.88 + up);
 		player.setVelocity(
 				v.x * 0.96 + look.x * forward,
-				Math.min(0.65, v.y * 0.9 + up),
+				newY,
 				v.z * 0.96 + look.z * forward);
+		player.velocityModified = true;
 		player.velocityDirty = true;
 		player.fallDistance = 0;
 	}
