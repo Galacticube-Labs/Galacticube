@@ -35,7 +35,7 @@ public class CeresSurfaceReplaceFeature extends Feature<DefaultFeatureConfig> {
 
 		BlockState stone = GCBlocks.CERES_STONE.getDefaultState();
 		BlockState dust = GCBlocks.CERES_DUST.getDefaultState();
-		BlockState ice = GCBlocks.CERES_ICE.getDefaultState();
+		BlockState iceBlock = GCBlocks.CERES_ICE.getDefaultState();
 		BlockState salt = GCBlocks.CERES_SALT.getDefaultState();
 		BlockState air = Blocks.AIR.getDefaultState();
 
@@ -50,7 +50,9 @@ public class CeresSurfaceReplaceFeature extends Feature<DefaultFeatureConfig> {
 				boolean saltFloor = occator >= 0.88f;
 				boolean saltRim = occator > 0.50f && occator < 0.88f;
 				boolean saltSlope = occator > 0.10f && occator <= 0.50f;
-				boolean icePlain = !saltFloor && !saltRim && isIcePlain(x, z);
+				float iceAmt = (!saltFloor && !saltRim) ? icePlainStrength(x, z) : 0f;
+				boolean icePlain = iceAmt >= 0.58f;
+				boolean iceFringe = !icePlain && iceAmt >= 0.42f;
 
 				int carveExtra = 0;
 				if (saltFloor) carveExtra = 4 + Math.round(8 * (occator - 0.88f) / 0.12f);
@@ -98,18 +100,21 @@ public class CeresSurfaceReplaceFeature extends Feature<DefaultFeatureConfig> {
 					if (solidDepth < 0) solidDepth = 0;
 					else solidDepth++;
 
+					// Dusty regolith dominates; ice only in coherent plains (not stripes).
 					BlockState placed;
 					if (solidDepth == 0) {
-						if (saltFloor) placed = salt;
-						else if (saltRim) placed = salt;
-						else if (icePlain) placed = ice;
+						if (saltFloor || saltRim) placed = salt;
+						else if (icePlain) placed = iceBlock;
 						else placed = dust;
 					} else if (solidDepth <= 2) {
 						if (saltFloor || saltRim) placed = salt;
-						else if (icePlain) placed = ice;
+						else if (icePlain) placed = iceBlock;
+						else if (iceFringe) placed = solidDepth == 1 ? iceBlock : dust;
 						else placed = dust;
-					} else if (solidDepth <= 6 && (icePlain || saltFloor)) {
-						placed = icePlain ? ice : stone;
+					} else if (solidDepth <= 5 && icePlain) {
+						placed = iceBlock;
+					} else if (solidDepth <= 4 && saltFloor) {
+						placed = stone;
 					} else {
 						placed = stone;
 					}
@@ -161,9 +166,40 @@ public class CeresSurfaceReplaceFeature extends Feature<DefaultFeatureConfig> {
 		return 0.10f + 0.40f * (t / 0.22f);
 	}
 
+	/**
+	 * Large coherent ice plains (value noise), not modular stripes / chessboard.
+	 * Ceres is mostly dark dusty regolith; bright ice is minority patches.
+	 */
 	public static boolean isIcePlain(int x, int z) {
-		int v = Math.floorMod(x * 11 + z * 23, 48);
-		return v < 14 || v > 40;
+		return icePlainStrength(x, z) >= 0.58f;
+	}
+
+	/** 0 = dust, ~1 = ice plain core. Soft multi-octave value noise. */
+	public static float icePlainStrength(int x, int z) {
+		float n = valueNoise(x, z, 72, 17) * 0.55f
+				+ valueNoise(x, z, 32, 29) * 0.30f
+				+ valueNoise(x, z, 14, 43) * 0.15f;
+		// Bias toward dust so ice is sparse plains, not half the map
+		return MathHelper.clamp(n * 1.05f - 0.22f, 0f, 1f);
+	}
+
+	private static float valueNoise(int x, int z, int cell, int salt) {
+		int cellX = Math.floorDiv(x, cell);
+		int cellZ = Math.floorDiv(z, cell);
+		float fx = (float) (x - cellX * (long) cell) / (float) cell;
+		float fz = (float) (z - cellZ * (long) cell) / (float) cell;
+		float ux = fx * fx * (3f - 2f * fx);
+		float uz = fz * fz * (3f - 2f * fz);
+		float v00 = hash01(cellX, cellZ, salt);
+		float v10 = hash01(cellX + 1, cellZ, salt);
+		float v01 = hash01(cellX, cellZ + 1, salt);
+		float v11 = hash01(cellX + 1, cellZ + 1, salt);
+		return MathHelper.lerp(uz, MathHelper.lerp(ux, v00, v10), MathHelper.lerp(ux, v01, v11));
+	}
+
+	private static float hash01(int cx, int cz, int salt) {
+		int h = (int) MathHelper.hashCode(cx, salt, cz);
+		return (h & 0xFFFF) / 65535f;
 	}
 
 	private static void stripFloating(StructureWorldAccess world, BlockPos.Mutable m,

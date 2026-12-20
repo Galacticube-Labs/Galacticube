@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WLW",
+    "LGL",
+    "ILI"
+  ],
+  "key": {
+    "W": { "item": "minecraft:white_wool" },
+    "L": { "item": "minecraft:leather" },
+    "G": { "item": "minecraft:glass" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "galacticube:animal_space_suit",
+    "count": 1
+  }
+}

@@ -141,6 +141,7 @@ public class GalacticubeModClient {
 			RocketCountdownHud.render(context, tickDelta);
 			EnceladusEasterEggHud.render(context, tickDelta);
 			MercurySolarStormHud.render(context, tickDelta);
+			MarsDustStormHud.render(context, tickDelta);
 			ProximaFlareHud.render(context, tickDelta);
 		});
 
@@ -231,6 +232,7 @@ public class GalacticubeModClient {
 			HandledScreens.register(GCScreenHandlers.SOLAR_PANEL, SolarPanelScreen::new);
 			HandledScreens.register(GCScreenHandlers.OXYGEN_DISTRIBUTOR, OxygenDistributorScreen::new);
 			HandledScreens.register(GCScreenHandlers.OXYGEN_DOME, OxygenDomeScreen::new);
+			ru.galacticube.content.items.MissionLogItem.CLIENT_OPEN = ru.galacticube.client.MissionLogClient::open;
 		});
 	}
 
@@ -242,6 +244,9 @@ public class GalacticubeModClient {
 		event.registerLayerDefinition(LandingModuleModel.LAYER, LandingModuleModel::getTexturedModelData);
 		event.registerLayerDefinition(ParachuteModel.LAYER, ParachuteModel::getTexturedModelData);
 		event.registerLayerDefinition(PlanetaryRoverModel.LAYER, PlanetaryRoverModel::getTexturedModelData);
+		event.registerLayerDefinition(
+				ru.galacticube.content.vehicle.client.RoverCargoTrailerModel.LAYER,
+				ru.galacticube.content.vehicle.client.RoverCargoTrailerModel::getTexturedModelData);
 	}
 
 	private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -256,6 +261,14 @@ public class GalacticubeModClient {
 		event.registerEntityRenderer(GCEntities.MUMMY, MummyRenderer::new);
 		event.registerEntityRenderer(GCEntities.INFERNIUM, InferniumRenderer::new);
 		event.registerEntityRenderer(GCEntities.ASH_WANDERER, AshWandererRenderer::new);
+		event.registerEntityRenderer(GCEntities.CRATER_WIGHT, ru.galacticube.content.entities.client.CraterWightRenderer::new);
+		event.registerEntityRenderer(GCEntities.DUST_STALKER, ru.galacticube.content.entities.client.DustStalkerRenderer::new);
+		event.registerEntityRenderer(GCEntities.LUNAR_HOPPER, ru.galacticube.content.entities.client.LunarHopperRenderer::new);
+		event.registerEntityRenderer(GCEntities.SELENITE_BEETLE, ru.galacticube.content.entities.client.SeleniteBeetleRenderer::new);
+		event.registerEntityRenderer(GCEntities.DUST_HARE, ru.galacticube.content.entities.client.DustHareRenderer::new);
+		event.registerEntityRenderer(GCEntities.OCHRE_SKINK, ru.galacticube.content.entities.client.OchreSkinkRenderer::new);
+		event.registerEntityRenderer(GCEntities.LUNAR_GRAZER, ru.galacticube.content.entities.client.LunarGrazerRenderer::new);
+		event.registerEntityRenderer(GCEntities.MARS_GRAZER, ru.galacticube.content.entities.client.MarsGrazerRenderer::new);
 
 		event.registerEntityRenderer(GCEntities.SOLAR_WARDEN, ctx -> new DungeonBossRenderer(ctx, "solar_warden", 1.5f));
 		event.registerEntityRenderer(GCEntities.SULFUR_COLOSSUS, ctx -> new DungeonBossRenderer(ctx, "sulfur_colossus", 1.6f));

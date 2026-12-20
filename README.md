@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Fabric-supported-DB6D28?style=flat-square" alt="Fabric">
   <img src="https://img.shields.io/badge/Forge-supported-5319E7?style=flat-square" alt="Forge">
   <img src="https://img.shields.io/badge/NeoForge-supported-0E8A16?style=flat-square" alt="NeoForge">
-  <img src="https://img.shields.io/badge/Latest-2.1.4-1D76DB?style=flat-square" alt="Latest 2.1.4">
+  <img src="https://img.shields.io/badge/Latest-2.1.5-1D76DB?style=flat-square" alt="Latest 2.1.5">
 </p>
 
 ---
@@ -74,6 +74,13 @@ One codebase. Three loaders. Same adventure.
 4. Launch, craft your first rocket gear, and open the **galactic map**.
 
 ---
+
+## Community
+
+Join the Discord for screenshots, bug reports, suggestions, and looking-for-crew:
+**https://discord.gg/tHMnpWE8QU**
+
+Leave a Modrinth follow and share a screenshot — that is what grows the project fastest.
 
 ## Links
 

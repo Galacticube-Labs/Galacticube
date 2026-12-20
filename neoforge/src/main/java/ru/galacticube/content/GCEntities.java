@@ -7,9 +7,17 @@ import net.minecraft.registry.Registries;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import ru.galacticube.GalacticubeMod;
 import ru.galacticube.content.entities.AshWandererEntity;
+import ru.galacticube.content.entities.DustStalkerEntity;
 import ru.galacticube.content.entities.InferniumEntity;
 import ru.galacticube.content.entities.LunarBossEntity;
 import ru.galacticube.content.entities.LunarGuardianEntity;
+import ru.galacticube.content.entities.CraterWightEntity;
+import ru.galacticube.content.entities.DustHareEntity;
+import ru.galacticube.content.entities.LunarGrazerEntity;
+import ru.galacticube.content.entities.LunarHopperEntity;
+import ru.galacticube.content.entities.MarsGrazerEntity;
+import ru.galacticube.content.entities.OchreSkinkEntity;
+import ru.galacticube.content.entities.SeleniteBeetleEntity;
 import ru.galacticube.content.entities.MummyEntity;
 import ru.galacticube.content.entities.PlumeCrawlerEntity;
 import ru.galacticube.content.entities.SandGolemEntity;
@@ -37,6 +45,10 @@ public final class GCEntities {
 		EntityType.Builder<T> b = EntityType.Builder.create(factory, SpawnGroup.MONSTER).setDimensions(w, h);
 		if (fireImmune) b.makeFireImmune();
 		return reg(path, b);
+	}
+
+	private static <T extends Entity> EntityType<T> creature(String path, EntityType.EntityFactory<T> factory, float w, float h) {
+		return reg(path, EntityType.Builder.create(factory, SpawnGroup.CREATURE).setDimensions(w, h));
 	}
 
 	public static final EntityType<LunarGuardianEntity> LUNAR_GUARDIAN = monster("lunar_guardian", LunarGuardianEntity::new, 0.6f, 2.1f, false);
@@ -122,6 +134,16 @@ public final class GCEntities {
 					.setDimensions(1.6f, 1.1f)
 					.maxTrackingRange(10).trackingTickInterval(3));
 
+	public static final EntityType<CraterWightEntity> CRATER_WIGHT = monster("crater_wight", CraterWightEntity::new, 1.7f, 1.45f, false);
+	public static final EntityType<DustStalkerEntity> DUST_STALKER = monster("dust_stalker", DustStalkerEntity::new, 1.35f, 1.2f, false);
+
+	public static final EntityType<LunarHopperEntity> LUNAR_HOPPER = creature("lunar_hopper", LunarHopperEntity::new, 0.55f, 0.7f);
+	public static final EntityType<SeleniteBeetleEntity> SELENITE_BEETLE = creature("selenite_beetle", SeleniteBeetleEntity::new, 0.7f, 0.4f);
+	public static final EntityType<DustHareEntity> DUST_HARE = creature("dust_hare", DustHareEntity::new, 0.5f, 0.7f);
+	public static final EntityType<OchreSkinkEntity> OCHRE_SKINK = creature("ochre_skink", OchreSkinkEntity::new, 0.7f, 0.25f);
+	public static final EntityType<LunarGrazerEntity> LUNAR_GRAZER = creature("lunar_grazer", LunarGrazerEntity::new, 0.95f, 2.45f);
+	public static final EntityType<MarsGrazerEntity> MARS_GRAZER = creature("mars_grazer", MarsGrazerEntity::new, 1.9f, 1.2f);
+
 	public static void register() {
 		// Class load collects all EntityTypes into ForgeRegistryCollector.
 	}
@@ -134,5 +156,13 @@ public final class GCEntities {
 		event.put(MUMMY, MummyEntity.createMummyAttributes().build());
 		event.put(INFERNIUM, InferniumEntity.createInferniumAttributes().build());
 		event.put(ASH_WANDERER, AshWandererEntity.createAshWandererAttributes().build());
+		event.put(CRATER_WIGHT, CraterWightEntity.createAttributes().build());
+		event.put(DUST_STALKER, DustStalkerEntity.createAttributes().build());
+		event.put(LUNAR_HOPPER, LunarHopperEntity.createAttributes().build());
+		event.put(SELENITE_BEETLE, SeleniteBeetleEntity.createAttributes().build());
+		event.put(DUST_HARE, DustHareEntity.createAttributes().build());
+		event.put(OCHRE_SKINK, OchreSkinkEntity.createAttributes().build());
+		event.put(LUNAR_GRAZER, LunarGrazerEntity.createAttributes().build());
+		event.put(MARS_GRAZER, MarsGrazerEntity.createAttributes().build());
 	}
 }

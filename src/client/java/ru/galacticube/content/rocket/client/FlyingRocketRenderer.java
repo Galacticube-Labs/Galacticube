@@ -53,6 +53,14 @@ public class FlyingRocketRenderer {
 	}
 
 	public static void tick() {
+		// If the local player left the seat, never keep the "I am the rocket" overlay.
+		MinecraftClient client = MinecraftClient.getInstance();
+		if (client.player != null
+				&& !ru.galacticube.content.rocket.RocketSeatTracker.isSeated(client.player.getUuid())
+				&& (flightTicksRemaining > 0 || flightTicksRemaining == IN_SPACE)) {
+			clear();
+			return;
+		}
 		if (flightTicksRemaining > 0) {
 			flightTicksRemaining--;
 			if (flightTicksRemaining <= 0 && flightTicksRemaining != IN_SPACE) {
@@ -70,19 +78,27 @@ public class FlyingRocketRenderer {
 		if (client.player == null || client.world == null) {
 			return;
 		}
+		// Only the seated pilot may look like the ascending rocket
+		if (!ru.galacticube.content.rocket.RocketSeatTracker.isSeated(client.player.getUuid())) {
+			clear();
+			return;
+		}
 
 		double playerX = client.player.prevX + (client.player.getX() - client.player.prevX) * tickDelta;
 		double playerY = client.player.prevY + (client.player.getY() - client.player.prevY) * tickDelta;
 		double playerZ = client.player.prevZ + (client.player.getZ() - client.player.prevZ) * tickDelta;
 
-		double rocketX = playerX - 1.0;
-		double rocketY = playerY - 1.0;
-		double rocketZ = playerZ - 1.0;
-
 		net.minecraft.block.BlockState rocketState = client.world.getBlockState(originalRocketPos);
 		if (rocketState.isAir()) {
 			rocketState = GCBlocks.LUNAR_ROCKET.getDefaultState();
 		}
+		var facing = ru.galacticube.content.rocket.LunarRocketBlock.facingOf(rocketState);
+		var center = ru.galacticube.content.rocket.LunarRocketBlock.footprintCenter(facing);
+
+		// Anchor so the pilot sits at the footprint center (same as seated pad).
+		double rocketX = playerX - center.x;
+		double rocketY = playerY - 1.0;
+		double rocketZ = playerZ - center.z;
 
 		matrices.push();
 		net.minecraft.util.math.Vec3d cameraPos = client.gameRenderer.getCamera().getPos();
@@ -90,6 +106,9 @@ public class FlyingRocketRenderer {
 
 		if (rocketState.isOf(GCBlocks.CLASSIC_LUNAR_ROCKET)) {
 			// Legacy block model path (fullbright — void lightmap reads as invisible with Iris)
+			matrices.translate(center.x, 0.0, center.z);
+			matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotationDegrees(facing.asRotation() - 180.0f));
+			matrices.translate(-1.0, 0.0, -1.0);
 			matrices.scale(2.0f, 5.5f, 2.0f);
 			var brm = client.getBlockRenderManager();
 			var model = brm.getModel(rocketState);

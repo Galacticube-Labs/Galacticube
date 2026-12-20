@@ -1,7 +1,9 @@
 package ru.galacticube.content.rocket;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
+import net.minecraft.block.HorizontalFacingBlock;
 import net.minecraft.block.ShapeContext;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.entity.BlockEntity;
@@ -12,11 +14,17 @@ import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.state.StateManager;
+import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.BlockMirror;
+import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.BlockView;
@@ -27,12 +35,47 @@ import ru.galacticube.content.GCEntities;
 import ru.galacticube.content.rocket.entity.RocketHitboxEntity;
 
 public class LunarRocketBlock extends BlockWithEntity {
+	public static final DirectionProperty FACING = HorizontalFacingBlock.FACING;
+
 	// The rocket itself is rendered by a BlockEntityRenderer.
 	// For "one object" interaction/hitbox, we use a single invisible entity hitbox (2x2x5.5)
 	// instead of multipart blocks.
 
 	public LunarRocketBlock(Settings settings) {
 		super(settings);
+		this.setDefaultState(this.stateManager.getDefaultState().with(FACING, Direction.NORTH));
+	}
+
+	/**
+	 * Sign of the 2×2 footprint along X for a given facing (+1 = +X cells, -1 = -X cells).
+	 * Anchor block is always included; the rocket fills a 2×2 toward these signs.
+	 */
+	public static int footprintSignX(Direction facing) {
+		return switch (facing) {
+			case SOUTH, EAST -> -1;
+			default -> 1; // NORTH, WEST
+		};
+	}
+
+	/** Sign of the 2×2 footprint along Z. */
+	public static int footprintSignZ(Direction facing) {
+		return switch (facing) {
+			case SOUTH, WEST -> -1;
+			default -> 1; // NORTH, EAST
+		};
+	}
+
+	/** World-space center of the 2×2 footprint relative to the anchor block origin (Y unused). */
+	public static Vec3d footprintCenter(Direction facing) {
+		int sx = footprintSignX(facing);
+		int sz = footprintSignZ(facing);
+		double cx = sx > 0 ? 1.0 : 0.0;
+		double cz = sz > 0 ? 1.0 : 0.0;
+		return new Vec3d(cx, 0.0, cz);
+	}
+
+	public static Direction facingOf(BlockState state) {
+		return state.contains(FACING) ? state.get(FACING) : Direction.NORTH;
 	}
 
 	@Override
@@ -87,19 +130,24 @@ public class LunarRocketBlock extends BlockWithEntity {
 	public @Nullable BlockState getPlacementState(ItemPlacementContext ctx) {
 		World world = ctx.getWorld();
 		BlockPos pos = ctx.getBlockPos();
-		
-		// Check if 2x2 area is clear and has launch pad
-		if (!hasLaunchPad(world, pos)) {
+		// Rocket faces the player (vanilla chest / furnace style).
+		Direction facing = ctx.getHorizontalPlayerFacing().getOpposite();
+
+		if (!hasLaunchPad(world, pos, facing)) {
 			return null;
 		}
-		
+
 		// Check if 2x2x6 volume is clear (rocket is tall).
 		// Allow the base position itself (will be replaced by the rocket block).
-		for (int dx = 0; dx <= 1; dx++) {
-			for (int dz = 0; dz <= 1; dz++) {
+		int sx = footprintSignX(facing);
+		int sz = footprintSignZ(facing);
+		for (int ix = 0; ix <= 1; ix++) {
+			for (int iz = 0; iz <= 1; iz++) {
 				for (int dy = 0; dy <= 5; dy++) {
-					BlockPos p = pos.add(dx, dy, dz);
+					int dx = ix * sx;
+					int dz = iz * sz;
 					if (dx == 0 && dz == 0 && dy == 0) continue;
+					BlockPos p = pos.add(dx, dy, dz);
 					BlockState s = world.getBlockState(p);
 					if (!s.isAir()) {
 						return null;
@@ -107,8 +155,23 @@ public class LunarRocketBlock extends BlockWithEntity {
 				}
 			}
 		}
-		
-		return super.getPlacementState(ctx);
+
+		return this.getDefaultState().with(FACING, facing);
+	}
+
+	@Override
+	public BlockState rotate(BlockState state, BlockRotation rotation) {
+		return state.with(FACING, rotation.rotate(state.get(FACING)));
+	}
+
+	@Override
+	public BlockState mirror(BlockState state, BlockMirror mirror) {
+		return state.rotate(mirror.getRotation(state.get(FACING)));
+	}
+
+	@Override
+	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+		builder.add(FACING);
 	}
 	
 	@Override
@@ -182,12 +245,13 @@ public class LunarRocketBlock extends BlockWithEntity {
 		return ActionResult.CONSUME;
 	}
 
-	private static boolean hasLaunchPad(World world, BlockPos rocketPos) {
-		// Check 2x2 launch pad below
+	private static boolean hasLaunchPad(World world, BlockPos rocketPos, Direction facing) {
+		int sx = footprintSignX(facing);
+		int sz = footprintSignZ(facing);
 		BlockPos below = rocketPos.down();
-		for (int dx = 0; dx <= 1; dx++) {
-			for (int dz = 0; dz <= 1; dz++) {
-				BlockPos p = below.add(dx, 0, dz);
+		for (int ix = 0; ix <= 1; ix++) {
+			for (int iz = 0; iz <= 1; iz++) {
+				BlockPos p = below.add(ix * sx, 0, iz * sz);
 				BlockState s = world.getBlockState(p);
 				if (s.isAir() || !s.isSolidBlock(world, p)) {
 					return false;
@@ -198,26 +262,27 @@ public class LunarRocketBlock extends BlockWithEntity {
 	}
 
 	public static void ensureHitboxEntity(ServerWorld world, BlockPos basePos) {
-		Box box = new Box(basePos.getX() - 1, basePos.getY() - 1, basePos.getZ() - 1,
+		Box box = new Box(basePos.getX() - 2, basePos.getY() - 1, basePos.getZ() - 2,
 				basePos.getX() + 3, basePos.getY() + 8, basePos.getZ() + 3);
 		boolean exists = !world.getEntitiesByType(GCEntities.ROCKET_HITBOX, box, e -> e.getBasePos().equals(basePos)).isEmpty();
 		if (exists) return;
 
+		BlockState state = world.getBlockState(basePos);
+		Direction facing = facingOf(state);
+		Vec3d center = footprintCenter(facing);
+
 		RocketHitboxEntity e = new RocketHitboxEntity(GCEntities.ROCKET_HITBOX, world);
 		e.setBasePos(basePos);
-		e.refreshPositionAndAngles(basePos.getX() + 1.0, basePos.getY(), basePos.getZ() + 1.0, 0.0f, 0.0f);
+		e.refreshPositionAndAngles(basePos.getX() + center.x, basePos.getY(), basePos.getZ() + center.z,
+				facing.asRotation(), 0.0f);
 		world.spawnEntity(e);
 	}
 
 	public static void removeHitboxEntity(ServerWorld world, BlockPos basePos) {
-		Box box = new Box(basePos.getX() - 1, basePos.getY() - 1, basePos.getZ() - 1,
+		Box box = new Box(basePos.getX() - 2, basePos.getY() - 1, basePos.getZ() - 2,
 				basePos.getX() + 3, basePos.getY() + 8, basePos.getZ() + 3);
 		for (RocketHitboxEntity e : world.getEntitiesByType(GCEntities.ROCKET_HITBOX, box, ent -> ent.getBasePos().equals(basePos))) {
 			e.discard();
 		}
 	}
-	
-	
 }
-
-

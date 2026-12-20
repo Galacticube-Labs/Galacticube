@@ -1,4 +1,4 @@
-﻿# Announce a Galacticube release in Discord.
+# Announce a Galacticube release in Discord.
 # Default channel: #📢︱mod-announcements (DISCORD_RELEASE_CHANNEL_ID).
 # Override: -ChannelId <snowflake> to post anywhere the bot can access.
 #

@@ -11,6 +11,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import ru.galacticube.GalacticubeMod;
+import ru.galacticube.content.items.AnimalSpaceSuitItem;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -207,6 +208,7 @@ public final class GCItemGroup {
 							addUnique(entries, added, GCBlocks.WORKER_CONSOLE);
 							addUnique(entries, added, GCBlocks.WORKER_CRATE);
 
+							addUnique(entries, added, GCItems.MISSION_LOG);
 							addUnique(entries, added, GCItems.SPACE_HELMET);
 							addUnique(entries, added, GCItems.SPACE_PLATE);
 							addUnique(entries, added, GCItems.SPACE_LEGS);
@@ -240,6 +242,8 @@ public final class GCItemGroup {
 							addUnique(entries, added, GCBlocks.CHEVRON_CRYSTAL_ORE);
 							addUnique(entries, added, GCBlocks.MIRANDA_DENSE_TITANIUM_ORE);
 							addUnique(entries, added, GCItems.OXYGEN_TANK);
+							addUnique(entries, added, GCItems.ANIMAL_SPACE_SUIT);
+							entries.add(AnimalSpaceSuitItem.createChargedStack(GCItems.ANIMAL_SPACE_SUIT));
 
 							addUnique(entries, added, GCItems.THERMAL_HELMET);
 							addUnique(entries, added, GCItems.THERMAL_CHESTPLATE);
@@ -299,6 +303,14 @@ public final class GCItemGroup {
 							addUnique(entries, added, GCItems.URANIUM_HOE);
 							addUnique(entries, added, GCItems.URANIUM_SPEAR);
 							addUnique(entries, added, GCItems.SPACE_WORKER_SPAWN_EGG);
+							addUnique(entries, added, GCItems.CRATER_WIGHT_SPAWN_EGG);
+							addUnique(entries, added, GCItems.DUST_STALKER_SPAWN_EGG);
+							addUnique(entries, added, GCItems.LUNAR_HOPPER_SPAWN_EGG);
+							addUnique(entries, added, GCItems.SELENITE_BEETLE_SPAWN_EGG);
+							addUnique(entries, added, GCItems.DUST_HARE_SPAWN_EGG);
+							addUnique(entries, added, GCItems.OCHRE_SKINK_SPAWN_EGG);
+							addUnique(entries, added, GCItems.LUNAR_GRAZER_SPAWN_EGG);
+							addUnique(entries, added, GCItems.MARS_GRAZER_SPAWN_EGG);
 
 							// Auto-add missing Galacticube blocks so the tab always contains every block in the mod.
 							for (Item item : Registries.ITEM) {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:book" },
+    { "item": "minecraft:paper" },
+    { "item": "galacticube:lunar_stick" }
+  ],
+  "result": {
+    "item": "galacticube:mission_log",
+    "count": 1
+  }
+}

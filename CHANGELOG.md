@@ -1,8 +1,23 @@
 # Changelog - Galacticube 2
 
-## Unreleased (post-2.1.4)
+## Unreleased (post-2.1.5)
 
 _(empty)_
+
+## Version 2.1.5 — Moon & Mars wildlife, mission log, animal suits
+
+- **Mission Log**: gifted on first join; craft book + paper + lunar stick; 12-page guide
+- **Animal Space Suit**: craft empty, charge beside an Oxygen Tank, right-click a pet; charged suit in creative
+- **Vacuum mobs**: foreign mobs suffocate on vacuum worlds; natives survive home worlds; suited animals are protected
+- **Moon**: Lunar Hopper, Selenite Beetle, Lunar Strider (peaceful); Crater Wight hunts at night
+- **Mars**: Dust Hare, Ochre Skink, Mars Carapace (peaceful); Dust Stalker hunts
+- Peaceful natives do not burn in daylight
+- **Mars dust storms**: ochre sky, wind, HUD, 8s ramp, slowness/blindness at peak
+- **Ceres**: dusty regolith with coherent ice plains (no ice/dust checkerboard)
+- Neighbor skies: Mars/Jupiter from Ceres; tiny Mercury from Venus
+- Rockets face the player on placement; trailer tow is smoother with auto-hitch
+
+English notes: `scripts/modrinth_changelog_2.1.5.md`.
 
 ## Version 2.1.4 — Flight suit, energy net, world load
 

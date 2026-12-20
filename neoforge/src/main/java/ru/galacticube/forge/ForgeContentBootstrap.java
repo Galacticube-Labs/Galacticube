@@ -34,11 +34,18 @@ public final class ForgeContentBootstrap {
 	private static volatile boolean entitiesCreated;
 	private static volatile boolean blockEntitiesCreated;
 	private static volatile boolean restCreated;
+	private static volatile boolean recipesCreated;
 
 	private ForgeContentBootstrap() {}
 
 	public static void onRegisterEvent(RegisterEvent event) {
 		RegistryKey<? extends Registry<?>> key = event.getRegistryKey();
+
+		if (isKey(key, Registries.RECIPE_SERIALIZER.getKey(), ForgeRegistries.RECIPE_SERIALIZERS.getRegistryKey())) {
+			createRecipes();
+			ForgeRegistryCollector.flushKey(event, Registries.RECIPE_SERIALIZER.getKey());
+			return;
+		}
 
 		if (isKey(key, Registries.SOUND_EVENT.getKey(), ForgeRegistries.SOUND_EVENTS.getRegistryKey())) {
 			createSounds();
@@ -183,6 +190,21 @@ public final class ForgeContentBootstrap {
 			GCWorldgen.register();
 			GCStructures.register();
 			restCreated = true;
+		}
+	}
+
+	private static void createRecipes() {
+		if (recipesCreated) return;
+		synchronized (ForgeContentBootstrap.class) {
+			if (recipesCreated) return;
+			GalacticubeMod.LOGGER.info("Forge phase: recipe serializers");
+			var serializer = ru.galacticube.content.GCRecipes.createSerializer();
+			ForgeRegistryCollector.register(
+					Registries.RECIPE_SERIALIZER,
+					GalacticubeMod.id("animal_suit_charge"),
+					serializer
+			);
+			recipesCreated = true;
 		}
 	}
 

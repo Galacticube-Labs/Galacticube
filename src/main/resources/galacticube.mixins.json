@@ -18,7 +18,10 @@
 		"ClientPlayerEntityMixin",
 		"ScreenPauseMixin",
 		"DimensionEffectsMixin",
-		"IntegratedServerLoaderMixin"
+		"IntegratedServerLoaderMixin",
+		"BackupPromptScreenMixin",
+		"LivingEntityRendererAnimalSuitMixin",
+		"QuadrupedEntityModelAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

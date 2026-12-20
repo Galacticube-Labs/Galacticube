@@ -6,7 +6,6 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.World;
-import ru.galacticube.api.Galacticube;
 import ru.galacticube.api.event.PlanetTickCallback;
 import ru.galacticube.api.registry.model.Destination;
 import ru.galacticube.api.registry.model.PlanetEnvironment;
@@ -29,21 +28,14 @@ public final class MoonGameplay {
 	private static int tickCounter = 0;
 	private static final java.util.Map<java.util.UUID, Boolean> PREV_ON_GROUND = new java.util.HashMap<>();
 
-	private static Optional<Destination> destinationFor(RegistryKey<World> worldKey) {
-		try {
-			var api = Galacticube.api();
-			if (api == null) return Optional.empty();
-			return api.destinations().byWorld(worldKey);
-		} catch (Throwable ignored) {
-			return Optional.empty();
-		}
-	}
-
 	public static void onServerTick(MinecraftServer server) {
 		tickCounter++;
 
 		// Planetary g for items, mobs, projectiles, vehicles, players — every loaded entity
 		PlanetGravity.tickServer(server);
+
+		// Villagers / cows / zombies etc. die in vacuum; natives survive home worlds
+		MobVacuumSurvival.tickServer(server, tickCounter);
 
 		// Kill vanilla rain/snow on Moon & vacuum worlds (Iris uses rainStrength otherwise)
 		PlanetWeatherGuard.tick(server);
@@ -69,9 +61,8 @@ public final class MoonGameplay {
 			SpaceSuitComponent.tickFlightSuit(player, tickCounter);
 
 			var worldKey = player.getWorld().getRegistryKey();
-			Optional<Destination> destOpt = destinationFor(worldKey);
+			Optional<Destination> destOpt = PlanetAtmosphere.destinationFor(worldKey);
 			Double gravityFactor = PlanetGravity.factorFor(worldKey);
-			boolean breathable = destOpt.map(Destination::breathable).orElse(false);
 			boolean onMars = worldKey.equals(GCDimensions.MARS_WORLD);
 			boolean onVenus = worldKey.equals(GCDimensions.VENUS_WORLD);
 			boolean onMercury = worldKey.equals(GCDimensions.MERCURY_WORLD);
@@ -81,12 +72,7 @@ public final class MoonGameplay {
 			boolean onMiranda = worldKey.equals(GCDimensions.MIRANDA_WORLD);
 
 			// Vacuum: registered !breathable destination, or legacy hardcode planet (gravity table)
-			boolean vacuumPlanet;
-			if (destOpt.isPresent()) {
-				vacuumPlanet = !breathable;
-			} else {
-				vacuumPlanet = gravityFactor != null;
-			}
+			boolean vacuumPlanet = PlanetAtmosphere.isVacuumWorld(worldKey);
 
 			boolean overworldLike = !vacuumPlanet && gravityFactor == null && destOpt.isEmpty();
 			if (overworldLike) {
@@ -192,18 +178,23 @@ public final class MoonGameplay {
 		if (!serverWorld.isSkyVisible(player.getBlockPos())) return;
 
 		float windAng = (serverWorld.getTimeOfDay() / 24000f) * ((float) Math.PI * 2f);
-		double strength = 0.08 * intensity;
+		double strength = 0.035 * intensity * intensity;
 		double dx = Math.cos(windAng) * strength;
 		double dz = Math.sin(windAng) * strength;
-		if (tickCounter % 10 == 0) {
-			dx *= 3.5;
-			dz *= 3.5;
-			player.addVelocity(0.0, 0.08 * intensity, 0.0);
+		if (intensity > 0.55f && tickCounter % 12 == 0) {
+			dx *= 2.4;
+			dz *= 2.4;
+			player.addVelocity(0.0, 0.04 * intensity, 0.0);
 		}
 		player.addVelocity(dx, 0.0, dz);
 		player.velocityModified = true;
 		player.velocityDirty = true;
-		player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, intensity > 0.6f ? 1 : 0, true, false, false));
+		if (intensity > 0.35f) {
+			player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, intensity > 0.75f ? 1 : 0, true, false, false));
+		}
+		if (intensity > 0.7f && tickCounter % 40 == 0) {
+			player.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 25, 0, true, false, false));
+		}
 	}
 
 	private static void applyVenusWeather(ServerPlayerEntity player) {

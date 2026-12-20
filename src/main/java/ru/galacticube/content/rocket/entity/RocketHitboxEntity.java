@@ -90,11 +90,14 @@ public class RocketHitboxEntity extends Entity {
 			return;
 		}
 
-		double cx = basePos.getX() + 1.0;
+		var state = this.getWorld().getBlockState(basePos);
+		var facing = ru.galacticube.content.rocket.LunarRocketBlock.facingOf(state);
+		var center = ru.galacticube.content.rocket.LunarRocketBlock.footprintCenter(facing);
+		double cx = basePos.getX() + center.x;
 		double cy = basePos.getY();
-		double cz = basePos.getZ() + 1.0;
+		double cz = basePos.getZ() + center.z;
 		if (this.squaredDistanceTo(cx, cy, cz) > 0.001) {
-			this.refreshPositionAndAngles(cx, cy, cz, this.getYaw(), this.getPitch());
+			this.refreshPositionAndAngles(cx, cy, cz, facing.asRotation(), this.getPitch());
 		}
 	}
 

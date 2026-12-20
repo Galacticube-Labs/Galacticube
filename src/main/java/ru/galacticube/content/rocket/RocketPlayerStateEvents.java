@@ -25,6 +25,7 @@ public final class RocketPlayerStateEvents {
 				LunarRocketLaunchNetworking.sendFlightSync(player, BlockPos.ORIGIN, 0);
 				LunarRocketLaunchNetworking.sendCountdown(player, BlockPos.ORIGIN, 0);
 				LunarRocketLaunchNetworking.sendSeatSync(player, false, null);
+				ru.galacticube.gameplay.MissionLogGift.giveIfNeeded(player);
 				GalacticubeMod.LOGGER.info("Player join cleanup applied for {}", player.getName().getString());
 			});
 		});

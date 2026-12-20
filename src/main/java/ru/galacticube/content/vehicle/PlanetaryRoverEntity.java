@@ -149,6 +149,12 @@ public class PlanetaryRoverEntity extends Entity {
 		return true;
 	}
 
+	@Override
+	public void pushAwayFrom(Entity entity) {
+		if (entity instanceof RoverCargoTrailerEntity) return;
+		super.pushAwayFrom(entity);
+	}
+
 	/**
 	 * Seat pad skyward face is model y=12. Renderer uses scale({@link #MODEL_SCALE}) with
 	 * living Y-down: worldY = scale * (1.501 - modelY/16).

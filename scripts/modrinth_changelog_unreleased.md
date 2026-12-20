@@ -1,4 +1,4 @@
-# Galacticube — Unreleased (post-2.1.4)
+# Galacticube — Unreleased (post-2.1.5)
 
 Dev-build notes for Minecraft **1.20.1** (Fabric / Forge / NeoForge). Not a store release yet.
 

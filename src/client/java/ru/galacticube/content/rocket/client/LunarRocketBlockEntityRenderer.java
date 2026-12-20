@@ -48,7 +48,13 @@ public class LunarRocketBlockEntityRenderer implements BlockEntityRenderer<Lunar
 	}
 
 	private void renderClassic(LunarRocketBlockEntity entity, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int overlay) {
+		var facing = ru.galacticube.content.rocket.LunarRocketBlock.facingOf(entity.getCachedState());
+		var center = ru.galacticube.content.rocket.LunarRocketBlock.footprintCenter(facing);
+
 		matrices.push();
+		matrices.translate(center.x, 0.0, center.z);
+		matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotationDegrees(facing.asRotation() - 180.0f));
+		matrices.translate(-1.0, 0.0, -1.0);
 		matrices.scale(2.0f, 5.5f, 2.0f);
 
 		MinecraftClient client = MinecraftClient.getInstance();

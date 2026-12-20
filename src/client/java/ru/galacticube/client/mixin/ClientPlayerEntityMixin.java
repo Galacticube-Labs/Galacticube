@@ -24,7 +24,10 @@ public abstract class ClientPlayerEntityMixin {
 		}
 		if (self.input != null) {
 			if (seatedRocket) {
+				// Hard lock — no jump / WASD drift with leftover noGravity (felt like "flying away")
 				self.input.jumping = false;
+				self.input.movementForward = 0.0f;
+				self.input.movementSideways = 0.0f;
 			}
 			self.input.sneaking = false; // exit is packet-only; don't crouch-clip out of seat
 		}
@@ -33,9 +36,10 @@ public abstract class ClientPlayerEntityMixin {
 			self.fallDistance = 0.0f;
 		}
 		if (seatedRocket) {
-			Vec3d v = self.getVelocity();
-			if (v.y != 0.0 || Math.abs(v.x) > 0.01 || Math.abs(v.z) > 0.01) {
-				self.setVelocity(0.0, 0.0, 0.0);
+			self.setVelocity(Vec3d.ZERO);
+			var ab = self.getAbilities();
+			if (ab.flying) {
+				ab.flying = false;
 			}
 		}
 	}

@@ -33,6 +33,7 @@ def handPortedFiles = [
     "ru/galacticube/impl/api/GalacticubeAddonLoader.java",
     "ru/galacticube/content/GCBlockEntities.java",
     "ru/galacticube/content/GCEntities.java",
+    "ru/galacticube/content/entities/PlanetHostileSpawns.java",
     "ru/galacticube/content/GCGameRules.java",
     "ru/galacticube/content/GCScreenHandlers.java",
     "ru/galacticube/content/rocket/LunarRocketLaunchNetworking.java",

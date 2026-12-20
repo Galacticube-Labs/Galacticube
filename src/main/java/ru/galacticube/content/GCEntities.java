@@ -9,10 +9,18 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import ru.galacticube.GalacticubeMod;
 import ru.galacticube.content.entities.AshWandererEntity;
+import ru.galacticube.content.entities.DustStalkerEntity;
 import ru.galacticube.content.entities.InferniumEntity;
 import ru.galacticube.content.entities.LunarBossEntity;
 import ru.galacticube.content.entities.LunarGuardianEntity;
+import ru.galacticube.content.entities.CraterWightEntity;
+import ru.galacticube.content.entities.DustHareEntity;
+import ru.galacticube.content.entities.LunarGrazerEntity;
+import ru.galacticube.content.entities.LunarHopperEntity;
+import ru.galacticube.content.entities.MarsGrazerEntity;
 import ru.galacticube.content.entities.MummyEntity;
+import ru.galacticube.content.entities.OchreSkinkEntity;
+import ru.galacticube.content.entities.SeleniteBeetleEntity;
 import ru.galacticube.content.entities.SandGolemEntity;
 import ru.galacticube.content.entities.PlumeCrawlerEntity;
 import ru.galacticube.content.entities.SpaceWorkerEntity;
@@ -304,7 +312,68 @@ public final class GCEntities {
 			FabricEntityTypeBuilder.create(SpawnGroup.MISC, ru.galacticube.content.vehicle.RoverCargoTrailerEntity::new)
 					.dimensions(EntityDimensions.fixed(1.6f, 1.1f))
 					.trackRangeChunks(10)
-					.trackedUpdateRate(3)
+					.trackedUpdateRate(1)
+					.build()
+	);
+
+	/** Moon night predator — squat cratered regolith hunter. */
+	public static final EntityType<CraterWightEntity> CRATER_WIGHT = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("crater_wight"),
+			FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, CraterWightEntity::new)
+					.dimensions(EntityDimensions.fixed(1.7f, 1.45f))
+					.build()
+	);
+
+	/** Mars surface predator — hunched dust stalker. */
+	public static final EntityType<DustStalkerEntity> DUST_STALKER = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("dust_stalker"),
+			FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, DustStalkerEntity::new)
+					.dimensions(EntityDimensions.fixed(1.35f, 1.2f))
+					.build()
+	);
+
+	public static final EntityType<LunarHopperEntity> LUNAR_HOPPER = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("lunar_hopper"),
+			FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, LunarHopperEntity::new)
+					.dimensions(EntityDimensions.fixed(0.55f, 0.7f))
+					.build()
+	);
+	public static final EntityType<SeleniteBeetleEntity> SELENITE_BEETLE = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("selenite_beetle"),
+			FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, SeleniteBeetleEntity::new)
+					.dimensions(EntityDimensions.fixed(0.7f, 0.4f))
+					.build()
+	);
+	public static final EntityType<DustHareEntity> DUST_HARE = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("dust_hare"),
+			FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, DustHareEntity::new)
+					.dimensions(EntityDimensions.fixed(0.5f, 0.7f))
+					.build()
+	);
+	public static final EntityType<OchreSkinkEntity> OCHRE_SKINK = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("ochre_skink"),
+			FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, OchreSkinkEntity::new)
+					.dimensions(EntityDimensions.fixed(0.7f, 0.25f))
+					.build()
+	);
+	public static final EntityType<LunarGrazerEntity> LUNAR_GRAZER = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("lunar_grazer"),
+			FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, LunarGrazerEntity::new)
+					.dimensions(EntityDimensions.fixed(0.95f, 2.45f))
+					.build()
+	);
+	public static final EntityType<MarsGrazerEntity> MARS_GRAZER = Registry.register(
+			Registries.ENTITY_TYPE,
+			GalacticubeMod.id("mars_grazer"),
+			FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, MarsGrazerEntity::new)
+					.dimensions(EntityDimensions.fixed(1.9f, 1.2f))
 					.build()
 	);
 
@@ -316,6 +385,14 @@ public final class GCEntities {
 		FabricDefaultAttributeRegistry.register(MUMMY, MummyEntity.createMummyAttributes());
 		FabricDefaultAttributeRegistry.register(INFERNIUM, InferniumEntity.createInferniumAttributes());
 		FabricDefaultAttributeRegistry.register(ASH_WANDERER, AshWandererEntity.createAshWandererAttributes());
+		FabricDefaultAttributeRegistry.register(CRATER_WIGHT, CraterWightEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(DUST_STALKER, DustStalkerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(LUNAR_HOPPER, LunarHopperEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SELENITE_BEETLE, SeleniteBeetleEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(DUST_HARE, DustHareEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(OCHRE_SKINK, OchreSkinkEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(LUNAR_GRAZER, LunarGrazerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(MARS_GRAZER, MarsGrazerEntity.createAttributes());
 		// Dungeon entities - TEMPORARILY DISABLED FOR DEBUGGING
 		/*
 		FabricDefaultAttributeRegistry.register(SOLAR_WARDEN, SolarWardenEntity.createAttributes());

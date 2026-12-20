@@ -12,7 +12,9 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 import net.minecraft.block.Blocks;
@@ -50,6 +52,13 @@ public class LunarRocketBlockEntity extends BlockEntity {
 	private int rocketLevel = 1; // Уровень ракеты: 1 - только Луна, 2 - внутренние планеты, 3 - Солнечная система (спутники/пояс), 4 - межзвёздные направления
 	private int fuel = 0;
 
+	/** Center of the 2×2 footprint for the current facing (seat / flight XZ). */
+	private Vec3d seatCenterXZ() {
+		Direction facing = LunarRocketBlock.facingOf(getCachedState());
+		Vec3d c = LunarRocketBlock.footprintCenter(facing);
+		return new Vec3d(pos.getX() + c.x, 0.0, pos.getZ() + c.z);
+	}
+
 	/**
 	 * Keep the seated pilot at a world position without changing look.
 	 * With {@link PositionFlag#X_ROT}/{@link PositionFlag#Y_ROT}, Yarn treats yaw/pitch as absolute
@@ -69,6 +78,13 @@ public class LunarRocketBlockEntity extends BlockEntity {
 	private static void holdSeatPose(ServerPlayerEntity player) {
 		PlanetArrival.lockSeatedPilot(player);
 	}
+
+	/**
+	 * If the pilot somehow leaves the pad (glitch / jetpack / teleport) during countdown,
+	 * abandon the seat instead of fighting them forever — otherwise they stay launchingPlayer
+	 * and get pulled into ascent as a flying rocket.
+	 */
+	private static final double MAX_SEAT_HOLD_DIST_SQ = 6.0 * 6.0;
 
 	public LunarRocketBlockEntity(BlockPos pos, BlockState state) {
 		super(GCBlockEntities.LUNAR_ROCKET, pos, state);
@@ -217,10 +233,10 @@ public class LunarRocketBlockEntity extends BlockEntity {
 		markDirty();
 		
 		// Teleport player to rocket center (sitting position) - inside the rocket
-		// Position player at the center of the 2x2 rocket, slightly above the base
-		double seatX = pos.getX() + 1.0; // Center of 2x2 (0.5 + 0.5 = 1.0)
-		double seatY = pos.getY() + 1.0; // Inside the rocket, not on the ground
-		double seatZ = pos.getZ() + 1.0; // Center of 2x2
+		Vec3d seat = seatCenterXZ();
+		double seatX = seat.x;
+		double seatY = pos.getY() + 1.0;
+		double seatZ = seat.z;
 		
 		player.teleport(serverWorld, seatX, seatY, seatZ, player.getYaw(), player.getPitch());
 		PlanetArrival.lockSeatedPilot(player);
@@ -247,11 +263,13 @@ public class LunarRocketBlockEntity extends BlockEntity {
 		// Kill any ascent/sky overlay so the player is fully grounded again
 		LunarRocketLaunchNetworking.sendFlightSync(player, BlockPos.ORIGIN, 0);
 		
-		// Teleport player slightly outside the rocket
+		// Teleport player slightly outside the rocket (in front of facing)
 		if (world instanceof ServerWorld serverWorld) {
-			double exitX = pos.getX() + 1.0;
+			Direction facing = LunarRocketBlock.facingOf(getCachedState());
+			Vec3d seat = seatCenterXZ();
+			double exitX = seat.x + facing.getOffsetX() * 1.5;
 			double exitY = pos.getY() + 0.5;
-			double exitZ = pos.getZ() + 2.5; // Outside the rocket
+			double exitZ = seat.z + facing.getOffsetZ() * 1.5;
 			player.teleport(serverWorld, exitX, exitY, exitZ, player.getYaw(), player.getPitch());
 		}
 		
@@ -388,9 +406,14 @@ public class LunarRocketBlockEntity extends BlockEntity {
 		// Ensure "single" hitbox entity exists for interactions.
 		// Also clean up legacy multipart rocket_hitbox blocks from older worlds/versions.
 		LunarRocketBlock.ensureHitboxEntity(serverWorld, pos);
-		for (int dx = 0; dx <= 1; dx++) {
-			for (int dz = 0; dz <= 1; dz++) {
+		Direction facing = LunarRocketBlock.facingOf(state);
+		int sx = LunarRocketBlock.footprintSignX(facing);
+		int sz = LunarRocketBlock.footprintSignZ(facing);
+		for (int ix = 0; ix <= 1; ix++) {
+			for (int iz = 0; iz <= 1; iz++) {
 				for (int dy = 0; dy <= 5; dy++) {
+					int dx = ix * sx;
+					int dz = iz * sz;
 					if (dx == 0 && dz == 0 && dy == 0) continue;
 					BlockPos p = pos.add(dx, dy, dz);
 					if (serverWorld.getBlockState(p).isOf(GCBlocks.ROCKET_HITBOX)) {
@@ -409,12 +432,15 @@ public class LunarRocketBlockEntity extends BlockEntity {
 				if (player.isSneaking()) {
 					be.unseatPlayer(player);
 				} else {
-					double seatX = pos.getX() + 1.0;
+					Vec3d seat = be.seatCenterXZ();
+					double seatX = seat.x;
 					double seatY = pos.getY() + 1.0;
-					double seatZ = pos.getZ() + 1.0;
+					double seatZ = seat.z;
 
 					double dist = player.squaredDistanceTo(seatX, seatY, seatZ);
-					if (dist > 0.1) {
+					if (dist > MAX_SEAT_HOLD_DIST_SQ) {
+						be.unseatPlayer(player);
+					} else if (dist > 0.1) {
 						seatPlayerAt(player, seatX, seatY, seatZ);
 					} else {
 						PlanetArrival.lockSeatedPilot(player);
@@ -433,19 +459,22 @@ public class LunarRocketBlockEntity extends BlockEntity {
 			be.launchTicksRemaining--;
 			be.markDirty();
 			
-			// Keep player in position if they're still seated (Shift aborts boarding, countdown continues)
+			// Keep player in position if they're still seated (Shift / far bail → abandon countdown)
 			if (be.launchingPlayer != null) {
 				ServerPlayerEntity player = serverWorld.getServer().getPlayerManager().getPlayer(be.launchingPlayer);
 				if (player != null) {
 					if (player.isSneaking()) {
 						be.unseatPlayer(player);
 					} else {
-						double seatX = pos.getX() + 1.0;
+						Vec3d seat = be.seatCenterXZ();
+						double seatX = seat.x;
 						double seatY = pos.getY() + 1.0;
-						double seatZ = pos.getZ() + 1.0;
+						double seatZ = seat.z;
 
 						double dist = player.squaredDistanceTo(seatX, seatY, seatZ);
-						if (dist > 0.1) {
+						if (dist > MAX_SEAT_HOLD_DIST_SQ) {
+							be.unseatPlayer(player);
+						} else if (dist > 0.1) {
 							seatPlayerAt(player, seatX, seatY, seatZ);
 						} else {
 							PlanetArrival.lockSeatedPilot(player);
@@ -480,8 +509,9 @@ public class LunarRocketBlockEntity extends BlockEntity {
 				ServerPlayerEntity player = serverWorld.getServer().getPlayerManager().getPlayer(be.launchingPlayer);
 				if (player != null) {
 					// Keep player at space height
-					double seatX = pos.getX() + 1.0;
-					double seatZ = pos.getZ() + 1.0;
+					Vec3d seat = be.seatCenterXZ();
+					double seatX = seat.x;
+					double seatZ = seat.z;
 					
 					double dist = player.squaredDistanceTo(seatX, be.spaceHeight, seatZ);
 					if (dist > 0.1) {
@@ -517,8 +547,9 @@ public class LunarRocketBlockEntity extends BlockEntity {
 			int totalFlight = be.abandonedLaunch ? ABANDON_FLIGHT_TICKS : LAUNCH_FLIGHT_TICKS;
 			double flightProgress = 1.0 - ((double) be.flightTicksRemaining / (double) Math.max(1, totalFlight));
 			double height = pos.getY() + 1.0 + (flightProgress * SPACE_HEIGHT);
-			double seatX = pos.getX() + 1.0;
-			double seatZ = pos.getZ() + 1.0;
+			Vec3d seat = be.seatCenterXZ();
+			double seatX = seat.x;
+			double seatZ = seat.z;
 			
 			// Move / sync ONLY the seated pilot — never the player who bailed out
 			if (!be.abandonedLaunch && be.launchingPlayer != null) {
@@ -572,7 +603,23 @@ public class LunarRocketBlockEntity extends BlockEntity {
 	}
 	
 	private void startFlight(ServerWorld world) {
-		if (abandonedLaunch || launchingPlayer == null) {
+		ServerPlayerEntity pilot = null;
+		if (launchingPlayer != null && world.getServer() != null) {
+			pilot = world.getServer().getPlayerManager().getPlayer(launchingPlayer);
+		}
+		// Pilot gone or too far from the pad → empty rocket leaves without turning them into a rocket
+		Vec3d seat = seatCenterXZ();
+		boolean pilotOk = pilot != null && playerSeated && !abandonedLaunch
+				&& pilot.squaredDistanceTo(seat.x, pos.getY() + 1.0, seat.z) <= MAX_SEAT_HOLD_DIST_SQ;
+
+		if (!pilotOk) {
+			if (pilot != null && playerSeated) {
+				// Soft bail: clear seat/overlay without yanking them into ascent
+				PlanetArrival.clearPlayerMotion(pilot);
+				RocketSeatTracker.unseat(pilot.getUuid());
+				LunarRocketLaunchNetworking.sendSeatSync(pilot, false, null);
+				LunarRocketLaunchNetworking.sendFlightSync(pilot, BlockPos.ORIGIN, 0);
+			}
 			abandonedLaunch = true;
 			launchingPlayer = null;
 			playerSeated = false;
@@ -582,11 +629,7 @@ public class LunarRocketBlockEntity extends BlockEntity {
 		} else {
 			flightTicksRemaining = LAUNCH_FLIGHT_TICKS;
 			markDirty();
-			ServerPlayerEntity pilot = world.getServer() != null
-					? world.getServer().getPlayerManager().getPlayer(launchingPlayer) : null;
-			if (pilot != null) {
-				LunarRocketLaunchNetworking.sendFlightSync(pilot, pos, flightTicksRemaining);
-			}
+			LunarRocketLaunchNetworking.sendFlightSync(pilot, pos, flightTicksRemaining);
 		}
 		
 		world.playSound(null, pos, ru.galacticube.content.GCSounds.ROCKET_LAUNCH, SoundCategory.BLOCKS, 1.0f, 1.0f);

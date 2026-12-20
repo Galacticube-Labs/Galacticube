@@ -297,6 +297,10 @@ public final class GalacticSkyRenderer implements DimensionRenderingRegistry.Sky
 					matrices.pop();
 				});
 			}
+
+			// Neighbor planets (Ceres→Mars/Jupiter, Venus→Mercury near Sol, …)
+			RenderSystem.defaultBlendFunc();
+			drawNeighborBodies(matrices, buffer, world, skyAngle, false);
 		} else {
 			RenderSystem.defaultBlendFunc();
 		}
@@ -367,6 +371,8 @@ public final class GalacticSkyRenderer implements DimensionRenderingRegistry.Sky
 
 		config.earthBillboardTexture().ifPresent(parentTex ->
 				drawIrisParent(matrices, buffer, skyAngle, config, parentTex));
+
+		drawNeighborBodies(matrices, buffer, world, skyAngle, true);
 
 		RenderSystem.setShaderFogStart(fogStart);
 		RenderSystem.setShaderFogEnd(fogEnd);
@@ -464,6 +470,48 @@ public final class GalacticSkyRenderer implements DimensionRenderingRegistry.Sky
 		RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
 		RenderSystem.defaultBlendFunc();
 		matrices.pop();
+	}
+
+	/**
+	 * Heliocentric neighbors on the same ecliptic arc as Sol (phase = elongation).
+	 * Mars from Ceres stays near the sun; Jupiter near opposition rises when Sol sets.
+	 */
+	private static void drawNeighborBodies(MatrixStack matrices, BufferBuilder buffer,
+			ClientWorld world, float skyAngle, boolean irisBoost) {
+		var bodies = SkyNeighborBodies.forWorld(world.getRegistryKey());
+		if (bodies.isEmpty()) return;
+
+		RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+		RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
+
+		for (SkyNeighborBodies.Body body : bodies) {
+			float phase = skyAngle + body.elongationDeg() / 360.0f;
+			float elev = sunElevationDeg(phase);
+			if (elev <= 2.0f) continue; // below horizon — not a Ceres-orbiting moon
+
+			float day = MathHelper.clamp(sunHeight(phase) * 0.5f + 0.5f, 0.0f, 1.0f);
+			int bright = irisBoost
+					? 255
+					: MathHelper.clamp((int) (190 + 65 * day), 160, 255);
+
+			matrices.push();
+			// Same east→west ecliptic as the sun, shifted by elongation (heliocentric layout)
+			matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-90.0f));
+			matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(phase * 360.0f));
+			if (Math.abs(body.eclipticLatDeg()) > 1e-3f) {
+				matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(body.eclipticLatDeg()));
+			}
+			Matrix4f mat = matrices.peek().getPositionMatrix();
+			float size = body.size();
+			RenderSystem.setShaderTexture(0, body.texture());
+			buffer.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+			buffer.vertex(mat, -size, 100.0f, -size).texture(0.0f, 0.0f).color(bright, bright, bright, 255).next();
+			buffer.vertex(mat, size, 100.0f, -size).texture(1.0f, 0.0f).color(bright, bright, bright, 255).next();
+			buffer.vertex(mat, size, 100.0f, size).texture(1.0f, 1.0f).color(bright, bright, bright, 255).next();
+			buffer.vertex(mat, -size, 100.0f, size).texture(0.0f, 1.0f).color(bright, bright, bright, 255).next();
+			BufferRenderer.drawWithGlobalProgram(buffer.end());
+			matrices.pop();
+		}
 	}
 
 	private static void drawIrisParent(MatrixStack matrices, BufferBuilder buffer,

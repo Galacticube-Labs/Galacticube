@@ -172,6 +172,9 @@ public final class SpaceSuitComponent {
 		if (suit == null || !suit.canFly()) return;
 		if (player.getAbilities().flying || player.hasVehicle()) return;
 		if (player.isTouchingWater() || player.isClimbing() || player.isFallFlying()) return;
+		// Never jetpack while piloting a pad rocket — otherwise you can drift off the seat,
+		// stay marked as launchingPlayer, then get yanked into ascent and "become" the rocket.
+		if (ru.galacticube.content.rocket.RocketSeatTracker.isSeated(player.getUuid())) return;
 
 		boolean lookUp = player.getPitch() < -15.0f;
 		boolean sneakThrust = player.isSneaking();

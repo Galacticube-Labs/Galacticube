@@ -7,8 +7,9 @@ modId="galacticube"
 version="${version}"
 displayName="Galacticube 2"
 authors="Glukhov Mikhail"
+displayURL="https://discord.gg/tHMnpWE8QU"
 description='''
-Galacticube 2.1.4 for NeoForge 1.20.1 — Flight suit & energy fixes; rover trailer, Titan methane; exploration and rockets.
+Galacticube 2.1.5 for NeoForge 1.20.1 — Moon & Mars wildlife, mission log, animal suits. Discord: https://discord.gg/tHMnpWE8QU
 '''
 
 # NeoForge 1.20.1 still exposes itself as modId "forge" (display name NeoForge).

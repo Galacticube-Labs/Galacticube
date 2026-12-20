@@ -17,8 +17,8 @@ public class MarsDustStormState extends PersistentState {
 	public float getIntensity() {
 		if (stormTotalTicks <= 0 || stormTicksRemaining <= 0) return 0.0f;
 		int elapsed = stormTotalTicks - stormTicksRemaining;
-		// Fast ramp so storms are visible quickly (esp. /gcstorm)
-		int ramp = 20 * 2;
+		// 8s warning ramp so the storm builds instead of popping in
+		int ramp = 20 * 8;
 		float in = Math.min(1.0f, elapsed / (float) ramp);
 		float out = Math.min(1.0f, stormTicksRemaining / (float) ramp);
 		return Math.min(in, out);

@@ -59,6 +59,8 @@ public final class GCItems {
 	/** High-capacity pack (crafted from Energy Matrix + Battery). */
 	public static final Item BATTERY_PACK = new BatteryItem(new Item.Settings(), 2500);
 	public static final Item OXYGEN_TANK = new OxygenTankItem(new Item.Settings());
+	/** Empty until charged next to an oxygen tank; right-click animals to equip. */
+	public static final Item ANIMAL_SPACE_SUIT = new ru.galacticube.content.items.AnimalSpaceSuitItem(new Item.Settings());
 	public static final Item CHEVRON_CRYSTAL = new Item(new Item.Settings());
 	public static final Item ENERGY_MATRIX = new Item(new Item.Settings());
 	public static final Item MIRANDA_WORKER_LOG = new Item(new Item.Settings().maxCount(16));
@@ -107,6 +109,15 @@ public final class GCItems {
 
 	// Spawn eggs
 	public static final Item SPACE_WORKER_SPAWN_EGG = new SpawnEggItem(GCEntities.SPACE_WORKER, 0x3a4558, 0x7ad4ff, new Item.Settings());
+	public static final Item CRATER_WIGHT_SPAWN_EGG = new SpawnEggItem(GCEntities.CRATER_WIGHT, 0xb8c0cc, 0x5aa8c8, new Item.Settings());
+	public static final Item DUST_STALKER_SPAWN_EGG = new SpawnEggItem(GCEntities.DUST_STALKER, 0x8a4a28, 0xd4a060, new Item.Settings());
+	public static final Item LUNAR_HOPPER_SPAWN_EGG = new SpawnEggItem(GCEntities.LUNAR_HOPPER, 0xc8ccd8, 0x5ad0e0, new Item.Settings());
+	public static final Item SELENITE_BEETLE_SPAWN_EGG = new SpawnEggItem(GCEntities.SELENITE_BEETLE, 0x6a7880, 0xb8d070, new Item.Settings());
+	public static final Item DUST_HARE_SPAWN_EGG = new SpawnEggItem(GCEntities.DUST_HARE, 0xa86034, 0xe0c090, new Item.Settings());
+	public static final Item OCHRE_SKINK_SPAWN_EGG = new SpawnEggItem(GCEntities.OCHRE_SKINK, 0xb06c30, 0xf0c850, new Item.Settings());
+	public static final Item LUNAR_GRAZER_SPAWN_EGG = new SpawnEggItem(GCEntities.LUNAR_GRAZER, 0xd0d6e0, 0x4ec8e0, new Item.Settings());
+	public static final Item MARS_GRAZER_SPAWN_EGG = new SpawnEggItem(GCEntities.MARS_GRAZER, 0x8a4a24, 0xd4924a, new Item.Settings());
+	public static final Item MISSION_LOG = new ru.galacticube.content.items.MissionLogItem(new Item.Settings());
 	
 	// Lunar Iron Tools (armor replaced by specialized EVA suits)
 	public static final Item LUNAR_IRON_SWORD = new SwordItem(GCToolMaterials.LUNAR_IRON, 3, -2.4f, new Item.Settings());
@@ -166,6 +177,7 @@ public final class GCItems {
 	public static final Item MARS_IRON_HOE = new HoeItem(GCToolMaterials.MARS_IRON, -2, -1.0f, new Item.Settings());
 
 	public static void register() {
+		registerItem("mission_log", MISSION_LOG);
 		registerItem("space_helmet", SPACE_HELMET);
 		registerItem("space_plate", SPACE_PLATE);
 		registerItem("space_legs", SPACE_LEGS);
@@ -222,11 +234,20 @@ public final class GCItems {
 		registerItem("deedee_void_fragment", DEEDEE_VOID_FRAGMENT);
 		registerItem("deedee_expedition_log", DEEDEE_EXPEDITION_LOG);
 		registerItem("oxygen_tank", OXYGEN_TANK);
+		registerItem("animal_space_suit", ANIMAL_SPACE_SUIT);
 		registerItem("rocket_nose_cone", ROCKET_NOSE_CONE);
 		registerItem("rocket_fin", ROCKET_FIN);
 		registerItem("rocket_tank", ROCKET_TANK);
 		registerItem("rocket_engine", ROCKET_ENGINE);
 		registerItem("space_worker_spawn_egg", SPACE_WORKER_SPAWN_EGG);
+		registerItem("crater_wight_spawn_egg", CRATER_WIGHT_SPAWN_EGG);
+		registerItem("dust_stalker_spawn_egg", DUST_STALKER_SPAWN_EGG);
+		registerItem("lunar_hopper_spawn_egg", LUNAR_HOPPER_SPAWN_EGG);
+		registerItem("selenite_beetle_spawn_egg", SELENITE_BEETLE_SPAWN_EGG);
+		registerItem("dust_hare_spawn_egg", DUST_HARE_SPAWN_EGG);
+		registerItem("ochre_skink_spawn_egg", OCHRE_SKINK_SPAWN_EGG);
+		registerItem("lunar_grazer_spawn_egg", LUNAR_GRAZER_SPAWN_EGG);
+		registerItem("mars_grazer_spawn_egg", MARS_GRAZER_SPAWN_EGG);
 		registerItem("lunar_iron_sword", LUNAR_IRON_SWORD);
 		registerItem("lunar_iron_pickaxe", LUNAR_IRON_PICKAXE);
 		registerItem("lunar_iron_axe", LUNAR_IRON_AXE);

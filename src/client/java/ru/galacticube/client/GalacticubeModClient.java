@@ -110,6 +110,15 @@ public class GalacticubeModClient implements ClientModInitializer {
 		EntityRendererRegistry.register(GCEntities.MUMMY, MummyRenderer::new);
 		EntityRendererRegistry.register(GCEntities.INFERNIUM, InferniumRenderer::new);
 		EntityRendererRegistry.register(GCEntities.ASH_WANDERER, AshWandererRenderer::new);
+		EntityRendererRegistry.register(GCEntities.CRATER_WIGHT, ru.galacticube.content.entities.client.CraterWightRenderer::new);
+		EntityRendererRegistry.register(GCEntities.DUST_STALKER, ru.galacticube.content.entities.client.DustStalkerRenderer::new);
+		EntityRendererRegistry.register(GCEntities.LUNAR_HOPPER, ru.galacticube.content.entities.client.LunarHopperRenderer::new);
+		EntityRendererRegistry.register(GCEntities.SELENITE_BEETLE, ru.galacticube.content.entities.client.SeleniteBeetleRenderer::new);
+		EntityRendererRegistry.register(GCEntities.DUST_HARE, ru.galacticube.content.entities.client.DustHareRenderer::new);
+		EntityRendererRegistry.register(GCEntities.OCHRE_SKINK, ru.galacticube.content.entities.client.OchreSkinkRenderer::new);
+		EntityRendererRegistry.register(GCEntities.LUNAR_GRAZER, ru.galacticube.content.entities.client.LunarGrazerRenderer::new);
+		EntityRendererRegistry.register(GCEntities.MARS_GRAZER, ru.galacticube.content.entities.client.MarsGrazerRenderer::new);
+		ru.galacticube.content.items.MissionLogItem.CLIENT_OPEN = ru.galacticube.client.MissionLogClient::open;
 		// Dungeon bosses (use raw type cast since all use InferniumModel)
 		EntityRendererRegistry.register(GCEntities.SOLAR_WARDEN, ctx -> new DungeonBossRenderer(ctx, "solar_warden", 1.5f));
 		EntityRendererRegistry.register(GCEntities.SULFUR_COLOSSUS, ctx -> new DungeonBossRenderer(ctx, "sulfur_colossus", 1.6f));
@@ -183,6 +192,9 @@ public class GalacticubeModClient implements ClientModInitializer {
 		EntityModelLayerRegistry.registerModelLayer(
 				ru.galacticube.content.vehicle.client.PlanetaryRoverModel.LAYER,
 				ru.galacticube.content.vehicle.client.PlanetaryRoverModel::getTexturedModelData);
+		EntityModelLayerRegistry.registerModelLayer(
+				ru.galacticube.content.vehicle.client.RoverCargoTrailerModel.LAYER,
+				ru.galacticube.content.vehicle.client.RoverCargoTrailerModel::getTexturedModelData);
 		EntityRendererRegistry.register(GCEntities.PLANETARY_ROVER,
 				ru.galacticube.content.vehicle.client.PlanetaryRoverRenderer::new);
 		EntityRendererRegistry.register(GCEntities.ROVER_CARGO_TRAILER,
@@ -215,6 +227,7 @@ public class GalacticubeModClient implements ClientModInitializer {
 			// PlanetHud.render(context, tickDelta);
 			EnceladusEasterEggHud.render(context, tickDelta);
 			MercurySolarStormHud.render(context, tickDelta);
+			MarsDustStormHud.render(context, tickDelta);
 			ProximaFlareHud.render(context, tickDelta);
 		});
 		

@@ -8,6 +8,7 @@ import net.minecraft.server.integrated.IntegratedServerLoader;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
@@ -35,17 +36,23 @@ public class IntegratedServerLoaderMixin {
 		ci.cancel();
 	}
 
+	/** Never open the experimental / customized backup dialog when loading a world. */
+	@ModifyVariable(
+			method = "start(Lnet/minecraft/client/gui/screen/Screen;Ljava/lang/String;ZZ)V",
+			at = @At("HEAD"),
+			argsOnly = true,
+			ordinal = 1)
+	private boolean galacticube$neverShowBackupPrompt(boolean canShowBackupPrompt) {
+		return false;
+	}
+
 	@Inject(method = "showBackupPromptScreen", at = @At("HEAD"), cancellable = true)
-	private void galacticube$skipExperimentalBackup(
+	private void galacticube$skipBackupPrompt(
 			Screen parent,
 			String levelName,
 			boolean customized,
 			Runnable callback,
 			CallbackInfo ci) {
-		// Keep the rare legacy-customized backup dialog; skip experimental only.
-		if (customized) {
-			return;
-		}
 		MinecraftClient client = MinecraftClient.getInstance();
 		// Double-execute → after SelectWorldScreen finishes this frame's isLocked polls.
 		client.execute(() -> client.execute(callback));

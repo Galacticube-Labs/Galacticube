@@ -60,15 +60,15 @@ public abstract class BackgroundRendererMixin {
 		if (client.world.getRegistryKey().equals(GCDimensions.MARS_WORLD)) {
 			float storm = MarsDustStormClientState.getIntensity();
 			if (storm > 0.02f) {
-				// Very dense red dust fog (near-zero start = thick wall of haze)
-				float near = MathHelper.lerp(storm, viewDistance * 0.35f, 0.0f);
-				float far = MathHelper.lerp(storm, viewDistance * 0.75f, viewDistance * 0.12f);
+				// Ochre wall — warning stays readable, peak closes the world
+				float near = MathHelper.lerp(storm, viewDistance * 0.45f, 1.5f);
+				float far = MathHelper.lerp(storm, viewDistance * 0.85f, viewDistance * 0.18f);
 				RenderSystem.setShaderFogStart(near);
-				RenderSystem.setShaderFogEnd(Math.max(far, 8.0f));
+				RenderSystem.setShaderFogEnd(Math.max(far, 6.0f));
 				RenderSystem.setShaderFogColor(
-						MathHelper.lerp(storm, 0.45f, 0.78f),
-						MathHelper.lerp(storm, 0.18f, 0.28f),
-						MathHelper.lerp(storm, 0.10f, 0.12f));
+						MathHelper.lerp(storm, 0.55f, 0.78f),
+						MathHelper.lerp(storm, 0.28f, 0.38f),
+						MathHelper.lerp(storm, 0.14f, 0.16f));
 			} else {
 				RenderSystem.setShaderFogStart(viewDistance * 0.55f);
 				RenderSystem.setShaderFogEnd(viewDistance * 1.05f);

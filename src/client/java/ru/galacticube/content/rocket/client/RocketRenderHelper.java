@@ -7,9 +7,12 @@ import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.RotationAxis;
+import net.minecraft.util.math.Vec3d;
 import ru.galacticube.GalacticubeMod;
 import ru.galacticube.content.GCBlocks;
+import ru.galacticube.content.rocket.LunarRocketBlock;
 
 /**
  * Shared Ad Astra–style rocket rendering (entity model + 128² skin).
@@ -74,15 +77,18 @@ public final class RocketRenderHelper {
 
 	/**
 	 * Render rocket centered on a 2×2 footprint starting at the matrix origin (block corner).
+	 * Yaw follows {@link LunarRocketBlock#FACING}.
 	 */
 	public static void renderAtBlockCorner(BlockState state, MatrixStack matrices, VertexConsumerProvider vertices, int light, int overlay) {
 		int tier = tierOf(state);
 		GalacticubeRocketModel model = modelForTier(tier);
 		Identifier tex = textureForTier(tier);
+		Direction facing = LunarRocketBlock.facingOf(state);
+		Vec3d center = LunarRocketBlock.footprintCenter(facing);
 
 		matrices.push();
-		matrices.translate(1.0, 0.0, 1.0);
-		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0f));
+		matrices.translate(center.x, 0.0, center.z);
+		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(facing.asRotation()));
 		matrices.scale(-1.0f, -1.0f, 1.0f);
 		matrices.translate(0.0, -1.501, 0.0);
 		renderModel(model, tex, matrices, vertices, light, overlay);

@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "galacticube:mars",
+    "galacticube:mars_ice_spikes"
+  ],
+  "spawners": {
+    "type": "galacticube:dust_stalker",
+    "weight": 70,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

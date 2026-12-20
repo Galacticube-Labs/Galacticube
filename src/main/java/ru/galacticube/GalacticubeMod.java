@@ -56,9 +56,11 @@ public class GalacticubeMod implements ModInitializer {
 		GCBlocks.register();
 		GCBlockEntities.register();
 		GCItems.register();
+		ru.galacticube.content.GCRecipes.register();
 		ru.galacticube.content.GCGameRules.register();
 		ru.galacticube.content.ProximaContent.register();
 		GCEntities.register();
+		ru.galacticube.content.entities.PlanetHostileSpawns.register();
 		GCItemGroup.register();
 		GCSounds.register();
 		GCScreenHandlers.register();
@@ -78,7 +80,7 @@ public class GalacticubeMod implements ModInitializer {
 			validateDestinations(server, destinationRegistry);
 		});
 
-		LOGGER.info("Galacticube 2 initialized (v2.1.4, API {}).", ru.galacticube.api.GalacticubeApi.API_VERSION);
+		LOGGER.info("Galacticube 2 initialized (v2.1.5, API {}).", ru.galacticube.api.GalacticubeApi.API_VERSION);
 	}
 
 	/** Warn if an addon registered a Destination whose dimension datapack is missing. */

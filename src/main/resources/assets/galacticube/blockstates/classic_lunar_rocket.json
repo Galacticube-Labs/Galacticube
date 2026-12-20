@@ -1,5 +1,8 @@
 {
   "variants": {
-    "": { "model": "galacticube:block/classic_lunar_rocket_scaled" }
+    "facing=north": { "model": "galacticube:block/classic_lunar_rocket_scaled" },
+    "facing=south": { "model": "galacticube:block/classic_lunar_rocket_scaled", "y": 180 },
+    "facing=west":  { "model": "galacticube:block/classic_lunar_rocket_scaled", "y": 270 },
+    "facing=east":  { "model": "galacticube:block/classic_lunar_rocket_scaled", "y": 90 }
   }
 }

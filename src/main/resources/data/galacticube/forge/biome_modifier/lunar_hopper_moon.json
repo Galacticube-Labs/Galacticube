@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "galacticube:moon",
+  "spawners": {
+    "type": "galacticube:lunar_hopper",
+    "weight": 40,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

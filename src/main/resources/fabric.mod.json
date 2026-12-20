@@ -3,19 +3,26 @@
 	"id": "galacticube",
 	"version": "${version}",
 	"name": "Galacticube 2",
-	"description": "v2.1.4 — Flight suit, energy net, world load fixes; rover trailer & Titan methane. Fabric/Forge/NeoForge. Required on BOTH client and dedicated server.",
+	"description": "v2.1.5 — Moon & Mars wildlife, mission log, animal space suits, Mars storm rework. Fabric/Forge/NeoForge. Required on BOTH client and dedicated server.",
 	"authors": [
 		"Glukhov Mikhail"
 	],
 	"contact": {
-		"sources": "https://github.com/Galacticube-Labs/Galacticube"
+		"homepage": "https://modrinth.com/mod/galacticube",
+		"sources": "https://github.com/Galacticube-Labs/Galacticube",
+		"issues": "https://github.com/Galacticube-Labs/Galacticube/issues",
+		"discord": "https://discord.gg/tHMnpWE8QU"
 	},
 	"license": "CC-BY-NC-ND-4.0",
 	"icon": "assets/modid/icon.png",
 	"environment": "*",
 	"custom": {
 		"modmenu": {
-			"links": {}
+			"links": {
+				"modmenu.discord": "https://discord.gg/tHMnpWE8QU",
+				"modmenu.modrinth": "https://modrinth.com/mod/galacticube",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/galacticube"
+			}
 		}
 	},
 	"entrypoints": {
